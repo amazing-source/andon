@@ -1,4 +1,6 @@
-# Défi Toyota 2026 · relecture indépendante
+# Défi Toyota 2026 · simulation v1
+
+**[Ouvrir le classement Andon actuel](palmares.md)** · Le tableau ci-dessous conserve la simulation historique à 60 points de livraison et 40 de suivi pour reproduire les premiers calculs.
 
 [Ouvrir le diagnostic sans points, les simulations de données manquantes et l’expérience sur les tests](diagnostic.md).
 

@@ -18,9 +18,12 @@ export const scoreRows=(ranking,goals=challengeDefaults)=>ranking.map(t=>({
   priorite:priority(t,goals),lien:'https://github.com/'+t.repo
 }));
 
-export function competitionMetrics(rows,diagnosis) {
+export function competitionMetrics(rows,diagnosis,standings=[]) {
   const proofs=new Map(diagnosis?.profiles.map(p=>[p.id,p]));
+  const places=new Map(standings.map(p=>[p.id,p.scenarios.standard]));
   const values={
+    decision_rank:t=>places.get(t.id)?.eligible?.rank,decision_rank_all:t=>places.get(t.id)?.all.rank,
+    decision_points:t=>places.get(t.id)?.low,decision_unverified:t=>places.get(t.id)?.unverified,
     points_min:t=>t.score.low,points_max:t=>t.score.high,coverage_percent:t=>t.final.coverage,
     merged_pull_requests:t=>t.pr.merged,observed_pull_requests:t=>t.pr.evaluated,
     protection_percent:t=>t.pr.protection,red_episodes:t=>t.pr.incidents.length,

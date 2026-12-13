@@ -2,15 +2,28 @@
 
 **53 retours au vert avant fusion chez neuf équipes à zéro en résilience.** C’est ce que montre la relecture du défi Toyota de la Nuit de l’Info 2026 quand on rapproche les contrôles Sonar des PR du [classement publié](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/leaderboard.json). Une analyse limitée à la branche principale laisse ces corrections hors champ.
 
-[Diagnostic des 57 dépôts](reports/diagnostic.md) · [Profils CSV](reports/diagnostic.csv) · [Classement simulé et preuves](reports/README.md) · [Barème et limites](METHODE.md) · [Résultats CSV](reports/classement.csv) · [Épisodes CSV](reports/episodes.csv) · [Simulation à 20 points sur PR](reports/variante-pr.csv)
+[Classement Andon](reports/palmares.md) · [57 dépôts en CSV](reports/palmares.csv) · [Changements par type](reports/changements.csv) · [Diagnostic](reports/diagnostic.md) · [Barème et limites](METHODE.md) · [Preuves des reprises](reports/episodes.csv) · [Simulation v1](reports/README.md)
 
 **Ouvrir la démonstration** en téléchargeant [le fichier HTML autonome](docs/index.html) avec le bouton de téléchargement de GitHub, puis en l’ouvrant dans un navigateur. Aucun compte, serveur ou paquet à installer. Les liens de preuve nécessitent Internet. Toutes les heures de l’interface sont celles de Paris.
+
+## Qui arrive en tête ?
+
+Le classement provisoire compare les 35 dépôts signalés éligibles dans la publication. **LUCIA CAMINOS** arrive en tête avec 94,97 points documentés. **Amadeus** et **Unzip Me** sont deuxièmes ex æquo à 93,59. Avant de décider un prix, le jury peut examiner les trois derniers verdicts rouges de LUCIA CAMINOS sur les PR [#30](https://github.com/nuit-lucide/nuitlucide/pull/30), [#191](https://github.com/nuit-lucide/nuitlucide/pull/191) et [#342](https://github.com/nuit-lucide/nuitlucide/pull/342). Le classement signale ces cas et conserve l’éligibilité publiée.
+
+| Priorité de l’équipe | Indicateurs disponibles |
+|---|---|
+| Connaître la qualité livrée | Six critères de livraison sur 60 points et les mesures Sonar disponibles. |
+| Mesurer la progression | 20 points pour le maintien de la couverture cible, dont la moitié sur les quatre dernières heures. Chaque fiche montre les 80 créneaux, y compris les inconnus. |
+| Réagir aux régressions | 20 points pour la validation des PR fusionnées. Chaque retour au vert est relié aux révisions et aux contrôles. |
+| Comprendre les changements | Cycles médians, répartition des fonctionnalités et correctifs, derniers verdicts et part non vérifiable par type. Aucun point au volume. |
+
+Le rang est reproductible une fois la règle choisie. Les preuves incomplètes pénalisent les dépôts les moins instrumentés. Les poids sont un choix d’analyse indépendant du jury. Pour voir à quel point ils influencent le résultat, choisir une autre **Priorité**. Pour inclure les 57 dépôts, changer le **Périmètre**.
 
 ## Quelles conclusions résistent au changement de barème ?
 
 Ouvrir **Diagnostic** et sélectionner une équipe. Andon sépare les exigences de livraison, la part des créneaux à la cible de couverture, les fusions et la réaction aux régressions. Chaque fiche distingue les écarts des preuves manquantes.
 
-- **Données manquantes**. En masquant les relevés sous les cibles après normalisation, 33 dépôts obtiennent davantage de points dans la simulation. La grille de 80 créneaux empêche le minimum démontré de progresser par suppression. Le résultat reste incertain si une partie de la nuit manque.
+- **Données manquantes**. Masquer les relevés sous les cibles après normalisation rapporte des points à 33 dépôts dans la simulation v1. Le classement actuel utilise 80 créneaux fixes. Dans les 57 historiques, masquer les mauvais relevés, répéter les bons ou ne garder que les quatre dernières heures n’augmente jamais les points prouvés.
 - **Comparaison**. Utiliser **Comparer** pour choisir deux équipes et vérifier chaque critère. Seules 2 des 1 081 paires de dépôts avec PR fusionnées ont un avantage strict selon la règle prudente retenue. L’historique seul ne justifie donc pas un podium universel.
 - **Qualité des tests**. Ouvrir **Défauts simulés**. Sur huit changements injectés dans des copies de l’intro, quatre laissent passer les 40 tests de deux suites. Les [contrôles indépendants](experiments/intro.contrat.ts) constatent les huit modifications. Le code livré reste intact.
 
@@ -21,25 +34,25 @@ Le [protocole et ses limites](METHODE.md#diagnostic-par-preuves) expliquent les 
 | Question | Réponse sur l’édition 2026 |
 |---|---|
 | Qui a été couvert ? | 62 inscriptions, 61 lignes publiées et 57 dépôts GitHub distincts. Chaque alias reste consultable. |
-| Peut-on départager tout le monde ? | 33 résultats complets et 24 fourchettes. Itherys, X-Mind et La nuit du VibeCode atteignent ensemble le plafond de 100. Le barème ne peut pas les départager. |
+| Quelle est la solidité du podium ? | 30 dépôts éligibles pourraient mathématiquement intégrer le top 3 si leurs données absentes leur étaient favorables et celles des autres défavorables. Les bornes ne donnent aucune probabilité. |
 | Les PR sont-elles observables ? | 1 897 PR, dont 1 686 fusionnées. Sur 1 062 fusions avec contrôle du dernier SHA, 12 ont pour dernier verdict observé un rouge. |
 | Le vert revient-il avant la fusion ? | 113 épisodes rouges, 93 retours observés, dont 85 suivis d’une fusion. Les autres PR peuvent avoir été fermées ou laissées ouvertes. |
 | Quel travail est livré ? | Suggestions sur les fusions selon leurs titres et étiquettes. 549 fonctionnalités, 190 correctifs, 168 changements de maintenance, 123 de documentation et 656 à qualifier. Aucun point au volume. |
 
-Le barème indépendant accorde 60 points à la livraison et 40 au maintien de la qualité. La simulation permet de réserver une part du total à la protection avant fusion. Les décisions du jury, la valeur fonctionnelle et la performance individuelle restent hors du calcul. Les résultats décrivent les preuves disponibles.
+Les décisions du jury, la valeur fonctionnelle et la performance individuelle restent hors du calcul. Les résultats décrivent les preuves disponibles.
 
-## Quelle confiance accorder au rang ?
+## D’où vient le premier résultat de 1 of 1’s ?
 
-Le [rapport de sensibilité](reports/sensibilite.md) compare les 57 dépôts sur quatre périodes. À la livraison, 30 dépôts atteignent le plafond de 60 points. Le suivi dans le temps les départage. L’équipe 1 of 1’s est 27ᵉ sur la nuit complète et 15ᵉ sur les six dernières heures. Elle partage la première place avec 15 autres équipes si le suivi se limite aux quatre dernières heures. Un rang ne suffit donc pas pour juger la progression ou la réaction aux régressions.
+La simulation v1 donnait 60 points à la livraison et 40 au suivi, sans crédit par défaut pour les fusions. Son [rapport de sensibilité](reports/sensibilite.md) classe 1 of 1’s 27ᵉ sur 57 pour la nuit complète et 15ᵉ sur les six dernières heures. Le classement actuel prend en compte les fusions et utilise une grille de temps fixe. Il place l’équipe **14ᵉ sur 35 éligibles** et **14ᵉ sur 57**. Le [tableau publié](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/leaderboard.json) la classe 7ᵉ avec 94,22 points.
 
 La première version du calcul regroupait les couvertures par heure de commit. L’utilisation des créneaux de mesure corrige le rang de 13 dépôts. Les deux résultats figurent dans le rapport.
 
 ## Démonstration du défi en deux minutes
 
-1. Dans **Défi Toyota 2026**, cliquer sur **Examiner ces équipes** puis sur un nom. Chaque heure de contrôle conduit à la preuve GitHub. Les fiches donnent aussi les inscriptions d’origine et la priorité de vérification.
-2. Ouvrir la [PR #89](https://github.com/amazing-source/nuit-de-l-info/pull/89) de **1 of 1’s**. Le [contrôle rouge](https://github.com/amazing-source/nuit-de-l-info/runs/144830486522) mesure 63,5 % de couverture du nouveau code, le [vert](https://github.com/amazing-source/nuit-de-l-info/runs/144833261003) 81,2 % au commit suivant, 7 min 06 s plus tard. Le classement simulé donne 87,50 points et le rang 27 à l’équipe, contre 94,22 points et le rang 7 à la source. La fiche explique le poids des premières heures sous la cible.
-3. Dans **Barème**, essayer **20 pts sur PR**. Pour cette équipe, 26 fusions sur 70 sont évaluables. Les 44 autres expliquent les bornes de 77,43 à 90 points. Réduire le délai à six minutes, puis observer **Barèmes**. Les réglages du défi restent locaux à la page.
-4. Réinitialiser le barème et consulter **Changements**. Le classement récompense la qualité maintenue. Les durées, types de changements et échantillons servent à choisir une action à examiner collectivement.
+1. Dans **Défi Toyota 2026**, ouvrir **Expliquer ce rang** pour 1 of 1’s. La livraison vaut 60/60, la trajectoire 10,94/20 et les fusions 7,43/20. Les 44 fusions sans verdict exploitable et les 34 créneaux sans mesure expliquent l’écart entre 78,37 points établis et le plafond de 96,25.
+2. Dans **Diagnostic**, ouvrir la [PR #89](https://github.com/amazing-source/nuit-de-l-info/pull/89). Le [contrôle rouge](https://github.com/amazing-source/nuit-de-l-info/runs/144830486522) mesure 63,5 % de couverture du nouveau code, le [vert](https://github.com/amazing-source/nuit-de-l-info/runs/144833261003) 81,2 % au commit suivant, 7 min 06 s plus tard. Cette PR obtient un crédit entier.
+3. Revenir au **Classement** et essayer la priorité **Fusions**. Amadeus et Unzip Me passent en tête. Dans **Détail du calcul**, ramener le délai à six minutes pour tester la règle de reprise. Les objectifs modifiés dans la page restent locaux.
+4. Réinitialiser le barème et consulter **Changements**. Examiner les PR à qualifier avant d’interpréter les cycles par type.
 
 ## Approfondir les deux dépôts de démonstration
 
@@ -67,7 +80,9 @@ Le serveur écoute sur [127.0.0.1:4188](http://127.0.0.1:4188/). `PORT` et `ANDO
 
 Pour reconstruire la version publique avec les seuls jeux fournis, exécuter `node src/site.mjs demo`. Cette commande écrit `docs/index.html` indépendamment de `ANDON_DATA`. La commande `node src/site.mjs build` génère une copie locale dans `dist/`, exclue de Git. Vérifier les fichiers sources avant toute publication.
 
-Les résultats du défi sont disponibles en [JSON](reports/classement.json) et via `GET /api/challenge`. L’endpoint `/metrics/challenge` expose les bornes, la couverture et les reprises du relevé figé. Les séries portent le préfixe `andon_challenge_`. Dans Grafana, une requête comme `andon_challenge_recoveries{edition="2026"}` donne les reprises par dépôt. La date de collecte Prometheus reste celle de la lecture de l’archive. La chronologie du défi se trouve dans les données sources.
+Le classement actuel est accessible via `GET /api/standings`. Les champs `rang_eligibles` et `rang_global` distinguent les périmètres. `/metrics/challenge` expose `andon_challenge_decision_rank` pour les 35 éligibles, `andon_challenge_decision_rank_all`, `andon_challenge_decision_points` et `andon_challenge_decision_unverified` pour les 57 dépôts. Dans Grafana, `sort(andon_challenge_decision_rank{edition="2026"})` restitue l’ordre sur une requête instantanée. La date de collecte Prometheus reste celle de la lecture de l’archive.
+
+La simulation v1 est conservée en [JSON](reports/classement.json) et via `GET /api/challenge`. Les anciennes jauges `andon_challenge_points_min` et `andon_challenge_points_max` conservent leur sens.
 
 Le diagnostic est disponible via `GET /api/proof`. Les jauges `andon_challenge_coverage_slots_met`, `andon_challenge_coverage_slots_below` et `andon_challenge_coverage_slots_unknown` de `/metrics/challenge` restituent les trois états par dépôt. `andon_challenge_merge_validation_complete` est omise quand la validation de toutes les fusions reste indéterminée ou sans objet.
 
@@ -159,7 +174,7 @@ Les jauges décrivent les 30 derniers jours civils à la date du scrape. `ANDON_
 
 ## Organisation du code
 
-- `src/edition.mjs` normalise les fichiers publics, `src/challenge.mjs` applique le barème et `src/results.mjs` partage les résultats entre exports et serveur. `src/report.mjs` génère le [rapport](reports/README.md). `src/audit.mjs` permet de rapprocher les archives de leurs sources distantes. Voir la [méthode](METHODE.md).
+- `src/edition.mjs` normalise les fichiers publics. `src/challenge.mjs` examine les contrôles et les critères de livraison. `src/proof.mjs` établit le diagnostic. `src/standings.mjs` calcule le [classement](reports/palmares.md). `src/report.mjs` génère les rapports. `src/audit.mjs` rapproche les archives des sources distantes. Voir la [méthode](METHODE.md).
 
 - `src/engine.mjs` et `src/period.mjs` calculent les épisodes, les cohortes, les objectifs, les métriques de production et les dates.
 - `src/collect.mjs` ingère et valide les événements. `src/prometheus.mjs` génère les séries. `src/site.mjs` assemble le fichier autonome ou sert l’application.
@@ -168,6 +183,6 @@ Les jauges décrivent les 30 derniers jours civils à la date du scrape. `ANDON_
 
 ## Vérification de cette version
 
-Les 39 tests couvrent notamment les seuils inclusifs, les épisodes encore dans le délai, les reprises au commit suivant, les relances, les SHA ambigus, les périmètres, les changements d’heure, la validation des instantanés, le rescannage des contrôles GitHub, les livraisons qualifiées et le serveur HTTP. Le test du serveur rapproche les huit requêtes du modèle Grafana des séries effectivement exposées.
+Les 46 tests couvrent notamment le podium, les ex æquo, les quatre pondérations, les données manquantes, les seuils inclusifs, les épisodes encore dans le délai, les reprises au commit suivant, les relances, les SHA ambigus, les périmètres, les changements d’heure, la validation des instantanés, le rescannage des contrôles GitHub, les livraisons qualifiées et le serveur HTTP. Le test du serveur rapproche les huit requêtes du modèle Grafana des séries effectivement exposées.
 
-L’interface générée a aussi été parcourue avec jsdom pour les deux dépôts, les 57 fiches, les cinq tableaux du défi et le comparateur, les deux variantes de calcul, la PR #89, les filtres et les objectifs. Le rendu visuel en navigateur et les installations distantes SonarQube, Prometheus et Grafana restent à vérifier dans leur environnement. Les données GitHub de démonstration sont réelles. Le collecteur REST autonome a été testé par rejeu, la session de développement limitant les connexions réseau directes.
+L’interface générée a aussi été parcourue avec jsdom pour les deux dépôts, les 57 fiches, les six tableaux du défi, le comparateur, les quatre profils de priorité, la PR #89, les filtres et les objectifs. Le rendu visuel en navigateur et les installations distantes SonarQube, Prometheus et Grafana restent à vérifier dans leur environnement. Les données GitHub de démonstration sont réelles. Le collecteur REST autonome a été testé par rejeu, la session de développement limitant les connexions réseau directes.

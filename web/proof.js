@@ -79,7 +79,7 @@ function showTrials() {
   const t=profiles.find(p=>p.repo===archive.experiment.repo);
   dialog('Peut-on gagner sans modifier le code ?',`<p>Simulation sur les ${profiles.length} historiques archivés. Seules les mesures changent. La livraison et les PR restent identiques. Les scénarios ne décrivent aucune manipulation constatée.</p>
     ${table(['Scénario','Scores en hausse¹','Minima en hausse²'],experiments.map(x=>`<tr><td>${esc(x.label)}</td><td>${x.raised}</td><td>${x.raisedMinimum}</td></tr>`))}
-    <p class="contest-foot">¹ Points du classement simulé avec le poids des PR fixé à zéro.<br>² Nombre de créneaux où la couverture est démontrée à la cible, sur le calendrier fixe. Ces deux indicateurs ont des unités différentes.</p>
+    <p class="contest-foot">¹ Points de la simulation v1 avec le poids des PR fixé à zéro.<br>² Nombre de créneaux où la couverture est démontrée à la cible, sur le calendrier fixe. Ces deux indicateurs ont des unités différentes.</p>
     <h3>${esc(t.team)} · exemple</h3>
     <p>Sans modification · ${number(t.trials[0].before,2)} points et ${t.history.pass} créneaux à la cible sur ${t.history.total}. Les trois scénarios sont appliqués séparément.</p>
     ${table(['Scénario','Points¹','Minimum²','Créneaux inconnus'],experiments.map((x,i)=>`<tr><td>${esc(x.label)}</td><td>${number(t.trials[i].after,2)}</td><td>${t.history.pass+t.trials[i].newGain} / ${t.history.total}</td><td>${t.trials[i].unknown}</td></tr>`))}

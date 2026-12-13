@@ -29,6 +29,30 @@ Le [règlement](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69
 - Le bonus de cinq points repose sur la durée des rouges dans le règlement. L’absence de rouge détecté et l’absence de rouge de plus de trente minutes sont deux conditions différentes. Le bonus de trois points nécessite une relation de révision. La preuve de filiation est disponible pour certains cas. Ni les trous de collecte ni le périmètre de la règle ne permettent d’attribuer automatiquement des bonus officiels.
 - Une équipe déjà au niveau cible peut n’avoir aucune pente ascendante. Andon valorise le maintien du niveau. Le volume de commits, les lignes de code, les horaires de travail et le nombre de problèmes créés n'apportent aucun point.
 
+## Classement principal
+
+Le [palmarès Andon](reports/palmares.md) applique un choix de priorités aux traces des 3 et 4 décembre 2026. Le périmètre initial retient les 35 dépôts marqués éligibles dans la publication. Le [tableau complet](reports/palmares.csv) contient les 57 dépôts, leur rang global, leur rang parmi les éligibles le cas échéant et leur rang à la source. Une équipe peut avoir changé de nom. L’unité de calcul reste le dépôt.
+
+| Axe | Points par défaut | Règle |
+|---|---:|---|
+| Livraison | 60 | Gate final validé et couverture globale plafonnée à la cible, 15 chacun. Maintenabilité et sécurité, 10 chacune pour A, 6 pour B, 3 pour C, 0 pour D ou E. Tests réussis et absence de vulnérabilité élevée ou critique signalée par Trivy, 5 chacun. |
+| Trajectoire | 20 | 10 × nombre de créneaux à la cible sur les 64 premiers / 64, plus 10 × nombre de créneaux à la cible sur les 16 derniers / 16. Cible initiale de 80 % de couverture globale. |
+| Fusions | 20 | 20 × somme des crédits / nombre total de PR fusionnées pendant le défi. Le dernier contrôle Sonar observé avant fusion doit porter sur le dernier SHA de la PR. Vert, 1 crédit. Vert avec au moins une reprise au-delà de 30 minutes, 0,5. Rouge, 0. |
+
+**Pourquoi ces choix ?** La livraison reste majoritaire. La moitié des points de trajectoire est réservée aux quatre dernières heures pour reconnaître une reprise durable. Un créneau de fin pèse donc quatre fois autant qu’un créneau des seize premières heures. Un bon départ reste valorisé. Les corrections rapides reçoivent le même crédit qu’un passage direct au vert, sans prime à la création d’un incident. La grille de temps fixée à l’avance empêche d’améliorer les points démontrés en masquant des mesures faibles ou en répétant les bonnes.
+
+**Calcul du rang.** Les trois fractions sont multipliées par les poids du profil. La somme est arrondie au centième après pondération. Le rang vaut un plus le nombre de dépôts du périmètre dont le total est strictement supérieur. Les égalités suivent le schéma 1, 2, 2, 4. Le filtre de recherche conserve le rang du périmètre. Les profils Livraison (80/10/10), Trajectoire (40/40/20) et Fusions (40/20/40) testent les priorités sur les mêmes observations. Le réglage du poids des PR de la simulation v1 reste indépendant.
+
+**Traçabilité et incertitude.** La borne basse crédite uniquement les preuves disponibles. La borne haute ajoute le maximum de chaque critère inconnu, créneau absent et fusion sans verdict exploitable. En l’absence de toute fusion, la composante entière reste inconnue. Le meilleur rang compte les autres bornes basses strictement au-dessus de son plafond, plus un. Le pire compte les autres plafonds strictement au-dessus de son minimum, plus un. Ces extrêmes ne décrivent aucune probabilité. La méthode avantage les dépôts les mieux instrumentés. Six des 35 dépôts éligibles n’ont aucune fusion observable. Les intervalles de 30 dépôts éligibles permettent encore mathématiquement une place dans les trois premiers.
+
+**Vérifications avant décision.** Des PR faciles au vert peuvent diluer le poids d’un rouge dans une moyenne. Un seul verdict rouge final déclenche donc une revue visible, même pour l’équipe en tête. Examiner le SHA, la branche visée et les contrôles exigés par le règlement avant de décider l’éligibilité. Les alertes ne sont jamais effacées par des PR supplémentaires. Vérifier également l’intégrité du périmètre de couverture et les comportements effectivement exercés par les tests. Un pourcentage élevé peut coexister avec des défauts non détectés.
+
+**Cas d’étude.** Pour 1 of 1’s, 60 + 10 × (6/64 + 16/16) + 20 × 26/70 donne 78,37 points établis. Les 34 créneaux inconnus et 44 fusions sans verdict exploitable représentent jusqu’à 17,88 points supplémentaires. Les 24 créneaux sous la cible coûtent 3,75 points de manière certaine. La [PR #89](https://github.com/amazing-source/nuit-de-l-info/pull/89), revenue au vert en 7 min 06 s, reçoit un crédit entier. Sa couverture de nouveau code ne remplace jamais une mesure de couverture globale du dépôt.
+
+**Performance des équipes.** Le [détail par type](reports/changements.csv) expose les nombres de fusions et les cycles médians entre ouverture et fusion, ainsi que les validations, reprises lentes et inconnues. Chaque classement par type est une suggestion issue du titre ou des étiquettes. Les PR « À qualifier » restent visibles. Le nombre de PR, leur vitesse, les lignes de code et le nombre de commits ne déterminent aucun point. Avant de conclure à une différence de performance, examiner un échantillon de changements de difficulté similaire avec les équipes.
+
+**Action proposée.** La fiche et le CSV utilisent la première vérification applicable. Les risques de livraison, les fusions au rouge et les reprises lentes passent avant les lacunes de collecte. Viennent ensuite les pertes de couverture récentes, les relevés manquants, puis les écarts plus anciens. Quand ces indicateurs sont satisfaits, vérifier la capacité des tests à détecter une régression. Cette suggestion aide à organiser la revue sans ajouter de points.
+
 ## Diagnostic par preuves
 
 Le [rapport de diagnostic](reports/diagnostic.md) commence par les objectifs de l’équipe. Le classement à points reste disponible pour la discussion des pondérations. Le diagnostic utilise les mêmes événements et sépare ce que l’on peut conclure des préférences du jury.
@@ -67,7 +91,7 @@ Pour reproduire, utiliser Node 24, une copie de confiance de Nuit de l’Info au
 
 Fixer les critères et les heures avant le départ. Archiver les verdicts et la configuration de couverture côté organisateur, même quand aucun nouveau commit n’arrive. Distinguer explicitement une mesure reconduite d’une exécution nouvelle. Sur des scénarios fonctionnels convenus avec les équipes, faire vérifier séparément les résultats attendus et les délais. Examiner les cas indécidables avec des preuves complémentaires de fonctionnement, ou laisser les équipes à égalité sur le volet technique. Ne pas traiter une absence de données comme une faute de l’équipe.
 
-## Barème commun, version 1.1
+## Simulation v1, barème historique 1.1
 
 Les poids sont un choix d’analyse explicite, modifiable dans le code. Les cibles et le poids des PR sont modifiables dans l’interface. Aucun poids n’a été appris sur le classement.
 
@@ -88,7 +112,7 @@ La série du rescannage est un échantillonnage rétrospectif. Seuls les points 
 
 La borne basse additionne les points démontrés. La borne haute ajoute le maximum de chaque composante indisponible. Les composantes disponibles sont additionnées avant arrondi à deux décimales. Le rang de preuve vaut un plus le nombre de bornes basses strictement supérieures. Le meilleur rang compte les autres bornes basses au-dessus de la borne haute du dépôt. Le pire compte les autres bornes hautes au-dessus de sa borne basse. Les ex æquo restent ex æquo. Ces bornes couvrent les critères manquants, sans valeur d’intervalle de confiance statistique. Un classement par borne basse favorise la traçabilité. Les dépôts incomplets ne doivent pas être comparés au seul rang.
 
-## Sensibilité du résultat
+## Sensibilité de la simulation v1
 
 La version initiale utilisait l’heure du commit pour regrouper les mesures. Sur les 1 423 points conservés, 222 présentent au moins une heure de décalage entre le créneau et le commit. Avec les mêmes poids, passer à l’heure du créneau modifie 13 rangs. Le [rapport de sensibilité](reports/sensibilite.md) reconstitue la première version pour garder la trace de cette correction.
 
@@ -118,16 +142,17 @@ Un épisode commence au premier rouge et se termine au vert suivant observé sur
 
 Les deux résultats à 85 décrivent des sous-ensembles différents. Les 20 épisodes sans retour observé peuvent inclure des PR abandonnées. Un dernier verdict rouge invite à vérifier une fusion, sans établir à lui seul un défaut en production. Les réécritures Git, certains workflows absents, les contrôles expirés et les révisions sans Actions peuvent cacher des événements. Une équipe sans PR peut avoir appliqué d’autres contrôles.
 
-### Variante donnant un poids aux PR
+### Simulation v1 avec un poids configurable pour les PR
 
 On exige un verdict du dernier SHA de la PR et que ce verdict soit le dernier observé avant fusion. Une validation verte rapporte une unité, ou une demi-unité si au moins une reprise dépasse la cible de délai. Un dernier verdict rouge rapporte zéro. La protection affichée est la moyenne des unités sur les seules fusions évaluables. Son taux d’observation est toujours indiqué. L’absence de rouge visible ne démontre pas un premier passage réussi.
 
-Le barème commun donne zéro poids à ce signal afin d’inclure les flux de travail sans PR. La variante remplace une part `w` des 100 points par ce signal. Pour `M` fusions dont `E` observées et un cumul de crédit `C`, la contribution est comprise entre `w × C / M` et `w × (C + M − E) / M`. Sans fusion, l’intervalle s’étend de 0 à `w`. On ajoute aux deux bornes la borne correspondante du barème de base au centième multipliée par `1 − w/100`. Le scénario fourni prend `w = 20`. Une cible plus stricte peut modifier cette variante sans modifier le barème commun.
+Le barème historique v1 donne par défaut zéro poids à ce signal afin d’inclure les flux de travail sans PR. La variante remplace une part `w` des 100 points par ce signal. Pour `M` fusions dont `E` observées et un cumul de crédit `C`, la contribution est comprise entre `w × C / M` et `w × (C + M − E) / M`. Sans fusion, l’intervalle s’étend de 0 à `w`. On ajoute aux deux bornes la borne correspondante du barème de base au centième multipliée par `1 − w/100`. Le scénario fourni prend `w = 20`. Une cible plus stricte peut modifier cette variante sans modifier la simulation v1 par défaut.
 
 ### Vérification manuelle sur 1 of 1’s
 
 - Au classement publié, l’équipe est septième avec 94,22 points et zéro en résilience. Le rescannage répertorie les deux graphies du nom. La ligne de référence passe au rang 12 avec 73,27 points.
-- Andon donne 60/60 à la livraison, 20 × 18/27 pour les relevés v2 et 14,16/20 pour les 13 heures de couverture documentées. Le total avant arrondi donne **87,50/100**. Le rang sur preuves est 27, avec une plage de 27 à 31 selon les données manquantes ailleurs.
+- Le [classement principal](reports/palmares.md) donne 78,37/100 et la 14ᵉ place sur les deux périmètres.
+- La simulation v1 donne 60/60 à la livraison, 20 × 18/27 pour les relevés v2 et 14,16/20 pour les 13 heures de couverture documentées. Le total avant arrondi donne **87,50/100**. Le rang sur preuves est 27, avec une plage de 27 à 31 selon les données manquantes ailleurs.
 - Sur la [PR #89](https://github.com/amazing-source/nuit-de-l-info/pull/89), le [rouge](https://github.com/amazing-source/nuit-de-l-info/runs/144830486522) à 05 h 56 min 07 s et le [vert](https://github.com/amazing-source/nuit-de-l-info/runs/144833261003) à 06 h 03 min 13 s confirment 63,5 % puis 81,2 % de couverture du nouveau code. La fusion suit 29 secondes plus tard. Le journal du scanner mesure 425,175 secondes et les contrôles GitHub 426 secondes. Les horloges restent distinctes.
 - Deux des 72 fusions de la vue du dépôt précèdent midi. Dans la fenêtre du défi, les 26 fusions évaluables sur 70 donnent une protection observée de 100 %. Pour la variante à 20 points, les 44 fusions restantes laissent le score entre 77,43 et 90.
 

@@ -2,7 +2,7 @@
 
 Le classement de simulation départage les équipes selon des poids choisis. Le diagnostic examine séparément la livraison, le maintien de la couverture, les fusions et les reprises. Les 57 dépôts sont présentés par ordre alphabétique.
 
-[Méthode](../METHODE.md) · [Données CSV](diagnostic.csv) · [Preuves des reprises](episodes.csv) · [Classement simulé](README.md)
+[Classement Andon](palmares.md) · [Méthode](../METHODE.md) · [Données CSV](diagnostic.csv) · [Preuves des reprises](episodes.csv) · [Simulation v1](README.md)
 
 ## Robustesse face à des données incomplètes
 

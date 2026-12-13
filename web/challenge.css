@@ -1,3 +1,38 @@
+.panel.trophy{padding:21px 23px}
+.trophy-top,.rank-selects,.rank-key,.review-rank{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.trophy-top{justify-content:space-between}
+.trophy-top p{margin:5px 0 0;color:var(--muted);font-size:.875rem}
+.rank-selects label{font-size:.8rem;color:var(--muted);font-weight:600}
+.rank-selects select{display:block;width:100%;margin-top:5px;padding:8px 10px;border:1px solid #c9d4db;border-radius:8px;background:#fff;color:var(--ink);font-size:.87rem;font-weight:500}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:19px 0 14px}
+.podium-item{display:grid;grid-template-columns:1fr auto;align-content:start;gap:7px 10px;padding:16px 18px;background:#f7f9fb;border:1px solid var(--line);border-radius:11px;text-align:left;color:var(--muted);font-size:.8rem}
+.podium-item:first-child{background:#edf9f5;border-color:#aedecf}
+.podium-item:hover{border-color:var(--sea)}
+.podium-item .rank-n{font-weight:650;color:var(--sea);align-self:center}
+.podium-item strong{font-size:1.04rem;overflow-wrap:anywhere;line-height:1.35;color:var(--ink)}
+.podium-item .rank-pts{grid-area:1 / 2;font-size:1.3rem;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.podium-item small{font-size:.8rem;font-weight:500;color:var(--muted)}
+.podium-item strong,.podium-item .stack,.podium-item span:last-child{grid-column:1/-1}
+.podium-item .stack{display:flex;gap:0;overflow:hidden;height:7px;background:#e2e8ec;border-radius:4px;margin-top:3px}
+.rank-key{font-size:.83rem;color:var(--muted);gap:8px 17px}
+.rank-key span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px}
+.podium-item i:first-child,.rank-key span:first-child:before{background:#139e82}
+.podium-item i:nth-child(2),.rank-key span:nth-child(2):before{background:#5276da}
+.podium-item i:nth-child(3),.rank-key span:nth-child(3):before{background:#e7a24a}
+.rank-key .text-btn{margin-left:auto}
+.review-rank{padding:12px 15px;border-radius:8px;background:#fff5e3;color:#7e4c04;margin-top:15px;font-size:.86rem;line-height:1.55;flex-wrap:nowrap}
+.review-rank .text-btn{display:inline;text-decoration:underline;color:inherit}
+.board .current-rank td{background:#e6f7f1}
+.board .current-rank td:first-child{box-shadow:inset 3px 0 var(--sea);color:var(--sea)}
+.board small.red-flag{color:#ac4026}
+@media(max-width:850px){
+  .panel.trophy{padding:16px}
+  .rank-selects{flex:1 1 100%}
+  .rank-selects label{flex:1 1 180px}
+  .podium{grid-template-columns:1fr;gap:8px}
+  .podium-item{gap:4px;padding:10px 14px}
+  .rank-key .text-btn{margin-left:0}
+}
 .case-note{display:flex;align-items:center;gap:15px;background:#e5f5f0;padding:16px 21px;border:1px solid #c1e6d9;border-radius:13px;font-size:.94rem;color:#105947}
 .case-note p{font-size:.875rem;line-height:1.55;color:#316457;margin:2px 0}
 .case-note .text-btn{display:inline;text-decoration:underline}
