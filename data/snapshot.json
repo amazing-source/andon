@@ -4206,7 +4206,304 @@
       ],
       "measures": [],
       "deployments": [],
-      "mainWorkflow": "TPS Challenge — Appel de l'usine qualité"
+      "mainWorkflow": "TPS Challenge — Appel de l'usine qualité",
+      "inventory": {
+        "scans": [
+          {
+            "scope": "repository",
+            "at": "2026-12-04T06:17:39.901Z",
+            "source": "https://github.com/amazing-source/nuit-de-l-info/actions/runs/47280060663/artifacts/15814269744",
+            "version": "2f8b1f757835c2373dfec06097367a8a8913bd30",
+            "complete": true,
+            "missing": 0,
+            "count": 144
+          }
+        ],
+        "issues": []
+      },
+      "qualityHistory": [
+        {
+          "at": "2026-12-03T18:30:00+00:00",
+          "coverage": 18.4,
+          "sha": "f23501895391d7a6e8f42d52099863f719966a3b",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T19:45:00+00:00",
+          "coverage": 18.4,
+          "sha": "33c2854f1ab610556492c968637e2b7143f99e93",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T20:15:00+00:00",
+          "coverage": 19.3,
+          "sha": "c5533ee23d6ad347326d04ce5201d20583a33d4d",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T20:30:00+00:00",
+          "coverage": 19.1,
+          "sha": "e11b682522818d47979a8649dbab85f9226fc36a",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T20:45:00+00:00",
+          "coverage": 22.6,
+          "sha": "ce041f8d20dd0b5fd75dbec407cbb32888ae5edb",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T21:00:00+00:00",
+          "coverage": 24.3,
+          "sha": "4c3d57ed0e1a8c23135fec32856711dfe26d2406",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T21:15:00+00:00",
+          "coverage": 36.3,
+          "sha": "0582df65e81800147e90bc3e3337de0ee1370c10",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T21:30:00+00:00",
+          "coverage": 38.7,
+          "sha": "f62afeaa3d642db3738ec1ad04cc297fa57b6229",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T21:45:00+00:00",
+          "coverage": 39.9,
+          "sha": "643baee17e324b83bd1fd60c559b5318389e13b6",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T22:00:00+00:00",
+          "coverage": 40.2,
+          "sha": "56409a9ed6455e468ee86b17f739610c4ceb036e",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T22:15:00+00:00",
+          "coverage": 42.4,
+          "sha": "7110b23c1be342bbbf48626b9d8b8fe72b199ae6",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T22:30:00+00:00",
+          "coverage": 51.9,
+          "sha": "1f67959e857d8365cb225902c3eff0ed47dcf46b",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T22:45:00+00:00",
+          "coverage": 54.5,
+          "sha": "b83dbdc43a2fa26571d00c0e2d6f97e748d71fab",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T23:00:00+00:00",
+          "coverage": 53.5,
+          "sha": "d769abf109089898a1e70702d7d02d15f36d35f2",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T23:15:00+00:00",
+          "coverage": 53.4,
+          "sha": "7cea7c611a94b1565382e291e7d75b23559d73f0",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T23:30:00+00:00",
+          "coverage": 51.3,
+          "sha": "1eb3169f7545c74d365e8c5a420c53307f478ae9",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-03T23:45:00+00:00",
+          "coverage": 51.2,
+          "sha": "e26a3a65442fa42a365443c0da5e384af34cb81b",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T00:00:00+00:00",
+          "coverage": 51.2,
+          "sha": "29c821765a0affa6163dc0a9068e4ce285c2be49",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T00:15:00+00:00",
+          "coverage": 51.2,
+          "sha": "5944fe08bb7a7441398bf2a49b3cc6eeb25b5bd7",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T00:30:00+00:00",
+          "coverage": 78.6,
+          "sha": "b6f5e2ad57cf83112cc67326a5ff765a69f25cf9",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T00:45:00+00:00",
+          "coverage": 78.6,
+          "sha": "a0514149f8a768b039b90f4ec6251b8dad5b7015",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T01:00:00+00:00",
+          "coverage": 77.9,
+          "sha": "70a8bf6fb4879149b149ae6011c6b24c0763b182",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T01:15:00+00:00",
+          "coverage": 77.9,
+          "sha": "aec84cdb56ac7132ff9d1ccae68a6391505a94d0",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T01:30:00+00:00",
+          "coverage": 79.2,
+          "sha": "ffc18ef5d0fa52ef1984335de033ce71f517190d",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T01:45:00+00:00",
+          "coverage": 80.6,
+          "sha": "7e8fe850a80543286d422f458ab3e10e495a7c07",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T02:00:00+00:00",
+          "coverage": 80.6,
+          "sha": "89b931f8ebff23e89b707ecd4ffee077b24e69dc",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T02:15:00+00:00",
+          "coverage": 82.6,
+          "sha": "8b781fd30f91fff923c01c5e23d49b8dcbdd0743",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T02:30:00+00:00",
+          "coverage": 82.6,
+          "sha": "e802f236569019eec6e4aed35a2db5ff048dd4e2",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T02:45:00+00:00",
+          "coverage": 82.6,
+          "sha": "bfe20e7bca2c4d395c68b07f5224b6e7d1206888",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T03:00:00+00:00",
+          "coverage": 83.7,
+          "sha": "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T03:15:00+00:00",
+          "coverage": 83.7,
+          "sha": "98f6bd4963bca69353242af3a72df43d5e651c9f",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T03:30:00+00:00",
+          "coverage": 83.7,
+          "sha": "55e1eb979e24f51a272979ab04edf23bb259985a",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T03:45:00+00:00",
+          "coverage": 86.7,
+          "sha": "defdc234d4e96c021a2420c2aedfde1bdd00e664",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T04:00:00+00:00",
+          "coverage": 88.4,
+          "sha": "8d11687e94e55e567b0d8be8bc75af3e62687d76",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T04:15:00+00:00",
+          "coverage": 88.4,
+          "sha": "a49332c568f59ecf1d89fb91084a05c5a032b224",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T04:30:00+00:00",
+          "coverage": 88.4,
+          "sha": "86bdb33fe13a6cb362c612398b0a6d833a36bacf",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T04:45:00+00:00",
+          "coverage": 88.4,
+          "sha": "8d4372e54259199144efa2029b9969bdd90252d0",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T05:00:00+00:00",
+          "coverage": 88.4,
+          "sha": "a15593218c644da25444d005fef7b9d075b1f1f5",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T05:15:00+00:00",
+          "coverage": 90.3,
+          "sha": "ece173837ea890f6e7cadbf592559d94825a3346",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T05:30:00+00:00",
+          "coverage": 90.3,
+          "sha": "ea33fb3f1b1a5e03224b079e2deb62ee0a9358da",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T05:45:00+00:00",
+          "coverage": 90.3,
+          "sha": "9646a5c44fb4363f4ba5bae0bf1f10d3f6ba8bc5",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T06:00:00+00:00",
+          "coverage": 90.6,
+          "sha": "43c1b604434c9a9178b3f3eb41177509c88efb63",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T06:15:00+00:00",
+          "coverage": 90.9,
+          "sha": "2f8b1f757835c2373dfec06097367a8a8913bd30",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T06:30:00+00:00",
+          "coverage": 90.9,
+          "sha": "55544892b69477dd37fb6a075673961731d9e6d8",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T06:45:00+00:00",
+          "coverage": 90.9,
+          "sha": "415d47806d95f789b09bbfaf5b5a7aae308ce1bb",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T07:00:00+00:00",
+          "coverage": 90.9,
+          "sha": "707130b3a11a4936ff0bc35592899088216a2b5c",
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
+        },
+        {
+          "at": "2026-12-04T07:05:26.676154+00:00",
+          "coverage": 90.9,
+          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/leaderboard.json"
+        }
+      ]
     },
     {
       "repo": "amazing-source/testhunch",

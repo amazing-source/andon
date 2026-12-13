@@ -1,0 +1,24 @@
+groups:
+  - name: andon
+    rules:
+      - alert: AndonDependency
+        expr: count by (cve) (max by (cve,repo) (andon_dependency_alert == 1))
+        labels:
+          severity: high
+        annotations:
+          summary: '{{ $labels.cve }} · {{ $value }} application(s) à traiter'
+          description: 'Consulter Alertes CVE dans Andon pour les équipes, les environnements et les preuves. Une application ne compte qu’une fois.'
+      - alert: AndonScanMissing
+        expr: (andon_production_scan_current == 0) or on (repo,team) (andon_scan_collection_error == 1)
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: '{{ $labels.repo }} · vérifier les scans de {{ $labels.team }}'
+      - alert: AndonUnavailable
+        expr: up{job="andon"} == 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Collecte des signaux Andon interrompue'

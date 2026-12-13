@@ -6,6 +6,9 @@ on:
       - "compose.yaml"
       - "monitoring/**"
       - "src/**"
+      - "web/**"
+      - "action.yml"
+      - "package.json"
       - "test/**"
       - "data/*.json"
       - ".github/workflows/monitoring.yml"
@@ -22,12 +25,22 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+      - name: Tests du moteur et du serveur
+        run: docker run --rm -v "$PWD:/app:ro" -w /app node:24-alpine node --test
+      - name: Créer un rapport de test isolé pour l'action locale
+        run: |
+          node -e 'console.log(JSON.stringify({SchemaVersion:2,CreatedAt:new Date().toISOString(),ArtifactType:"repository",Metadata:{Commit:process.env.GITHUB_SHA},Results:[{Packages:[{Identifier:{PURL:"pkg:npm/example@1"}}]}]}))' > "$RUNNER_TEMP/fixture.json"
+      - name: Vérifier l'action composite sur ce rapport de test
+        uses: ./
+        with:
+          report: ${{ runner.temp }}/fixture.json
       - name: Démarrer les trois services
         run: docker compose up -d --wait --wait-timeout 180
       - name: Valider les fichiers et les séries avec promtool
         shell: bash
         run: |
           docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
+          docker compose exec -T -w /etc/prometheus prometheus promtool test rules rules.test.yml
           # La fenêtre historique est en jours civils (andon_window_days), pas en secondes.
           curl -fsS http://127.0.0.1:4188/metrics | docker compose exec -T prometheus promtool check metrics --extended --lint=none
           curl -fsS http://127.0.0.1:4188/metrics/challenge | docker compose exec -T prometheus promtool check metrics --extended

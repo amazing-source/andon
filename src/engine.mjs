@@ -177,7 +177,17 @@ export function validData(data) {
     (c.number == null || Number.isSafeInteger(c.number)) && typeof c.sha==='string' && (c.at == null || date(c.at)) && (!c.gate ||
     (date(c.at) && ['pass','fail','unknown'].includes(c.gate) && /^[a-f0-9]{7,64}$/i.test(c.sha)));
   if (data?.schema!==1 || !date(data.capturedAt) || !Array.isArray(data.projects) || !data.projects.length) return false;
+  const scope=s=>s && ['production','repository'].includes(s.scope) && date(s.at);
+  const inventory=x=>Array.isArray(x.scans) && unique(x.scans,s=>s?.scope) &&
+    x.scans.every(s=>scope(s)&&Number.isSafeInteger(s.count)&&s.count>=0&&typeof s.version==='string'&&typeof s.complete==='boolean') &&
+    (!x.failed || Array.isArray(x.failed)) && Array.isArray(x.issues) &&
+    x.issues.every(i=>scope(i)&&typeof i.id==='string'&&date(i.since)&&['HIGH','CRITICAL'].includes(i.severity)&&
+      Array.isArray(i.components)&&i.components.every(c=>c&&typeof c.component==='string')&&(!i.closed||date(i.closed.at))) &&
+    unique(x.issues,i=>i.scope+'|'+i.id);
   return data.projects.every(p=>p && /^[\w.-]+\/[\w.-]+$/.test(p.repo) && typeof p.team==='string' && p.team &&
+    (!p.inventory || inventory(p.inventory)) && (!p.contact||typeof p.contact==='string') &&
+    (!p.qualityHistory || (Array.isArray(p.qualityHistory) && p.qualityHistory.every(m=>date(m.at)))) &&
+    (!p.sonarGate || (date(p.sonarGate.at)&&['pass','fail','unknown'].includes(p.sonarGate.gate))) &&
     (!p.goals || Object.entries(p.goals).every(([k,v])=>Object.hasOwn(defaults,k) && Number.isFinite(v) && v>0 &&
       (!['first','coverage'].includes(k) || v<=100))) &&
     (!p.productionWindow || (date(p.productionWindow.start) && date(p.productionWindow.end) && p.productionWindow.start<=p.productionWindow.end)) &&

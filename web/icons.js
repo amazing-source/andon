@@ -1,4 +1,6 @@
 const glyphs = {
+  portfolio:'M3 4h7v6H3z M14 4h7v6h-7z M3 14h7v6H3z M14 14h7v6h-7z',
+  alerts:'M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9 M10 21h4',
   challenge:'M4 20V10h5v10M9 20V4h6v16M15 20v-7h5v7M2 20h20',
   overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   quality:'M12 2 3.5 5.5V12c0 5 4.5 8.5 8.5 10 4-1.5 8.5-5 8.5-10V5.5Z M8.5 12l2.4 2.4L16 9',

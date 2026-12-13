@@ -21,7 +21,7 @@ async function waitForServices(){
         if(target?.health!=='up')throw Error('Collecte en attente · '+job+' '+(target?.lastError||''));
       }
       assert.equal((await json(grafana+'/api/health')).database,'ok');
-      const boards=await Promise.all(['andon-flow','andon-toyota'].map(async uid=>
+      const boards=await Promise.all(['andon-flow','andon-toyota','andon-parc'].map(async uid=>
         (await json(grafana+'/api/dashboards/uid/'+uid)).dashboard));
       return boards;
     }catch(error){
@@ -52,9 +52,11 @@ async function viaGrafana(expr){
 }
 
 const boards=await waitForServices();
-console.log('Deux cibles Prometheus actives et deux tableaux Grafana accessibles.');
+console.log('Deux cibles Prometheus actives et trois tableaux Grafana accessibles.');
+const rules=(await json(prometheus+'/api/v1/rules')).data.groups.flatMap(g=>g.rules);
+for(const name of ['AndonDependency','AndonScanMissing','AndonUnavailable'])assert.ok(rules.some(r=>r.name===name),name);
 for(const dashboard of boards){
-  const file=dashboard.uid==='andon-flow'?'grafana.json':'grafana-toyota.json';
+  const file=dashboard.uid==='andon-flow'?'grafana.json':'grafana-'+dashboard.uid.slice(6)+'.json';
   const expected=JSON.parse(await readFile(new URL(file,import.meta.url),'utf8'));
   assert.equal(dashboard.panels.length,expected.panels.length);
   for(const panel of dashboard.panels){
@@ -64,7 +66,7 @@ for(const dashboard of boards){
     for(const target of panel.targets){
       const expr=target.expr.replaceAll('${repo}',sample);
       const values=await query(expr);
-      if(expr==='andon_sonar_coverage'){
+      if(['andon_sonar_coverage','andon_dependency_alert'].includes(expr)){
         assert.equal(values.length,0,'Mesure absente de la démonstration · '+expr);
       }else{
         assert.ok(values.length&&values.every(Number.isFinite),'Série vide ou invalide · '+expr);
@@ -75,7 +77,11 @@ for(const dashboard of boards){
 }
 const api=await json('http://127.0.0.1:4188/api/standings');
 const row=api.rows.find(x=>x.depot===sample);
+const portfolio=await json('http://127.0.0.1:4188/api/portfolio');
 for(const [expr,expected] of [
+  ['andon_portfolio_score{repo="'+sample+'"}',portfolio.rows.find(r=>r.repo===sample).score],
+  ['andon_scan_packages{repo="'+sample+'",scope="repository"}',144],
+  ['count(andon_production_scan_current == 0)',2],
   ['count(andon_challenge_decision_rank_all)',api.rows.length],
   ['count(andon_challenge_decision_rank)',api.rows.filter(t=>t.rang_eligibles!=null).length],
   ['andon_challenge_decision_rank{repo="'+sample+'"}',row.rang_eligibles],

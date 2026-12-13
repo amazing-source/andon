@@ -1,5 +1,6 @@
 import {analyze, defaults} from './engine.mjs';
 import {dayOf, period, shiftDay} from './period.mjs';
+import {fleet} from './fleet.mjs';
 
 function quote(label) {
   return String(label).replaceAll('\\','\\\\').replaceAll('"','\\"').replaceAll('\n','\\n');
@@ -10,6 +11,8 @@ export function exposition(data, days=30, reference=new Date()) {
   const window = period(shiftDay(end,1-days),end);
   window.to = Math.min(window.to,reference.getTime());
   const families = new Map();
+  const portfolio=fleet(data,reference);
+  const rows=new Map(portfolio.rows.map(r=>[r.repo,r]));
   for (const project of data.projects) {
     const labels = 'repo="'+quote(project.repo)+'",team="'+quote(project.team)+'"';
     function gauge(name,help,value,extra='') {
@@ -17,6 +20,22 @@ export function exposition(data, days=30, reference=new Date()) {
       const key='andon_'+name;
       if (!families.has(key)) families.set(key,['# HELP '+key+' '+help,'# TYPE '+key+' gauge']);
       families.get(key).push(key+'{'+labels+extra+'} '+value);
+    }
+    const row=rows.get(project.repo);
+    gauge('portfolio_score','Quality points on observed criteria only, out of 100.',row.score);
+    gauge('portfolio_target','Application quality target out of 100.',row.policy.target);
+    gauge('portfolio_status','One current decision per application.',1,',status="'+row.priority+'"');
+    gauge('portfolio_checked_ratio','Share of merged PRs with a verdict on their final revision.',row.checks==null?null:row.checks/100);
+    gauge('production_scan_current','Fresh full production scan with deployment evidence.',Number(row.covered));
+    gauge('scan_collection_error','One when the latest Trivy import failed.',Number(row.failed.length>0));
+    for(const scan of row.scans){
+      const label=',scope="'+quote(scan.scope)+'"';
+      gauge('scan_timestamp_seconds','Time Trivy generated this report.',Date.parse(scan.at)/1000,label);
+      gauge('scan_packages','Distinct versioned package URLs in this scan.',scan.count,label);
+    }
+    for(const issue of project.inventory?.issues||[])if(!issue.closed){
+      gauge('dependency_alert','Unresolved high or critical finding by scope.',1,
+        ',cve="'+quote(issue.id)+'",scope="'+quote(issue.scope)+'",severity="'+quote(issue.severity)+'"');
     }
     const a=analyze([project],{...window,goals:{...defaults,...project.goals}});
     gauge('snapshot_timestamp_seconds','Time when the snapshot was collected.',Date.parse(data.capturedAt)/1000);

@@ -26,11 +26,11 @@ function link(url,label) {
   if (!/^https:\/\/[^/]+/i.test(url||'')) return esc(label);
   return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon('link',14)}</a>`;
 }
-const nav = {challenge:'Défi Toyota 2026',overview:'Vue d’ensemble',quality:'Qualité du code',changes:'Changements',incidents:'Régressions',targets:'Objectifs',production:'Production',sources:'Sources de données',help:'Méthodologie'};
+const nav = {portfolio:'Parc applicatif',alerts:'Alertes CVE',challenge:'Défi Toyota 2026',overview:'Vue d’ensemble',quality:'Qualité du code',changes:'Changements',incidents:'Régressions',targets:'Objectifs',production:'Production',sources:'Sources de données',help:'Méthodologie'};
 const colors={feature:'#139e82',fix:'#5276da',maintenance:'#e7a24a',docs:'#8971c9',unknown:'#99a5b4'};
 let state, report, selected, targets, span;
 function reset() {
-  state={page:'overview',repo:data.projects[0].repo,team:data.projects[0].team,
+  state={page:'portfolio',fleetSearch:'',fleetTeam:'',fleetStatus:'',repo:data.projects[0].repo,team:data.projects[0].team,
     range:null,series:'duration',kind:'all',search:'',status:'all',inspection:'all',offset:0};
   compute();
 }
@@ -69,32 +69,35 @@ const head = (title,extra='',subtitle='')=>`<div class="panel-head"><div><h2>${t
 function shell(body) {
   const proj=selected[0];
   const competition=state.page==='challenge';
+  const globalView=['portfolio','alerts'].includes(state.page);
   const repoTitle=state.repo ? state.repo.split('/')[1] : 'Tous les dépôts';
   const menu = keys=>keys.map(k=>`<button data-action="go:${k}" class="nav-item" ${state.page===k?'aria-current="page"':''}>${icon(k,19)}${nav[k]}${k==='incidents'&&report.unclosed.length?`<b>${report.unclosed.length}</b>`:''}</button>`).join('');
   return `<div class="backdrop" data-action="menu"></div><aside>
     <div class="brand">${mark}Andon</div>
-    <button class="team" data-action="project"><span class="team-icon">${icon('users',19)}</span><span><small>Équipe</small><strong>${esc(proj.team)}</strong></span>${icon('down',15)}</button>
     <nav aria-label="Navigation principale">
+      <div class="nav-title">Toutes les équipes</div>${menu(['portfolio','alerts'])}
+      <div class="nav-title">Dépôt sélectionné</div>
+      <button class="team" data-action="project"><span class="team-icon">${icon('users',19)}</span><span><small>${esc(proj.team)}</small><strong>${esc(repoTitle)}</strong></span>${icon('down',15)}</button>
+      ${menu(['overview','quality','changes','incidents','production','targets','sources'])}
       <div class="nav-title">Nuit de l’Info</div>${menu(['challenge'])}
-      <div class="nav-title">Dépôt sélectionné</div>${menu(['overview','quality','changes','incidents','production'])}
-      <div class="nav-title">Pilotage</div>${menu(['targets','sources'])}
     </nav>
     <div class="foot">${menu(['help'])}<div class="snapshot">${icon('clock',16)}<span>Collecte du ${dateText(data.capturedAt,true)}</span></div></div>
   </aside>
   <div class="frame"><header>
     <button class="icon-btn mobile" data-action="menu" aria-label="Menu">${icon('menu',22)}</button>
-    ${competition?`<div class="repo">${icon('users',19)}<span>Nuit de l’Info <span class="owner"> / 3–4 décembre 2026</span></span></div>
+    ${globalView?`<div class="repo">${icon('users',19)}<span>${new Set(data.projects.map(p=>p.team)).size} équipe(s) <span class="owner"> / ${data.projects.length} application(s)</span></span></div>
+    <div class="toolbar">${action('Sources','go:sources','sources','button dates')}${action('CSV','fleetCSV','export','button primary export')}</div>`:competition?`<div class="repo">${icon('users',19)}<span>Nuit de l’Info <span class="owner"> / 3–4 décembre 2026</span></span></div>
     <div class="toolbar">${action('Barème','rules','settings','button dates')}${action('CSV','challengeCSV','export','button primary export')}</div>`:`
     <button class="repo" data-action="project" title="Changer de dépôt ou d’équipe">${icon('repo',19)}<span>${state.repo?`<span class="owner">${esc(state.repo.split('/')[0])} <em>/</em> </span>`:''}${esc(repoTitle)}</span>${icon('down',15)}</button>
     <div class="toolbar">${action(esc(labelRange(...span.dates))+icon('down',14),'dates','calendar','button dates')}
       <button class="button primary export" data-action="export" aria-label="Exporter">${icon('export',17)}<span>Exporter</span></button></div>`}
   </header>
   <main id="content" tabindex="-1"><div class="title-row"><h1>${nav[state.page]}</h1>
-    ${competition?tag('Relecture indépendante','blue','info'):state.page==='targets'?action('Modifier les objectifs','goals','settings'):state.page==='sources'?action('Importer un instantané','upload','upload'):''}</div>
+    ${globalView?tag('Situation au '+dateText(currentFleet.at,true),'blue','clock'):competition?tag('Relecture indépendante','blue','info'):state.page==='targets'?action('Modifier les objectifs','goals','settings'):state.page==='sources'?action('Importer un instantané','upload','upload'):''}</div>
     ${body}</main></div>`;
 }
 function render() {
-  const views={challenge,overview,quality,changes,incidents,targets:objectives,production:delivery,sources,help:method};
+  const views={portfolio:portfolioView,alerts:alertsView,challenge,overview,quality,changes,incidents,targets:objectives,production:delivery,sources,help:method};
   element('app').innerHTML=shell(views[state.page]());
   document.title=nav[state.page]+' · Andon';
 }
@@ -508,6 +511,7 @@ function exportMenu() {
 }
 function handle(job) {
   const [cmd,arg,n,attempt]=job.split(':');
+  if(fleetAction(cmd,arg,n))return;
   if (contestAction(cmd,arg,n)) return;
   if (cmd==='menu') { document.body.classList.toggle('menu-open');return; }
   if (cmd==='pr') return showPull(arg,Number(n));
@@ -551,7 +555,7 @@ function handle(job) {
     case 'csv':return csv([['Dépôt','PR','Titre','Type','Qualification','Ouverture','Fusion','Cycle (s)','Source'],
       ...(state.page==='changes'?filterRows():report.pulls).map(p=>[p.repo,p.number,p.title,kinds[p.type],p.reason,p.created,p.merged,p.cycle,prUrl(p)])]);
     case 'upload':return element('upload').click();
-    case 'restore':data=original;reset();return navigate('overview');
+    case 'restore':data=original;reset();return navigate('portfolio');
   }
 }
 document.addEventListener('click',e=>{
@@ -565,6 +569,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.body.classList.remove('menu-open'); });
 document.addEventListener('change',e=>{
   const key=e.target.id;
+  if(['fleetStatus','fleetTeam'].includes(key)){
+    state[key]=e.target.value;
+    element('fleetResults').innerHTML=fleetRows();return;
+  }
   if (['series','kind','status','inspection'].includes(key)) {
     state[key]=e.target.value;
     state.offset=0;
@@ -572,6 +580,10 @@ document.addEventListener('change',e=>{
   }
 });
 document.addEventListener('input',e=>{
+  if(e.target.id==='fleetSearch'){
+    state.fleetSearch=e.target.value;
+    element('fleetResults').innerHTML=fleetRows();return;
+  }
   if (e.target.id==='query') {
     state.search=e.target.value;state.offset=0;
     element('results').innerHTML=changeTable();
@@ -605,11 +617,11 @@ element('upload').addEventListener('change',async e=>{
   try {
     const next=JSON.parse(await file.text());
     if (!validData(next)) throw Error('schema');
-    data=next;reset();navigate('overview');notify('Instantané chargé.');
+    fleet(next);data=next;reset();navigate('portfolio');notify('Instantané chargé.');
   } catch {
     data=before;reset();render();notify('Fichier invalide. Sélectionnez un instantané JSON Andon v1.');
   } finally {e.target.value='';}
 });
 reset();
-if(data.projects.some(p=>p.repo==='amazing-source/nuit-de-l-info')) state.page='challenge';
+if(['#challenge','#alerts'].includes(location.hash))state.page=location.hash.slice(1);
 render();

@@ -1,0 +1,38 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'andon_dependency_alert{repo="test/a",scope="repository",cve="CVE-2099-0001"}'
+        values: '1 1 stale'
+      - series: 'andon_dependency_alert{repo="test/a",scope="production",cve="CVE-2099-0001"}'
+        values: '1 1 1 stale'
+      - series: 'andon_dependency_alert{repo="test/b",scope="production",cve="CVE-2099-0001"}'
+        values: '1 1 stale'
+      - series: 'andon_production_scan_current{repo="test/c",team="C"}'
+        values: '0+0x20'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: AndonDependency
+        exp_alerts:
+          - exp_labels: {cve: CVE-2099-0001, severity: high}
+            exp_annotations:
+              summary: 'CVE-2099-0001 · 2 application(s) à traiter'
+              description: 'Consulter Alertes CVE dans Andon pour les équipes, les environnements et les preuves. Une application ne compte qu’une fois.'
+      - eval_time: 2m
+        alertname: AndonDependency
+        exp_alerts:
+          - exp_labels: {cve: CVE-2099-0001, severity: high}
+            exp_annotations:
+              summary: 'CVE-2099-0001 · 1 application(s) à traiter'
+              description: 'Consulter Alertes CVE dans Andon pour les équipes, les environnements et les preuves. Une application ne compte qu’une fois.'
+      - eval_time: 3m
+        alertname: AndonDependency
+        exp_alerts: []
+      - eval_time: 16m
+        alertname: AndonScanMissing
+        exp_alerts:
+          - exp_labels: {repo: test/c, team: C, severity: warning}
+            exp_annotations:
+              summary: 'test/c · vérifier les scans de C'

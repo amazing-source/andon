@@ -2,6 +2,7 @@ import {readFile, writeFile, rename, mkdir, rm} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {validData, stamp} from './engine.mjs';
+import {validPolicy} from './fleet.mjs';
 
 export function parseComment(c) {
   if (!['sonarqubecloud[bot]','sonarcloud[bot]','sonarqube[bot]'].includes(c.user?.login)) return;
@@ -77,9 +78,9 @@ export async function pages(request, path, query={}, key) {
   }
 }
 
-async function sonarHistory(options) {
-  if (!options) return [];
-  const request = api(options.host,process.env[options.tokenEnv || 'SONAR_TOKEN']);
+export async function collectSonar(options,client) {
+  if (!options) return {measures:[]};
+  const request = client||api(options.host,process.env[options.tokenEnv || 'SONAR_TOKEN']);
   const grouped = new Map();
   for (let page=1; ;page++) {
     const query={component:options.key,metrics:'coverage,duplicated_lines_density,bugs,code_smells,vulnerabilities',p:page,ps:500};
@@ -95,7 +96,19 @@ async function sonarHistory(options) {
     }
     if (!body.paging || page*body.paging.pageSize>=body.paging.total) break;
   }
-  return [...grouped.values()];
+  const result={measures:[...grouped.values()]};
+  if(options.gate===true){
+    const list=await request('api/project_analyses/search',{project:options.key,ps:1});
+    const analysis=list.analyses?.[0];
+    if(analysis?.key && Number.isFinite(stamp(analysis.date))){
+      const {projectStatus}=await request('api/qualitygates/project_status',{analysisId:analysis.key});
+      const url=new URL('dashboard',options.host.replace(/\/?$/,'/'));
+      url.searchParams.set('id',options.key);
+      result.sonarGate={at:new Date(analysis.date).toISOString(),url:url.href,analysis:analysis.key,
+        gate:({OK:'pass',ERROR:'fail'})[projectStatus?.status]||'unknown'};
+    }
+  }
+  return result;
 }
 
 const byId = list => [...new Map(list.map(x=>[x.id,x])).values()];
@@ -142,7 +155,13 @@ async function scanRun(apiCall, run, attempt, jobName, stats) {
 
 export async function collectProject(options, previous, request) {
   const {repo,team,branch='main'}=options;
+  if(!validPolicy(options.policy))throw Error('Seuils de pilotage invalides · '+repo);
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !team) throw Error('Dépôt ou équipe invalide');
+  if(options.github===false){
+    const sonar=await collectSonar(options.sonar);
+    return {repo,team,branch,goals:options.goals,policy:options.policy,contact:options.contact,
+      pulls:[],deployments:[],main:[],...sonar,scope:options.sonar?'SonarQube':'Suivi des scans CI'};
+  }
   const gh=request || api('https://api.github.com/repos/'+repo+'/',process.env[options.tokenEnv||'GITHUB_TOKEN']);
   const stats={unmatched:0,expiredLogs:0,missingJobs:0,missingVerdicts:0};
   const items=await pages(gh,'pulls',{state:'all',sort:'created',direction:'desc'});
@@ -225,8 +244,8 @@ export async function collectProject(options, previous, request) {
   }
   for (const p of pulls) retain(p.checks,old.get(p.number)?.checks,c=>c.workflow===options.prWorkflow);
   if (options.mainWorkflow) retain(main,previous?.main,c=>(c.workflow||previous.mainWorkflow)===options.mainWorkflow);
-  const measures=await sonarHistory(options.sonar);
-  return {repo,team,branch,goals:options.goals,mainWorkflow:options.mainWorkflow,stats,pulls,main,measures,deployments,
+  const sonar=await collectSonar(options.sonar);
+  return {repo,team,branch,contact:options.contact,policy:options.policy,goals:options.goals,mainWorkflow:options.mainWorkflow,stats,pulls,main,...sonar,deployments,
     productionWindow:options.productionWindow,
     productionNote:options.productionWorkflow ? 'Jobs de production réussis sur la branche configurée. Le délai relie le commit de tête à la fin de son premier déploiement observé. Les interventions en production restent à qualifier.' : undefined,
     scope:'GitHub REST'+(options.sonar?' · SonarQube':'')+(options.productionFile?' · Déploiements déclarés':'')+(options.productionWorkflow?' · Jobs de production':'')};

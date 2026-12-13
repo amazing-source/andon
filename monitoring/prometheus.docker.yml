@@ -1,6 +1,8 @@
 global:
   scrape_interval: 15s
   scrape_timeout: 5s
+rule_files:
+  - rules.yml
 scrape_configs:
   - job_name: andon
     metrics_path: /metrics

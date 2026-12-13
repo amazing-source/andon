@@ -37,6 +37,8 @@ services:
       - "127.0.0.1:${ANDON_PROM_PORT:-9090}:9090"
     volumes:
       - ./monitoring/prometheus.docker.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/rules.yml:/etc/prometheus/rules.yml:ro
+      - ./monitoring/rules.test.yml:/etc/prometheus/rules.test.yml:ro
       - prometheus-data:/prometheus
 
   grafana:
@@ -56,7 +58,7 @@ services:
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
       GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
       GF_PLUGINS_PREINSTALL_DISABLED: "true"
-      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /tmp/andon/grafana-toyota.json
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /tmp/andon/grafana-parc.json
     volumes:
       - ./monitoring:/etc/andon:ro
       - ./monitoring/provisioning/datasources/prometheus.yml:/etc/grafana/provisioning/datasources/andon.yml:ro

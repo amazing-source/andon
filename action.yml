@@ -1,0 +1,29 @@
+name: Andon · alerte Trivy
+description: Vérifie le rapport produit par ce workflow et signale les constats HIGH ou CRITICAL.
+inputs:
+  report:
+    description: Fichier JSON Trivy produit par le workflow
+    default: trivy-report.json
+  scope:
+    description: repository ou production
+    default: repository
+  version:
+    description: Identifiant immuable déployé, obligatoire en production
+    required: false
+  deployment:
+    description: Lien HTTPS vers la preuve de déploiement, obligatoire en production
+    required: false
+  max-hours:
+    description: Âge maximal du rapport en heures
+    default: '24'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ANDON_REPORT: ${{ inputs.report }}
+        ANDON_SCOPE: ${{ inputs.scope }}
+        ANDON_VERSION: ${{ inputs.version }}
+        ANDON_DEPLOYMENT: ${{ inputs.deployment }}
+        ANDON_MAX_HOURS: ${{ inputs.max-hours }}
+      run: node "$GITHUB_ACTION_PATH/src/signal.mjs"

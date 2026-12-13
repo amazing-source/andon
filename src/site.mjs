@@ -2,6 +2,8 @@ import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
 import {validData} from './engine.mjs';
 import {exposition} from './prometheus.mjs';
+import {fleet} from './fleet.mjs';
+import {summary} from './inventory.mjs';
 import {source} from './edition.mjs';
 import {ranking} from './challenge.mjs';
 import {scoreRows,competitionMetrics} from './results.mjs';
@@ -10,6 +12,8 @@ import {policies,buildStandings,standingRows} from './standings.mjs';
 
 const demo=process.argv[2]==='demo';
 const file=demo?'data/snapshot.json':process.env.ANDON_DATA || 'data/snapshot.json';
+const reference=demo?'snapshot':process.env.ANDON_METRICS_REFERENCE || (file==='data/snapshot.json'&&!process.env.ANDON_SECURITY?'snapshot':'now');
+const asOf=data=>reference==='snapshot'?new Date(data.capturedAt):new Date();
 const port=Number(process.env.PORT || 4188);
 const read = path => readFile(path,'utf8');
 const edition=JSON.parse(await read('data/edition.json'));
@@ -21,14 +25,20 @@ const experiment=JSON.parse(await read('experiments/resultat.json'));
 const bundle=JSON.stringify({edition,github,source,experiment}).replaceAll('<','\\u003c');
 async function snapshot() {
   const data=JSON.parse(await read(file));
+  if(!demo && process.env.ANDON_SECURITY){
+    const state=JSON.parse(await read(process.env.ANDON_SECURITY));
+    const known=new Set(data.projects.map(p=>p.repo));
+    if([...state.scans,...(state.failed||[])].some(s=>!known.has(s.repo)))throw Error('Rapport hors du parc configuré');
+    for(const project of data.projects)project.inventory=summary(state,project.repo);
+  }
   if (!validData(data)) throw Error('Format d’instantané invalide');
   return data;
 }
 async function html(data) {
-  const [shell,css,extra,...modules]=await Promise.all(['web/index.html','web/style.css','web/challenge.css','src/engine.mjs','src/period.mjs','src/challenge.mjs','src/proof.mjs','src/standings.mjs','src/results.mjs','web/icons.js','web/challenge.js','web/proof.js','web/standings.js','web/app.js'].map(read));
+  const [shell,css,extra,portfolio,...modules]=await Promise.all(['web/index.html','web/style.css','web/challenge.css','web/fleet.css','src/engine.mjs','src/period.mjs','src/fleet.mjs','src/challenge.mjs','src/proof.mjs','src/standings.mjs','src/results.mjs','web/icons.js','web/challenge.js','web/proof.js','web/standings.js','web/fleet.js','web/app.js'].map(read));
   const script=modules.map(m=>m.replace(/^import .* from '\.\/\w+\.mjs';$/gm,'').replace(/^export /gm,'')).join('\n');
   const payload=JSON.stringify(data).replaceAll('<','\\u003c');
-  return shell.replace('/*CSS*/',()=>css+'\n'+extra).replace('/*CONTEST*/',()=>bundle).replace('/*DATA*/',()=>payload).replace('/*JS*/',()=>script);
+  return shell.replace('/*CSS*/',()=>css+'\n'+extra+'\n'+portfolio).replace('/*CONTEST*/',()=>bundle).replace('/*DATA*/',()=>payload).replace('/*JS*/',()=>('const fleetReference='+JSON.stringify(asOf(data))+';\n'+script));
 }
 
 if (demo || process.argv[2]==='build') {
@@ -40,7 +50,6 @@ if (demo || process.argv[2]==='build') {
   console.log('Version autonome · '+dir+'/index.html');
 } else {
   const days=Number(process.env.ANDON_DAYS || 30);
-  const reference=process.env.ANDON_METRICS_REFERENCE || 'now';
   if (!['now','snapshot'].includes(reference)) throw Error('ANDON_METRICS_REFERENCE doit valoir now ou snapshot');
   if (!Number.isInteger(days) || days<1 || days>3650) throw Error('ANDON_DAYS doit être compris entre 1 et 3650');
   await snapshot();
@@ -58,8 +67,11 @@ if (demo || process.argv[2]==='build') {
       if (path==='/health') return send(200,'application/json',JSON.stringify({capturedAt:(await snapshot()).capturedAt,reference,days}));
       if (path==='/metrics') {
         const data=await snapshot();
-        const end=reference==='snapshot'?new Date(data.capturedAt):new Date();
-        return send(200,'text/plain; version=0.0.4',exposition(data,days,end));
+        return send(200,'text/plain; version=0.0.4',exposition(data,days,asOf(data)));
+      }
+      if (path==='/api/portfolio') {
+        const data=await snapshot();
+        return send(200,'application/json',JSON.stringify(fleet(data,asOf(data))));
       }
       if (path==='/metrics/challenge') return send(200,'text/plain; version=0.0.4',competitionMetrics(contest,diagnosis,standings));
       if (path==='/api/standings') return send(200,'application/json',JSON.stringify({source,from:edition.from,to:edition.to,

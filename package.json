@@ -1,6 +1,6 @@
 {
   "name": "andon-quality",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Relecture indépendante du défi Toyota 2026 et observatoire de qualité logicielle par équipe",
   "private": true,
   "type": "module",
@@ -17,6 +17,7 @@
     "audit": "node src/audit.mjs",
     "rescan": "node src/rescan.mjs",
     "test": "node --test",
-    "collect": "node src/collect.mjs"
+    "collect": "node src/collect.mjs",
+    "inventory": "node src/inventory.mjs"
   }
 }
