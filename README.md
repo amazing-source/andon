@@ -10,6 +10,8 @@ Andon aide à décider sur quelle application intervenir. Chaque fiche relie une
 
 ## Relecture indépendante du défi Toyota
 
+**[Comparer les contrôles avant et après fusion](https://amazing-source.github.io/andon/#merges)** · Sur 921 fusions avec un verdict aux deux étapes, 54 ont une PR verte puis une branche rouge, dans 18 dépôts. Un filtre permet d’ouvrir ces équipes et de vérifier les critères en échec. Sur 624 fusions sans verdict exploitable avant intégration, 384 disposent d’un verdict sur le commit intégré. Ces observations complètent le diagnostic, sans modifier les points. [Détail des 1 686 fusions](reports/fusions.csv) · [Règles de rapprochement](METHODE.md#avant-et-après-fusion)
+
 **53 retours au vert avant fusion chez neuf équipes à zéro en résilience.** C’est ce que montre la relecture du défi Toyota de la Nuit de l’Info 2026 quand on rapproche les contrôles Sonar des PR du [classement publié](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/leaderboard.json). Une analyse limitée à la branche principale laisse ces corrections hors champ.
 
 [Classement Andon](reports/palmares.md) · [57 dépôts en CSV](reports/palmares.csv) · [Changements par type](reports/changements.csv) · [Diagnostic](reports/diagnostic.md) · [Barème et limites](METHODE.md) · [Preuves des reprises](reports/episodes.csv) · [Simulation v1](reports/README.md)
@@ -98,6 +100,24 @@ La simulation v1 est conservée en [JSON](reports/classement.json) et via `GET /
 
 Le diagnostic est disponible via `GET /api/proof`. Les jauges `andon_challenge_coverage_slots_met`, `andon_challenge_coverage_slots_below` et `andon_challenge_coverage_slots_unknown` de `/metrics/challenge` restituent les trois états par dépôt. `andon_challenge_merge_validation_complete` est omise quand la validation de toutes les fusions reste indéterminée ou sans objet.
 
+## Collecter pendant un défi
+
+Un passage lit les PR GitHub, les contrôles SonarQube Cloud et les analyses de branche. Il conserve les contrôles déjà observés, même si une nouvelle révision remplace la précédente. Le fichier suivant, enregistré dans `data/observation.json`, permet de rejouer un court intervalle réel autour de la PR 89.
+
+```json
+{
+  "from": "2026-12-04T04:54:00Z",
+  "to": "2026-12-04T05:06:00Z",
+  "projects": [{"id": 1481963615, "team": "1 of 1's", "sonarKey": "amazing-source_nuit-de-l-info"}]
+}
+```
+
+Lancer `npm run observe -- data/observation.json` avec `GITHUB_TOKEN` en lecture ou une session `gh` ouverte. Utiliser `SONARCLOUD_TOKEN` si nécessaire. Pour un autre défi, ajuster la fenêtre et ajouter un objet par dépôt. On obtient l’identifiant avec `gh api repos/organisation/depot --jq .id`. Par défaut, la clé Sonar est `organisation_depot`.
+
+Pour suivre une édition en cours, appeler la même commande depuis le planificateur existant, par exemple toutes les 15 minutes, puis une dernière fois après la clôture. Garder le dossier `data/observations` entre les passages et éviter deux exécutions simultanées. Chaque période contient un fichier par dépôt et `fusions.json` pour la synthèse. Le champ `failed` et le code de sortie signalent les erreurs. Aucun service à déployer. La démo publique reste figée sur l’édition 2026.
+
+La collecte relit les 15 dernières minutes du passage précédent et déduplique les contrôles par identifiant. Une révision supprimée entre deux passages peut encore échapper à la collecte. Un contrôle publié après la clôture ne compte pas. Sur un grand parc, ajuster la fréquence au quota d’API disponible.
+
 ## Refaire la collecte du défi
 
 L’archive suffit pour reconstruire les scores. Pour contrôler les sources en ligne, utiliser un jeton GitHub en lecture via la variable d’environnement `GITHUB_TOKEN`. La collecte entière représente plusieurs milliers de requêtes. Les archives de référence restent intactes.
@@ -110,6 +130,8 @@ node src/report.mjs --rescan
 ```
 
 Le premier appel compare les quatre fichiers épinglés à la projection locale. Le deuxième relit un seul dépôt. Le troisième complète la collection en utilisant les points de reprise locaux. Omettre `--resume` pour tout relire. Le dernier écrit le nouveau rapport dans `data/replay/reports`, exclu de Git. Les différences peuvent provenir de contrôles expirés, de révisions réécrites ou de titres de PR modifiés.
+
+Pour ne relire que les fusions et l’historique de branche, `node src/observe.mjs --resume` complète les données archivées dans `data/replay/observed.json`. Le serveur local expose le détail de l’archive intégrée avec `GET /api/merges` et les jauges `andon_challenge_post_merge_only` et `andon_challenge_merges_without_verdict` sur `/metrics/challenge`. Une ligne correspond à une PR fusionnée.
 
 ## Collecter ses propres données
 
@@ -222,6 +244,6 @@ Le jeu public seul utilise la date de capture. Avec des données privées, `ANDO
 
 ## Vérification de cette version
 
-Les 55 tests couvrent notamment le score, les données manquantes, la concordance des verdicts, la déduplication des alertes, les clôtures distinctes en production, les reprises sur PR, le classement, les changements d’heure, les livraisons et le serveur HTTP. Le test d’intégration Docker se lance avec `npm run monitoring`. Le [workflow GitHub Actions](https://github.com/amazing-source/andon/actions/workflows/monitoring.yml) exécute aussi les tests des règles Prometheus et de l’action composite.
+Les tests couvrent notamment les passages successifs du collecteur, les analyses simultanées, le score, les données manquantes, la concordance des verdicts, la déduplication des alertes, les clôtures distinctes en production, les reprises sur PR, le classement, les changements d’heure, les livraisons et le serveur HTTP. Le test d’intégration Docker se lance avec `npm run monitoring`. Le [workflow GitHub Actions](https://github.com/amazing-source/andon/actions/workflows/monitoring.yml) exécute aussi les tests des règles Prometheus et de l’action composite.
 
 L’interface générée a été parcourue avec jsdom pour le parc, les alertes, les deux dépôts, les 57 fiches, le comparateur, la PR #89, les filtres et les objectifs. Le rapport Trivy et les analyses SonarQube Cloud du dépôt Nuit de l’Info ont été relus directement. L’installation sur l’infrastructure d’une organisation reste à configurer et à vérifier avec ses propres sources.

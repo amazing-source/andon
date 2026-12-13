@@ -16,6 +16,7 @@
     "report": "node src/report.mjs",
     "audit": "node src/audit.mjs",
     "rescan": "node src/rescan.mjs",
+    "observe": "node src/rescan.mjs --observe",
     "test": "node --test",
     "collect": "node src/collect.mjs",
     "reports:sync": "node src/inventory.mjs",

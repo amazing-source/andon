@@ -1,6 +1,6 @@
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {ranking,challengeDefaults,compareHorizons,originalTiming} from './challenge.mjs';
-import {scoreRows} from './results.mjs';
+import {scoreRows,fusionRows} from './results.mjs';
 import {source} from './edition.mjs';
 import {evaluateProof,proofRows} from './proof.mjs';
 import {buildStandings,orderStandings,policies,standingRows,changeRows} from './standings.mjs';
@@ -206,7 +206,7 @@ function csv(records) {
 }
 await mkdir(output,{recursive:true});
 await Promise.all([['README.md',doc],['sensibilite.md',audit],['classement.csv',csv(rows)],['episodes.csv',csv(evidence)],['variante-pr.csv',csv(alternative)],
-  ['diagnostic.md',diagnostic],['diagnostic.csv',csv(proofRows(proof.profiles))],
+  ['diagnostic.md',diagnostic],['diagnostic.csv',csv(proofRows(proof.profiles))],['fusions.csv',csv(fusionRows(ranked))],
   ['palmares.md',palmares],['palmares.csv',csv(standingRows(standings))],['changements.csv',csv(changeRows(standings))],
   ['classement.json',JSON.stringify({source,from:edition.from,to:edition.to,goals:challengeDefaults,rows},null,2)+'\n']]
   .map(([file,body])=>writeFile(output+'/'+file,live&&file.endsWith('.md')?body.replaceAll('](../','](../../../'):body)));

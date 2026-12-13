@@ -104,6 +104,7 @@ function showStanding(t){
     <h3>Ce qui détermine le rang</h3>
     ${table(['Dimension','Observation','Points','À vérifier'],breakdown)}
     <p><strong>Priorité proposée</strong> · ${esc(entry.action)}</p>
+    ${entry.merged?`<p>${tiny('Avant / après fusion','detail:'+t.id+':merges')} · ${t.fusions.counts.after} avec verdict uniquement après fusion · ${t.fusions.counts.neither} sans verdict connu.</p>`:''}
     ${entry.red.length?`<div class="review-rank"><div><strong>Contrôles à examiner avant attribution</strong><p>Dernier verdict observé au rouge avant fusion. Cela ne permet pas de trancher seul la conformité au règlement.</p>
     ${entry.red.map(c=>`${link(sourcePull(t,c),'#'+c.number)} · ${link('https://github.com/'+t.repo+'/runs/'+c.check,'Contrôle du '+when(c.at))} · fusion ${when(c.merged)}`).join('<br>')}</div></div>`:''}
     <details><summary>Détail des six critères de livraison</summary>${table(['Critère','Prouvé','Maximum'],criteria)}</details>

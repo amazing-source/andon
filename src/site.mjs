@@ -6,7 +6,7 @@ import {fleet} from './fleet.mjs';
 import {summary} from './inventory.mjs';
 import {source} from './edition.mjs';
 import {ranking} from './challenge.mjs';
-import {scoreRows,competitionMetrics} from './results.mjs';
+import {scoreRows,fusionRows,competitionMetrics} from './results.mjs';
 import {evaluateProof,proofRows} from './proof.mjs';
 import {policies,buildStandings,standingRows} from './standings.mjs';
 
@@ -78,6 +78,8 @@ if (demo || process.argv[2]==='build') {
         policies,active:'standard',rows:standingRows(standings)}));
       if (path==='/api/proof') return send(200,'application/json',JSON.stringify({source,from:edition.from,to:edition.to,
         comparisons:diagnosis.comparisons,experiments:diagnosis.experiments,rows:proofRows(diagnosis.profiles)}));
+      if (path==='/api/merges') return send(200,'application/json',JSON.stringify({from:edition.from,to:edition.to,
+        integrationsAt:github.integrationsAt,rows:fusionRows(contest)}));
       if (path==='/api/challenge') return send(200,'application/json',JSON.stringify({source,from:edition.from,to:edition.to,rows:scoreRows(contest)}));
       if (path==='/api/snapshot') return send(200,'application/json',JSON.stringify(await snapshot()));
       if (['/','/index.html'].includes(path)) return send(200,'text/html',await html(await snapshot()));

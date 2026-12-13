@@ -14,7 +14,8 @@ test('relecture REST de la PR 89 · branches supprimées, SHA distincts et appli
   const request=async (path,params)=>{
     if(path==='repositories/'+t.id)return {id:t.id,full_name:t.repo};
     if(path===root+'pulls')return [{number:89,title:'Make the intro type its request by itself, every time, with safety nets',
-      head:{sha:p.sha},created_at:p.created,closed_at:p.closed,merged_at:p.merged,labels:[]}];
+      head:{sha:p.sha},created_at:p.created,closed_at:p.closed,merged_at:p.merged,labels:[],
+      base:{ref:p.base,repo:{id:t.id}},merge_commit_sha:p.mergeSha}];
     if(path===root+'actions/runs'){
       assert.equal(params.event,'pull_request');
       return {total_count:1,workflow_runs:[{id:47269950326,head_sha:red.sha,pull_requests:[]}]};
@@ -31,7 +32,8 @@ test('relecture REST de la PR 89 · branches supprimées, SHA distincts et appli
     return {total_count:3,check_runs:[{...check,app:{slug:'github-actions'}},{...check,details_url:'https://sonarcloud.io/dashboard?branch=main'},check]};
   };
   const got=await collectEditionRepo(request,t.id,edition);
-  assert.deepEqual(got.pulls,[p]);
+  const {after,...beforeBranchAnalysis}=p;
+  assert.deepEqual(got.pulls,[beforeBranchAnalysis]);
   assert.deepEqual(collected,[red.sha,green.sha]);
   assert.equal(inspectPractice(got,Date.parse(edition.to)).restored[0].duration,426);
 });

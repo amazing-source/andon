@@ -50,6 +50,14 @@ test('serveur local, page autonome et sources Prometheus des deux tableaux Grafa
   assert.equal(proof.comparisons.at(-1).ordered,2);
   assert.equal(proof.experiments[1].raised,33);
   const snapshotMetrics=await (await fetch(base+'/metrics/challenge')).text();
+  const merges=await (await fetch(base+'/api/merges')).json();
+  assert.equal(merges.rows.length,1686);
+  const intro=merges.rows.find(p=>p.repo==='amazing-source/nuit-de-l-info'&&p.pr===89);
+  assert.deepEqual([intro.avant,intro.apres,intro.cible],['pass','pass','main']);
+  assert.match(intro.lien_avant,/144833261003$/);
+  assert.match(intro.lien_apres,/a4569673-adb9-4613-89bb-b42f4b67674d$/);
+  assert.match(snapshotMetrics,/andon_challenge_post_merge_only\{repo="amazing-source\/nuit-de-l-info",edition="2026"\} 41\n/);
+  assert.match(snapshotMetrics,/andon_challenge_merges_without_verdict\{repo="amazing-source\/nuit-de-l-info",edition="2026"\} 3\n/);
   assert.equal(snapshotMetrics.match(/^andon_challenge_decision_rank\{/gm).length,35);
   assert.equal(snapshotMetrics.match(/^andon_challenge_decision_rank_all\{/gm).length,57);
   assert.match(snapshotMetrics,/andon_challenge_decision_points\{repo="amazing-source\/nuit-de-l-info",edition="2026"\} 78\.37\n/);

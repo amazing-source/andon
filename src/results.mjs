@@ -18,6 +18,20 @@ export const scoreRows=(ranking,goals=challengeDefaults)=>ranking.map(t=>({
   priorite:priority(t,goals),lien:'https://github.com/'+t.repo
 }));
 
+export const analysisUrl=a=>'https://sonarcloud.io/api/qualitygates/project_status?analysisId='+encodeURIComponent(a.analysis);
+export function fusionRows(teams) {
+  return teams.flatMap(t=>t.fusions.rows.map(p=>{
+    const root='https://github.com/'+t.repo;
+    return {equipe:t.team,repo:t.repo,pr:p.number,cible:p.base,fusion:p.merged,lien_pr:root+'/pull/'+p.number,
+      sha_pr:p.sha,avant:p.before?.gate??null,controle_avant:p.before?.at??null,
+      lien_avant:p.before?root+'/runs/'+p.before.id:null,controles_non_concluants:p.earlierChecks,
+      sha_fusion:p.mergeSha??null,lien_commit:p.mergeSha?root+'/commit/'+p.mergeSha:null,
+      historique_accessible:t.fusions.sonar?.available??null,apres:p.after?.gate??null,
+      analyse_apres:p.after?.at??null,criteres_en_echec:p.after?.reasons?.join(' ')??null,
+      lien_apres:p.after?analysisUrl(p.after):null};
+  }));
+}
+
 export function competitionMetrics(rows,diagnosis,standings=[]) {
   const proofs=new Map(diagnosis?.profiles.map(p=>[p.id,p]));
   const places=new Map(standings.map(p=>[p.id,p.scenarios.standard]));
@@ -26,6 +40,7 @@ export function competitionMetrics(rows,diagnosis,standings=[]) {
     decision_points:t=>places.get(t.id)?.low,decision_unverified:t=>places.get(t.id)?.unverified,
     points_min:t=>t.score.low,points_max:t=>t.score.high,coverage_percent:t=>t.final.coverage,
     merged_pull_requests:t=>t.pr.merged,observed_pull_requests:t=>t.pr.evaluated,
+    post_merge_only:t=>t.fusions?.counts.after,merges_without_verdict:t=>t.fusions?.counts.neither,
     protection_percent:t=>t.pr.protection,red_episodes:t=>t.pr.incidents.length,
     recoveries:t=>t.pr.restored.length,recovery_median_seconds:t=>t.pr.median,
     timely_recoveries:t=>t.pr.onTime,

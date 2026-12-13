@@ -638,4 +638,5 @@ element('upload').addEventListener('change',async e=>{
 });
 reset();
 if(['#challenge','#alerts'].includes(location.hash))state.page=location.hash.slice(1);
+if(location.hash==='#merges'){state.page='challenge';competitionView.tab='merges';}
 render();

@@ -9,9 +9,9 @@ const fileProof=key=>'https://github.com/'+archive.source.repository+'/blob/'+ar
 const checkProof=(t,c)=>'https://github.com/'+t.repo+'/runs/'+c.id;
 const sourcePull=(t,p)=>'https://github.com/'+t.repo+'/pull/'+p.number;
 const scoreText=t=>number(t.score.low,2)+(t.score.missing.length?' – '+number(t.score.high,2):'');
-const scopeNames={all:'Tous les dépôts',eligible:'Éligibles à la source',complete:'Résultats complets',partial:'Preuves manquantes',recovered:'Avec reprise sur PR',blind:'Reprises et résilience nulle',red:'Dernier SHA rouge'};
+const scopeNames={all:'Tous les dépôts',eligible:'Éligibles à la source',complete:'Résultats complets',partial:'Preuves manquantes',recovered:'Avec reprise sur PR',blind:'Reprises et résilience nulle',red:'Dernier SHA rouge',changed:'PR verte puis branche rouge'};
 const uncounted=t=>t.published.resilience===0?t.pr.restored.filter(x=>x.merged).length:0;
-const boardTabs={standings:'Classement',proof:'Diagnostic',recovery:'Fusions et reprises',work:'Changements',ranking:'Simulation v1',compare:'Sources et v1'};
+const boardTabs={standings:'Classement',merges:'Avant / après fusion',proof:'Diagnostic',recovery:'Reprises sur PR',work:'Changements',ranking:'Simulation v1',compare:'Sources et v1'};
 const renderTabs=()=>`<div class="board-tabs">${Object.entries(boardTabs).map(([k,label])=>`<button data-action="ctab:${k}" aria-pressed="${competitionView.tab===k}">${label}</button>`).join('')}</div>`;
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').toLowerCase();
 function challenge() {
@@ -29,14 +29,14 @@ function challenge() {
   <div class="case-note">${icon('incidents',22)}<div><strong>${sum(uncounted)} retours au vert avant fusion chez ${rows.filter(uncounted).length} équipes à zéro en résilience</strong>
     <p>La ${tiny('PR #89','detail:'+hero.id+':recovery')} en est un exemple. Sa couverture du nouveau code passe de 63,5 % à 81,2 % au commit suivant.</p></div>
     ${action('Examiner ces équipes','scope:blind','right')}</div>`;
-  return `${tab==='proof'?proofHeader():top}
+  return `${tab==='proof'?proofHeader():tab==='merges'?mergeHeader(rows):top}
   <section class="panel board">
     ${renderTabs()}
     <div class="filters"><label class="search">${icon('search',16)}<input type="search" id="teamSearch" placeholder="Rechercher une équipe ou un dépôt" aria-label="Équipe ou dépôt" value="${esc(query)}"></label>
       <label class="select"><select id="scope" aria-label="Filtrer les résultats">${Object.entries(scopeNames).map(([v,label])=>`<option value="${v}" ${scope===v?'selected':''}>${label}</option>`).join('')}</select>${icon('down',14)}</label>
       ${tiny(`Cibles · ${goals.coverage} % · ${goals.quality}/60 · ${goals.minutes} min · PR ${goals.prWeight} pts`,'rules')}
       ${tiny('Effacer les filtres','clearBoard')}</div>
-    ${goals.prWeight&&tab!=='proof'?`<div class="table-hint">Simulation en cours · ${100-goals.prWeight} % du barème de base + ${goals.prWeight} points de protection sur PR. Les colonnes Livré et Suivi sont affichées avant pondération. ${tiny('Réinitialiser','resetRules')}</div>`:''}
+    ${goals.prWeight&&!['proof','merges'].includes(tab)?`<div class="table-hint">Simulation en cours · ${100-goals.prWeight} % du barème de base + ${goals.prWeight} points de protection sur PR. Les colonnes Livré et Suivi sont affichées avant pondération. ${tiny('Réinitialiser','resetRules')}</div>`:''}
     <div id="boardResults">${competitionTable()}</div>
   </section>
   <p class="contest-foot">Fenêtre du 3 décembre à 12 h au 4 décembre à 8 h, heure de Paris. Les résultats techniques sont indépendants du jury.
@@ -45,7 +45,7 @@ function challenge() {
 function filteredTeams() {
   const {rows,scope,query}=competitionView;
   return rows.filter(t=>({all:true,complete:!t.score.missing.length,eligible:t.published.eligible,partial:!!t.score.missing.length,
-    recovered:t.pr.restored.length>0,blind:uncounted(t)>0,red:t.pr.redAtMerge>0})[scope] &&
+    recovered:t.pr.restored.length>0,blind:uncounted(t)>0,red:t.pr.redAtMerge>0,changed:t.fusions.changed>0})[scope] &&
     fold([t.repo,...t.aliases.flatMap(a=>[a.team,a.repo])].join(' ')).includes(fold(query.trim())));
 }
 function spark(t) {
@@ -58,6 +58,7 @@ function spark(t) {
 }
 function competitionTable(){
   const {tab}=competitionView, list=filteredTeams();
+  if(tab==='merges')return mergeTable(list);
   if(tab==='proof')return proofTable(list);
   const defs={
     ranking:['Points / 100','Livré / 60','Suivi / 40','Qualité dans la nuit','Rang source'],
@@ -82,6 +83,48 @@ function competitionTable(){
     return `<tr><td class="position">${t.rank}</td><td class="team-name">${tiny(esc(t.team),'detail:'+t.id+':'+tab)}<small>${esc(t.repo)}</small></td>${cols.map(c=>`<td>${c}</td>`).join('')}</tr>`;
   });
   return `<div class="table-hint"><b aria-live="polite">${list.length} / ${competitionView.rows.length}</b> ${hints[tab]}</div>${list.length?table(['Rang v1','Équipe',...defs[tab]],body):empty('Aucun dépôt ne correspond aux filtres.')}`;
+}
+function mergeHeader(rows){
+  const total=key=>rows.reduce((n,t)=>n+t.fusions.counts[key],0);
+  const after=total('after'),unknown=total('neither');
+  return `<div class="case-note">${icon('merge',22)}<div>
+    <strong>Sur ${after+unknown} fusions sans verdict exploitable avant intégration, ${after} en ont un après</strong>
+    <p>Sur les ${total('both')} fusions observées aux deux étapes, ${rows.reduce((n,t)=>n+t.fusions.changed,0)} ont une PR verte puis une branche rouge.
+    ${tiny('Voir les '+rows.filter(t=>t.fusions.changed).length+' dépôts concernés','scope:changed')} · Les analyses après fusion ne changent aucun point.</p>
+    </div></div>`;
+}
+function mergeTable(list){
+  const totals=list.map(t=>{
+    const {counts:c,sonar}=t.fusions;
+    return `<tr><td class="team-name">${tiny(esc(t.team),'detail:'+t.id+':merges')}<small>${esc(t.repo)}</small>
+      ${sonar?.available===false?'<small class="red-flag">Historique Sonar indisponible</small>':''}</td>
+      <td>${t.pr.merged}</td>${[c.both,c.before,c.after,c.neither].map(n=>`<td>${t.pr.merged?n:'—'}</td>`).join('')}
+      <td>${t.fusions.changed?tag(t.fusions.changed,'amber'):c.both?'0':'—'}</td></tr>`;
+  });
+  return `<div class="table-hint"><b aria-live="polite">${list.length} / ${competitionView.rows.length}</b> Sélectionnez une équipe pour examiner ses contrôles. Chaque PR fusionnée compte une fois, même si plusieurs PR partagent le même commit d’intégration.</div>
+    ${totals.length?table(['Équipe','Fusions','Avant et après','Avant seul','Après seul','Sans verdict connu','Dont vert → rouge'],totals):empty('Aucun dépôt ne correspond aux filtres.')}`;
+}
+function showMergeEvidence(t){
+  const {rows,workflow:w,sonar,counts:c}=t.fusions;
+  const labels={new_coverage:'Couverture du nouveau code',new_duplicated_lines_density:'Duplication du nouveau code',
+    new_security_rating:'Sécurité du nouveau code',new_reliability_rating:'Fiabilité du nouveau code'};
+  const root='https://github.com/'+t.repo;
+  const items=rows.map(p=>{
+    const pre=p.before,post=p.after;
+    const missing=sonar?.available===false?'Historique indisponible':!p.mergeSha?'SHA inconnu':'Aucune analyse retrouvée';
+    const criteria=post?.reasons?.map(k=>labels[k]||k).join(' · ');
+    return `<tr><td>${link(sourcePull(t,p),'#'+p.number)}<br>${esc(p.base||'Branche inconnue')}
+      ${pre?.gate==='pass'&&post?.gate==='fail'?'<br>'+tag('Vert → rouge','amber'):''}</td>
+      <td>${pre?gateTag(pre.gate)+'<br>'+link(checkProof(t,pre),when(pre.at)):p.earlierChecks?'Dernier SHA non confirmé':'Sans verdict connu'}</td>
+      <td>${when(p.merged)}<br>${p.mergeSha?link(root+'/commit/'+p.mergeSha,p.mergeSha.slice(0,8)):'—'}</td>
+      <td>${post?gateTag(post.gate)+'<br>'+link(analysisUrl(post),when(post.at)):missing}</td>
+      <td>${criteria?esc(criteria):post?.gate==='fail'?'Détail indisponible':'—'}</td></tr>`;
+  });
+  dialog(t.team,`<div class="actions">${action('Classement de l’équipe','detail:'+t.id+':standings')}${action('Historique des contrôles','detail:'+t.id+':checks')}</div>
+    <h3>${rows.length} fusions · ${c.both+c.before} avec verdict avant fusion · ${c.after} après seulement</h3>
+    ${w?`<p>${link(sourcePull(t,w)+'/files','La PR #'+w.number)} ajoute ${esc(w.path)}. Sur main, ${w.prior} fusions précèdent cet ajout. À partir de cette PR incluse, ${w.checked} sur ${w.since} ont un verdict avant fusion.</p>`:''}
+    <p>Le contrôle avant fusion porte sur le dernier SHA de la PR. Après fusion, on montre la première analyse retrouvée sur le commit intégré. Un échec peut aussi venir du contexte de la branche. Une absence de preuve reste inconnue.</p>
+    ${items.length?table(['PR et cible','Avant fusion','Fusion','Après fusion','Critère en échec après fusion'],items):empty('Aucune PR fusionnée pendant la période.')}`,true);
 }
 function showRules(){
   const {goals}=competitionView;
@@ -170,6 +213,7 @@ function changeDetails(t,open) {
     <td>${p.checks.map(c=>`<div>${gateTag(c.gate)} ${checkLabel(t,c)}</div>`).join('')||'—'}</td></tr>`))}</details>`;
 }
 function showContestTeam(t,tab){
+  if(tab==='merges')return showMergeEvidence(t);
   if(tab==='standings')return showStanding(t);
   if(tab==='checks')return showStandingChecks(t);
   const sections=[scoreDetails(t),recoveryDetails(t),changeDetails(t,tab==='work')];
@@ -198,14 +242,14 @@ function contestAction(cmd,arg,tab) {
     case 'detail':showContestTeam(v.rows.find(x=>x.id===Number(arg)),tab);return true;
     case 'inspectLocal':modal.close();handle('repo:'+v.rows.find(x=>x.id===Number(arg)).repo);navigate('incidents');return true;
     case 'challengeCSV':{
-      const out=v.tab==='standings'?standingRows(visibleStandings(),v.policy,v.goals):
+      const out=v.tab==='merges'?fusionRows(filteredTeams()):v.tab==='standings'?standingRows(visibleStandings(),v.policy,v.goals):
         v.tab==='proof'?proofRows(filteredProfiles(filteredTeams()),v.goals):scoreRows(filteredTeams(),v.goals);
       if(!out.length)notify('Aucun dépôt à exporter.');
       else csv([Object.keys(out[0]),...out.map(r=>Object.values(r))],'andon-toyota-2026.csv');
       return true;
     }
     case 'clearBoard':v.scope='all';v.query='';break;
-    case 'scope':v.scope=arg;v.query='';v.tab=['blind','recovered','red'].includes(arg)?'recovery':'ranking';break;
+    case 'scope':v.scope=arg;v.query='';v.tab=arg==='changed'?'merges':['blind','recovered','red'].includes(arg)?'recovery':'ranking';break;
     case 'ctab':v.tab=arg;break;
     default:return false;
   }

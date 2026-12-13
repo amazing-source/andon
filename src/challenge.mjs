@@ -80,6 +80,32 @@ export function inspectPractice(activity,to,goals=challengeDefaults) {
     credited:values.reduce((a,b)=>a+b,0),protection:values.length?round2(average(values)*100):null};
 }
 
+// Les deux verdicts portent sur des révisions et des périmètres différents.
+// Ce diagnostic ne modifie ni les épisodes ni les points.
+export function fusionEvidence(project,pr,to) {
+  const counts={both:0,before:0,after:0,neither:0};
+  const rows=pr.pulls.filter(p=>stamp(p.merged)<=to).map(p=>{
+    const before=p.value==null?null:p.checks.at(-1);
+    const a=p.after;
+    const after=p.mergeSha&&a?.analysis&&stamp(a.at)>stamp(p.merged)&&stamp(a.at)<=to?a:null;
+    const known=after?.gate==='pass'||after?.gate==='fail';
+    const group=before?(known?'both':'before'):(known?'after':'neither');
+    counts[group]++;
+    return {number:p.number,base:p.base,merged:p.merged,sha:p.sha,mergeSha:p.mergeSha,
+      earlierChecks:!before&&p.checks.length>0,before,after,group};
+  }).sort((a,b)=>stamp(a.merged)-stamp(b.merged));
+  const intro=project.workflowIntro;
+  const added=intro?.sha&&rows.find(p=>p.number===intro.number&&p.mergeSha===intro.sha&&p.base==='main');
+  let workflow=null;
+  if(added){
+    const main=rows.filter(p=>p.base==='main');
+    const since=main.filter(p=>stamp(p.merged)>=stamp(added.merged));
+    workflow={...intro,prior:main.length-since.length,since:since.length,checked:since.filter(p=>p.before).length};
+  }
+  const changed=rows.filter(p=>p.before?.gate==='pass'&&p.after?.gate==='fail').length;
+  return {counts,rows,workflow,changed,sonar:project.sonar};
+}
+
 // Une fusion sans contrôle du SHA garde toute son amplitude dans la simulation.
 export function includeProtection(base,pr,weight) {
   if (!Number.isInteger(weight)||weight<0||weight>100) throw Error('Poids des PR invalide');
@@ -103,7 +129,7 @@ export function ranking(edition,github,goals=challengeDefaults) {
     if (!activity) throw Error('Dépôt absent du relevé GitHub · '+t.id);
     const pr=inspectPractice(activity,stamp(edition.to),goals);
     const score=includeProtection(scoreEvidence(t,goals,stamp(edition.to)),pr,goals.prWeight??0);
-    return {...t,repo:activity.repo,score,pr};
+    return {...t,repo:activity.repo,score,pr,fusions:fusionEvidence(activity,pr,stamp(edition.to))};
   });
   return rankScores(ranked);
 }

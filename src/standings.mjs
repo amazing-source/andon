@@ -23,7 +23,7 @@ function nextReview(t,p,goals) {
   if(t.pr.credited<t.pr.validated)return 'Identifier les attentes dans les reprises dépassant '+goals.minutes+' min.';
   if(p.delivery.unknown)return 'Retrouver les critères de livraison absents et le SHA associé à chaque analyse.';
   if(!p.merges.total)return 'Examiner les intégrations directes et leurs contrôles avant de comparer ce dépôt à un flux de PR.';
-  if(p.merges.unknown)return 'Retrouver le verdict du dernier SHA pour les '+p.merges.unknown+' fusion(s) sans preuve exploitable.';
+  if(p.merges.unknown)return 'Examiner les '+p.merges.unknown+' fusion(s) sans verdict avant intégration et vérifier quand le contrôle a été activé.';
   if(p.history.blocks.at(-1).fail)return 'Examiner les pertes de couverture des quatre dernières heures avec les tests concernés.';
   if(p.history.unknown)return 'Vérifier la collecte de couverture sur les '+p.history.unknown+' créneaux sans mesure.';
   if(p.history.fail)return 'Rechercher ce qui a retardé l’atteinte de la cible de '+goals.coverage+' % pendant la nuit.';

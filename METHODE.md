@@ -20,6 +20,25 @@ Le [registre](data/registrations.json) est rapproché du champ `details.identity
 
 Les noms actuels des dépôts sont ceux de GitHub lors de l’extraction du 13 décembre 2026. Chaque inscription, même absente du tableau de clôture, reste rattachée au résultat de son dépôt. Le décompte des équipes repose sur l’hypothèse d’une équipe par dépôt.
 
+## Avant et après fusion
+
+La [vue des fusions](https://amazing-source.github.io/andon/#merges) et son [CSV](reports/fusions.csv) distinguent deux questions. Le dernier changement soumis a-t-il reçu un verdict pendant la PR ? Quel verdict a reçu le commit intégré dans le contexte de la branche ?
+
+| Verdict exploitable sur le dernier SHA de la PR | Verdict exploitable sur le commit intégré | Fusions |
+|---|---|---:|
+| Oui | Oui | 921 |
+| Oui | Inconnu | 141 |
+| Inconnu | Oui | 384 |
+| Inconnu | Inconnu | 240 |
+
+Avant fusion, le dernier contrôle Sonar terminé dans la PR doit porter sur sa dernière révision. Après fusion, GitHub fournit `base.ref` et `merge_commit_sha`. Pour enrichir l’archive, on exige le même identifiant de dépôt, le même numéro de PR, le même SHA de tête et la même heure de fusion. Andon retient la première analyse de la branche principale Sonar dont `revision` égale exactement le SHA intégré, strictement après la fusion et au plus tard à la clôture. Pour une PR visant une autre branche, aucune analyse de cette autre branche n’est recherchée.
+
+Le collecteur rapproche `api/project_analyses/search` et `api/measures/search_history` à la seconde exacte. Si plusieurs analyses coïncident, `api/qualitygates/project_status` permet de les départager par identifiant. Le lien dans chaque ligne ouvre cette dernière source. Le verdict et les critères sont conservés sans projection d’un état courant sur le passé. Les 14 analyses sans verdict, les révisions sans correspondance et l’historique inaccessible d’un dépôt restent inconnus. Plusieurs PR peuvent partager une analyse. Les effectifs décrivent les fusions, pas un nombre d’incidents indépendants.
+
+Sur 921 paires, 54 PR vertes ont une branche rouge après fusion, dans 18 dépôts. Le périmètre du nouveau code, les règles appliquées ou l’état de la branche peuvent différer. Examiner les conditions Sonar avant d’attribuer une cause. Ces analyses n’ajoutent aucun point, ne ferment aucun épisode et ne remplacent aucun contrôle manquant.
+
+**Exemple vérifié manuellement.** Sur 1 of 1’s, la [PR 67](https://github.com/amazing-source/nuit-de-l-info/pull/67/files) ajoute le [workflow de contrôle sur PR](https://github.com/amazing-source/nuit-de-l-info/blob/70a8bf6fb4879149b149ae6011c6b24c0763b182/.github/workflows/quality-gate.yml). Sur `main`, 43 fusions précèdent cet ajout et 26 sur 26 ont un verdict avant intégration à compter de cette PR incluse. Sur les 44 fusions toutes cibles confondues sans verdict avant intégration, 41 en ont un après, dont 38 rouges sur la seule couverture du nouveau code. Cette annotation facultative repose sur le SHA d’ajout du fichier. Elle ne permet pas de déduire qu’aucun autre contrôle n’existait auparavant.
+
 ## Comparer deux systèmes de mesure
 
 Le [règlement](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/README.md) et le [script disponible](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/scoring/scoring.py) évoluent. La version du script au commit épinglé diffère de la version 2 identifiée dans l’historique. On ne peut pas attribuer rétrospectivement chaque point à cette version du code.
