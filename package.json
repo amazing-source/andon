@@ -9,6 +9,8 @@
   },
   "scripts": {
     "start": "node src/site.mjs",
+    "monitoring": "docker compose up -d --wait && docker compose exec -T andon node monitoring/verify.mjs",
+    "monitoring:stop": "docker compose down",
     "build": "node src/report.mjs && node src/site.mjs build",
     "demo": "node src/report.mjs && node src/site.mjs demo",
     "report": "node src/report.mjs",

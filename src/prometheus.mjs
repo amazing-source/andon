@@ -35,7 +35,11 @@ export function exposition(data, days=30, reference=new Date()) {
     for (const m of a.metrics) if (m.ok!==null) {
       gauge('objective_met','One if observed value meets configured target.',Number(m.ok),',objective="'+m.key+'"');
     }
-    for (const b of a.breakdown) gauge('merged_prs','Merged requests by change type.',b.items.length,',kind="'+b.type+'"');
+    for (const b of a.breakdown) {
+      const kind=',kind="'+b.type+'"';
+      gauge('merged_prs','Merged requests by change type.',b.items.length,kind);
+      gauge('pr_cycle_by_kind_median_seconds','Median open to merge time by change type.',b.cycle,kind);
+    }
     for (const key of ['coverage','duplicated_lines_density','bugs','code_smells','vulnerabilities']) {
       gauge('sonar_'+key,'Latest SonarQube '+key+' in the window.',a.measures.findLast(m=>m[key]!=null)?.[key]);
     }

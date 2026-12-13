@@ -1,0 +1,66 @@
+# Démonstration locale. Seuls les fichiers nécessaires aux données publiques sont montés.
+name: andon
+services:
+  andon:
+    image: node:24-alpine
+    user: node
+    working_dir: /app
+    read_only: true
+    command: ["node", "src/site.mjs"]
+    environment:
+      ANDON_HOST: 0.0.0.0
+      ANDON_DAYS: "120"
+      ANDON_METRICS_REFERENCE: snapshot
+    ports:
+      - "127.0.0.1:${ANDON_PORT:-4188}:4188"
+    volumes:
+      - ./src:/app/src:ro
+      - ./web:/app/web:ro
+      - ./monitoring:/app/monitoring:ro
+      - ./data/snapshot.json:/app/data/snapshot.json:ro
+      - ./data/edition.json:/app/data/edition.json:ro
+      - ./data/github.json:/app/data/github.json:ro
+      - ./experiments/resultat.json:/app/experiments/resultat.json:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4188/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 5s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    depends_on:
+      andon:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ANDON_PROM_PORT:-9090}:9090"
+    volumes:
+      - ./monitoring/prometheus.docker.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:12.4.17
+    depends_on:
+      - prometheus
+    ports:
+      - "127.0.0.1:${ANDON_GRAFANA_PORT:-3000}:3000"
+    entrypoint: ["/bin/sh", "/etc/andon/start-grafana.sh"]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /tmp/andon/grafana-toyota.json
+    volumes:
+      - ./monitoring:/etc/andon:ro
+      - ./monitoring/provisioning/datasources/prometheus.yml:/etc/grafana/provisioning/datasources/andon.yml:ro
+      - ./monitoring/provisioning/dashboards/andon.yml:/etc/grafana/provisioning/dashboards/andon.yml:ro
+
+volumes:
+  prometheus-data:

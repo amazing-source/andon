@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: Andon
+    type: file
+    folder: Andon
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
+    options:
+      path: /tmp/andon

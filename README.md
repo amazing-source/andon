@@ -6,6 +6,8 @@
 
 **Ouvrir la démonstration** en téléchargeant [le fichier HTML autonome](docs/index.html) avec le bouton de téléchargement de GitHub, puis en l’ouvrant dans un navigateur. Aucun compte, serveur ou paquet à installer. Les liens de preuve nécessitent Internet. Toutes les heures de l’interface sont celles de Paris.
 
+**Démo Docker avec Prometheus et Grafana** · Depuis la racine du dépôt, exécuter `npm run monitoring`. La commande démarre les trois services et contrôle les valeurs reçues par Grafana. Ouvrir le [défi Toyota](http://127.0.0.1:3000/d/andon-toyota) ou le [suivi des équipes](http://127.0.0.1:3000/d/andon-flow). [Démarrage, données et limites](#prometheus-et-grafana).
+
 ## Qui arrive en tête ?
 
 Le classement provisoire compare les 35 dépôts signalés éligibles dans la publication. **LUCIA CAMINOS** arrive en tête avec 94,97 points documentés. **Amadeus** et **Unzip Me** sont deuxièmes ex æquo à 93,59. Avant de décider un prix, le jury peut examiner les trois derniers verdicts rouges de LUCIA CAMINOS sur les PR [#30](https://github.com/nuit-lucide/nuitlucide/pull/30), [#191](https://github.com/nuit-lucide/nuitlucide/pull/191) et [#342](https://github.com/nuit-lucide/nuitlucide/pull/342). Le classement signale ces cas et conserve l’éligibilité publiée.
@@ -153,9 +155,35 @@ Deux modes sont disponibles par service.
 
 ### Prometheus et Grafana
 
-Ajouter le job [monitoring/prometheus.yml](monitoring/prometheus.yml) à la configuration de Prometheus. Adapter la cible si le serveur et le collecteur Prometheus tournent sur des machines distinctes. Dans Grafana, importer [monitoring/grafana.json](monitoring/grafana.json) puis choisir la source Prometheus. [Guide Grafana](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
+#### Démo locale avec Docker Compose
 
-Les jauges décrivent les 30 derniers jours civils à la date du scrape. `ANDON_DAYS` ajuste la fenêtre. La démonstration HTML ouvre par défaut toute la plage d’événements du dépôt. Une sélection dans le navigateur n’affecte pas le scrape. Un instantané ancien finit donc par sortir de la fenêtre Prometheus. Les labels sont limités au dépôt, à l’équipe, au type de changement ou à l’objectif. Les PR et les SHA restent dans le journal de preuves. Le fichier autonome ne fournit pas d’endpoint HTTP.
+Avec Docker et son moteur Linux démarré, exécuter les commandes suivantes depuis le dépôt. La première installation télécharge les images. Il est inutile de créer des comptes ou de fournir des jetons pour les données publiques.
+
+```powershell
+docker compose up -d --wait
+docker compose exec -T andon node monitoring/verify.mjs
+```
+
+Le raccourci `npm run monitoring` exécute les deux commandes. Le contrôle attend les deux collectes, lit les tableaux provisionnés et exécute les requêtes des panneaux dans Prometheus. Il compare ensuite cinq résultats à travers l’API de Grafana, dont le nombre de dépôts et le rang de 1 of 1’s.
+
+| Accès local | Contenu |
+|---|---|
+| [Andon](http://127.0.0.1:4188/) | Données sources, calculs et liens vers les contrôles GitHub |
+| [Prometheus](http://127.0.0.1:9090/targets) | Les cibles `andon` et `andon-toyota-2026` doivent afficher `UP` |
+| [Grafana · Toyota](http://127.0.0.1:3000/d/andon-toyota) | Sélecteur de dépôt, points vérifiés et inconnus, trajectoire, fusions, reprises et rang parmi les éligibles |
+| [Grafana · Équipes](http://127.0.0.1:3000/d/andon-flow) | Objectifs, taille des échantillons, délais et volumes par type de changement, signaux Sonar et livraison |
+
+La [configuration Docker](compose.yaml) expose uniquement les interfaces locales. Grafana est en lecture anonyme pour cette démo publique. Les variables `ANDON_PORT`, `ANDON_PROM_PORT` et `ANDON_GRAFANA_PORT` permettent de changer les ports hôtes. Utiliser `docker compose down` pour arrêter la démonstration. Les séries Prometheus sont conservées dans un volume nommé.
+
+Les données sont réelles et figées. La démo fixe `ANDON_METRICS_REFERENCE=snapshot` pour analyser les 120 jours civils se terminant à la capture du 13 décembre 2026. La période couvre aussi les déploiements TestHunch de septembre. Les séries sont horodatées lors de la lecture par Prometheus. La répétition du même instantané ne reconstitue pas la chronologie de la nuit. Celle-ci est consultable dans Andon. L’archive Toyota porte exclusivement sur le défi. Ce périmètre plus court et les critères de qualification expliquent les différences de volumes entre les tableaux.
+
+Le panneau de couverture globale du suivi quotidien reste vide sans historique SonarQube. Le défi dispose de sa propre couverture finale. TestHunch seul fournit des événements de production. Les objectifs absents sont exclus du taux de réussite et un type sans fusion ne reçoit aucune durée médiane.
+
+#### Dans une infrastructure existante
+
+Conserver le contrôle d’accès Grafana de l’organisation. Ajouter les deux jobs de [monitoring/prometheus.yml](monitoring/prometheus.yml) à la configuration de Prometheus. Adapter la cible si le serveur et le collecteur Prometheus tournent sur des machines distinctes. Dans Grafana, importer le [suivi des équipes](monitoring/grafana.json) et le [défi Toyota](monitoring/grafana-toyota.json) puis sélectionner sa propre source Prometheus. [Guide Grafana](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
+
+Hors démo Docker, `ANDON_METRICS_REFERENCE=now` est le comportement par défaut. Les jauges de `/metrics` décrivent les 30 derniers jours civils à la date du scrape. `ANDON_DAYS` ajuste la fenêtre. La démonstration HTML ouvre par défaut toute la plage d’événements du dépôt. Une sélection dans le navigateur n’affecte pas le scrape. Un instantané ancien finit donc par sortir de la fenêtre Prometheus. Les labels sont limités au dépôt, à l’équipe, au type de changement, à l’édition ou à l’objectif. Les PR et les SHA restent dans le journal de preuves. Le fichier autonome ne fournit pas d’endpoint HTTP.
 
 | Question | PromQL |
 | --- | --- |
@@ -183,6 +211,6 @@ Les jauges décrivent les 30 derniers jours civils à la date du scrape. `ANDON_
 
 ## Vérification de cette version
 
-Les 46 tests couvrent notamment le podium, les ex æquo, les quatre pondérations, les données manquantes, les seuils inclusifs, les épisodes encore dans le délai, les reprises au commit suivant, les relances, les SHA ambigus, les périmètres, les changements d’heure, la validation des instantanés, le rescannage des contrôles GitHub, les livraisons qualifiées et le serveur HTTP. Le test du serveur rapproche les huit requêtes du modèle Grafana des séries effectivement exposées.
+Les 47 tests couvrent notamment le podium, les ex æquo, les quatre pondérations, les données manquantes, les seuils inclusifs, les épisodes encore dans le délai, les reprises au commit suivant, les relances, les SHA ambigus, les périmètres, les changements d’heure, la validation des instantanés, le rescannage des contrôles GitHub, les livraisons qualifiées et le serveur HTTP. Les tests du serveur contrôlent aussi les séries des deux tableaux Grafana. Le test d’intégration Docker se lance avec `npm run monitoring`.
 
 L’interface générée a aussi été parcourue avec jsdom pour les deux dépôts, les 57 fiches, les six tableaux du défi, le comparateur, les quatre profils de priorité, la PR #89, les filtres et les objectifs. Le rendu visuel en navigateur et les installations distantes SonarQube, Prometheus et Grafana restent à vérifier dans leur environnement. Les données GitHub de démonstration sont réelles. Le collecteur REST autonome a été testé par rejeu, la session de développement limitant les connexions réseau directes.

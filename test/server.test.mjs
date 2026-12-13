@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {Script} from 'node:vm';
+import {readFile} from 'node:fs/promises';
+import {exposition} from '../src/prometheus.mjs';
 import dashboard from '../monitoring/grafana.json' with {type:'json'};
+import toyota from '../monitoring/grafana-toyota.json' with {type:'json'};
 
-test('serveur local, page autonome et sources des huit panneaux Grafana', {timeout:15000},async t=>{
+test('serveur local, page autonome et sources Prometheus des deux tableaux Grafana', {timeout:15000},async t=>{
   const child=spawn(process.execPath,['src/site.mjs'],{
     windowsHide:true,
-    env:{...process.env,ANDON_HOST:'127.0.0.1',PORT:'0',ANDON_DAYS:'3650',ANDON_DATA:'data/snapshot.json'},
+    env:{...process.env,ANDON_HOST:'127.0.0.1',PORT:'0',ANDON_DAYS:'120',ANDON_DATA:'data/snapshot.json',ANDON_METRICS_REFERENCE:'snapshot'},
     stdio:['ignore','pipe','inherit']
   });
   t.after(()=>child.kill());
@@ -25,6 +28,8 @@ test('serveur local, page autonome et sources des huit panneaux Grafana', {timeo
   assert.deepEqual(embedded,api);
   const health=await (await fetch(base+'/health')).json();
   assert.equal(health.capturedAt,api.capturedAt);
+  assert.equal(health.reference,'snapshot');
+  assert.equal(health.days,120);
   const competition=await (await fetch(base+'/api/challenge')).json();
   assert.equal(competition.rows.length,57);
   const standings=await (await fetch(base+'/api/standings')).json();
@@ -47,9 +52,46 @@ test('serveur local, page autonome et sources des huit panneaux Grafana', {timeo
   const scrape=await fetch(base+'/metrics');
   assert.match(scrape.headers.get('content-type'),/^text\/plain; version=0.0.4/);
   const metrics=await scrape.text();
-  for (const panel of dashboard.panels) {
-    assert.ok(metrics.includes('# TYPE '+panel.targets[0].expr+' gauge'),panel.title);
+  assert.equal(metrics,exposition(api,120,new Date(api.capturedAt)));
+  assert.match(metrics,/andon_pr_cycle_by_kind_median_seconds\{repo="amazing-source\/nuit-de-l-info",team="1 of 1's",kind="fix"\} 150\n/);
+  assert.match(metrics,/andon_pr_cycle_by_kind_median_seconds\{repo="amazing-source\/testhunch",team="TestHunch",kind="feature"\} 58\n/);
+  assert.doesNotMatch(metrics,/^andon_pr_cycle_by_kind_median_seconds\{repo="amazing-source\/nuit-de-l-info".*kind="unknown"/m);
+  for (const [board,body] of [[dashboard,metrics],[toyota,snapshotMetrics]]) {
+    for (const p of board.panels) for (const target of p.targets) {
+      const names=target.expr.match(/andon_[a-z0-9_]+/g);
+      assert.ok(names,p.title);
+      for (const name of names) {
+        if(name==='andon_sonar_coverage'){
+          assert.ok(!body.includes('# TYPE '+name+' gauge'),p.title);
+        }else assert.ok(body.includes('# TYPE '+name+' gauge'),p.title);
+      }
+    }
   }
   assert.equal((await fetch(base+'/andon.config.json')).status,404);
   assert.equal((await fetch(base+'/api/snapshot',{method:'POST'})).status,405);
+});
+
+test('provisionnement Grafana · panneaux distincts, sources liées et archive en requêtes instantanées',async()=>{
+  assert.deepEqual([dashboard.uid,dashboard.panels.length,toyota.uid,toyota.panels.length],['andon-flow',16,'andon-toyota',14]);
+  const config=await readFile(new URL('../monitoring/provisioning/datasources/prometheus.yml',import.meta.url),'utf8');
+  const script=await readFile(new URL('../monitoring/start-grafana.sh',import.meta.url),'utf8');
+  const uid=config.match(/uid: ([\w-]+)/)[1];
+  assert.ok(script.includes('/'+uid+'/g'));
+  for(const board of [dashboard,toyota]){
+    const ids=new Set(),cells=new Set();
+    assert.equal(board.__inputs[0].name,'DS_PROMETHEUS');
+    for(const p of board.panels){
+      assert.ok(!ids.has(p.id));
+      ids.add(p.id);
+      assert.equal(p.datasource.uid,'$'+'{DS_PROMETHEUS}');
+      assert.ok(p.targets.length>0);
+      if(board===toyota)assert.ok(p.targets.every(t=>t.instant&&!t.range));
+      const {x,y,w,h}=p.gridPos;
+      assert.ok(w>0&&h>0&&x>=0&&y>=0&&x+w<=24);
+      for(let i=x;i<x+w;i++)for(let j=y;j<y+h;j++){
+        assert.ok(!cells.has(i+','+j),p.title);
+        cells.add(i+','+j);
+      }
+    }
+  }
 });

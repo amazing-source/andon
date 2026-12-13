@@ -10,26 +10,230 @@
     }
   ],
   "title": "Andon · Qualité et flux de livraison",
-  "description": "Fenêtres glissantes calculées par Andon à chaque collecte. Chaque série décrit un dépôt et son équipe.",
+  "description": "Chaque point correspond à une collecte Prometheus. La fenêtre porte sur les derniers jours civils. Dans Docker, elle est figée à la date de capture de la démonstration.",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "timezone": "browser",
   "time": {
-    "from": "now-7d",
+    "from": "now-1h",
     "to": "now"
   },
-  "refresh": "5m",
+  "refresh": "15s",
   "tags": [
     "andon"
   ],
   "panels": [
+    {
+      "id": 9,
+      "title": "Dernière capture",
+      "description": "Horodatage fourni par Andon. Dans la démo, les métriques restent figées à cette date.",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 9,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max(andon_snapshot_timestamp_seconds) * 1000",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Collecte"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsIso",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 10,
+      "title": "Fenêtre en jours",
+      "description": "Période civile utilisée pour le calcul des indicateurs.",
+      "type": "stat",
+      "gridPos": {
+        "x": 9,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max(andon_window_days)",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Jours"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 11,
+      "title": "Dépôts suivis",
+      "description": "Les activités restent ventilées par dépôt et équipe.",
+      "type": "stat",
+      "gridPos": {
+        "x": 13,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(andon_snapshot_timestamp_seconds)",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Dépôts"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 12,
+      "title": "Objectifs atteints",
+      "description": "Moyenne des objectifs mesurables par couple dépôt / objectif. Les objectifs non observables sont exclus.",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "avg(andon_objective_met)",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Part des objectifs"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 1,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
     {
       "id": 1,
       "title": "Réussite au premier passage",
       "type": "timeseries",
       "gridPos": {
         "x": 0,
-        "y": 0,
+        "y": 4,
         "w": 12,
         "h": 8
       },
@@ -41,7 +245,8 @@
         {
           "refId": "A",
           "expr": "andon_pr_first_pass_ratio",
-          "legendFormat": "{{team}} · {{repo}}"
+          "legendFormat": "{{team}} · {{repo}}",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -69,7 +274,7 @@
       "type": "timeseries",
       "gridPos": {
         "x": 12,
-        "y": 0,
+        "y": 4,
         "w": 12,
         "h": 8
       },
@@ -81,7 +286,8 @@
         {
           "refId": "A",
           "expr": "andon_pr_gate_p90_seconds",
-          "legendFormat": "{{team}} · {{repo}}"
+          "legendFormat": "{{team}} · {{repo}}",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -108,7 +314,7 @@
       "type": "timeseries",
       "gridPos": {
         "x": 0,
-        "y": 8,
+        "y": 12,
         "w": 12,
         "h": 8
       },
@@ -120,7 +326,8 @@
         {
           "refId": "A",
           "expr": "andon_pr_recovery_median_seconds",
-          "legendFormat": "{{team}} · {{repo}}"
+          "legendFormat": "{{team}} · {{repo}}",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -147,7 +354,7 @@
       "type": "timeseries",
       "gridPos": {
         "x": 12,
-        "y": 8,
+        "y": 12,
         "w": 12,
         "h": 8
       },
@@ -159,7 +366,8 @@
         {
           "refId": "A",
           "expr": "andon_pr_unresolved",
-          "legendFormat": "{{team}} · {{repo}}"
+          "legendFormat": "{{team}} · {{repo}}",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -186,7 +394,7 @@
       "type": "timeseries",
       "gridPos": {
         "x": 0,
-        "y": 16,
+        "y": 20,
         "w": 12,
         "h": 8
       },
@@ -198,7 +406,8 @@
         {
           "refId": "A",
           "expr": "andon_pr_cycle_median_seconds",
-          "legendFormat": "{{team}} · {{repo}}"
+          "legendFormat": "{{team}} · {{repo}}",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -225,7 +434,7 @@
       "type": "timeseries",
       "gridPos": {
         "x": 12,
-        "y": 16,
+        "y": 20,
         "w": 12,
         "h": 8
       },
@@ -237,7 +446,8 @@
         {
           "refId": "A",
           "expr": "andon_main_gate_conflicts",
-          "legendFormat": "{{team}} · {{repo}}"
+          "legendFormat": "{{team}} · {{repo}}",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -264,7 +474,7 @@
       "type": "timeseries",
       "gridPos": {
         "x": 0,
-        "y": 24,
+        "y": 28,
         "w": 12,
         "h": 8
       },
@@ -276,7 +486,8 @@
         {
           "refId": "A",
           "expr": "andon_production_lead_median_seconds",
-          "legendFormat": "{{team}} · {{repo}}"
+          "legendFormat": "{{team}} · {{repo}}",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -295,7 +506,8 @@
           "placement": "bottom",
           "showLegend": true
         }
-      }
+      },
+      "description": "Uniquement les livraisons de production avec une première révision identifiée. Seul TestHunch fournit ces données dans la démonstration."
     },
     {
       "id": 8,
@@ -303,7 +515,7 @@
       "type": "timeseries",
       "gridPos": {
         "x": 12,
-        "y": 24,
+        "y": 28,
         "w": 12,
         "h": 8
       },
@@ -315,7 +527,8 @@
         {
           "refId": "A",
           "expr": "andon_objective_met",
-          "legendFormat": "{{team}} · {{repo}} · {{objective}}"
+          "legendFormat": "{{team}} · {{repo}} · {{objective}}",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -335,7 +548,224 @@
           "placement": "bottom",
           "showLegend": true
         }
-      }
+      },
+      "description": "1 pour un objectif atteint, 0 pour un écart. Aucune valeur si la mesure manque."
+    },
+    {
+      "id": 13,
+      "title": "PR fusionnées par type",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_merged_prs",
+          "legendFormat": "{{team}} · {{repo}} · {{kind}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "showPoints": "auto",
+            "fillOpacity": 8,
+            "lineWidth": 2
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "description": "Volumes descriptifs, sans points. Les changements sans type fiable restent dans unknown."
+    },
+    {
+      "id": 14,
+      "title": "Cycle médian par type",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 36,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_pr_cycle_by_kind_median_seconds",
+          "legendFormat": "{{team}} · {{repo}} · {{kind}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "showPoints": "auto",
+            "fillOpacity": 8,
+            "lineWidth": 2
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "description": "Durée entre ouverture et fusion par type de changement. Une catégorie vide ne reçoit aucune durée."
+    },
+    {
+      "id": 15,
+      "title": "Couverture globale SonarQube",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 44,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_sonar_coverage",
+          "legendFormat": "{{team}} · {{repo}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "showPoints": "auto",
+            "fillOpacity": 8,
+            "lineWidth": 2
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "description": "Dernière mesure globale réellement collectée dans la fenêtre. La démo ne dispose que de mesures sur PR pour ces projets."
+    },
+    {
+      "id": 16,
+      "title": "PR avec un premier verdict",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 44,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_pr_first_pass_samples",
+          "legendFormat": "{{team}} · {{repo}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "showPoints": "auto",
+            "fillOpacity": 8,
+            "lineWidth": 2
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "description": "Dénominateur du taux de réussite initiale. Un échantillon de zéro ne donne aucun taux."
+    }
+  ],
+  "uid": "andon-flow",
+  "editable": false,
+  "graphTooltip": 1,
+  "links": [
+    {
+      "type": "link",
+      "title": "Défi Toyota",
+      "url": "/d/andon-toyota"
+    },
+    {
+      "type": "link",
+      "title": "Méthode et sources",
+      "url": "https://github.com/amazing-source/andon/blob/main/METHODE.md",
+      "targetBlank": true
     }
   ]
 }

@@ -40,6 +40,8 @@ if (demo || process.argv[2]==='build') {
   console.log('Version autonome · '+dir+'/index.html');
 } else {
   const days=Number(process.env.ANDON_DAYS || 30);
+  const reference=process.env.ANDON_METRICS_REFERENCE || 'now';
+  if (!['now','snapshot'].includes(reference)) throw Error('ANDON_METRICS_REFERENCE doit valoir now ou snapshot');
   if (!Number.isInteger(days) || days<1 || days>3650) throw Error('ANDON_DAYS doit être compris entre 1 et 3650');
   await snapshot();
   const server=createServer(async (req,res)=>{
@@ -53,8 +55,12 @@ if (demo || process.argv[2]==='build') {
     try {
       if (req.method!=='GET' && req.method!=='HEAD') return send(405,'text/plain','Méthode refusée');
       const path=req.url.split('?')[0];
-      if (path==='/health') return send(200,'application/json',JSON.stringify({capturedAt:(await snapshot()).capturedAt}));
-      if (path==='/metrics') return send(200,'text/plain; version=0.0.4',exposition(await snapshot(),days));
+      if (path==='/health') return send(200,'application/json',JSON.stringify({capturedAt:(await snapshot()).capturedAt,reference,days}));
+      if (path==='/metrics') {
+        const data=await snapshot();
+        const end=reference==='snapshot'?new Date(data.capturedAt):new Date();
+        return send(200,'text/plain; version=0.0.4',exposition(data,days,end));
+      }
       if (path==='/metrics/challenge') return send(200,'text/plain; version=0.0.4',competitionMetrics(contest,diagnosis,standings));
       if (path==='/api/standings') return send(200,'application/json',JSON.stringify({source,from:edition.from,to:edition.to,
         policies,active:'standard',rows:standingRows(standings)}));

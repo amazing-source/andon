@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 15s
+  scrape_timeout: 5s
+scrape_configs:
+  - job_name: andon
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["andon:4188"]
+  - job_name: andon-toyota-2026
+    metrics_path: /metrics/challenge
+    static_configs:
+      - targets: ["andon:4188"]

@@ -1,0 +1,967 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "Prometheus",
+      "description": "Source qui collecte Andon",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "title": "Andon · Défi Toyota 2026",
+  "description": "Archive des 3 et 4 décembre 2026. Profil Équilibre. Chaque panneau lit le dernier relevé de cette archive. Les rangs sont indépendants du jury.",
+  "schemaVersion": 39,
+  "version": 2,
+  "timezone": "browser",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "15s",
+  "tags": [
+    "andon"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Rang · éligibles",
+      "description": "Le rang est absent pour les dépôts non éligibles. Les ex æquo conservent le même rang.",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_challenge_decision_rank{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Classement"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Rang · tous les dépôts",
+      "description": "Tous les dépôts distincts, y compris les dossiers non éligibles.",
+      "type": "stat",
+      "gridPos": {
+        "x": 5,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_challenge_decision_rank_all{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Classement"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Points démontrés / 100",
+      "description": "Livraison sur 60, trajectoire sur 20, validation des fusions sur 20.",
+      "type": "stat",
+      "gridPos": {
+        "x": 10,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_challenge_decision_points{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Points"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Points à vérifier",
+      "description": "Part du barème qui dépend encore des preuves absentes.",
+      "type": "stat",
+      "gridPos": {
+        "x": 15,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_challenge_decision_unverified{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Inconnus"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Couverture finale",
+      "description": "Couverture globale du projet livré. Cible fixée à 80 %.",
+      "type": "stat",
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_challenge_coverage_percent{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Couverture"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 6,
+      "title": "Couverture · 80 quarts d’heure",
+      "description": "Créneaux à la cible, en dessous et sans mesure sur les 20 heures.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 8,
+        "h": 7
+      },
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_challenge_coverage_slots_met{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "À la cible"
+        },
+        {
+          "refId": "B",
+          "expr": "andon_challenge_coverage_slots_below{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Sous 80 %"
+        },
+        {
+          "refId": "C",
+          "expr": "andon_challenge_coverage_slots_unknown{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Sans relevé"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 80,
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "À la cible"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sous 80 %"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sans relevé"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "light-blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Validation des fusions",
+      "description": "Un verdict est exploitable si le dernier contrôle avant fusion porte sur le dernier SHA de la PR. Il peut être vert ou rouge.",
+      "gridPos": {
+        "x": 8,
+        "y": 4,
+        "w": 8,
+        "h": 7
+      },
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_challenge_observed_pull_requests{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "SHA évalués"
+        },
+        {
+          "refId": "B",
+          "expr": "andon_challenge_merged_pull_requests{edition=\"2026\",repo=\"${repo}\"} - andon_challenge_observed_pull_requests{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Sans verdict"
+        },
+        {
+          "refId": "C",
+          "expr": "andon_challenge_merged_pull_requests{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Total des fusions"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SHA évalués"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sans verdict"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Total des fusions"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Réaction aux régressions",
+      "description": "Les retours sur le même SHA restent visibles. Les PR non fusionnées sont incluses.",
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 7
+      },
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "andon_challenge_red_episodes{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Épisodes rouges"
+        },
+        {
+          "refId": "B",
+          "expr": "andon_challenge_recoveries{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Retours au vert"
+        },
+        {
+          "refId": "C",
+          "expr": "andon_challenge_timely_recoveries{edition=\"2026\",repo=\"${repo}\"}",
+          "instant": true,
+          "range": false,
+          "legendFormat": "En 30 min ou moins"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Épisodes rouges"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Retours au vert"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "En 30 min ou moins"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Dépôts analysés",
+      "description": "Périmètre complet de la relecture.",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 6,
+        "h": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(andon_challenge_decision_rank_all{edition=\"2026\"})",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Dépôts"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 10,
+      "title": "Dépôts éligibles",
+      "description": "Éligibilité de la publication initiale, après regroupement des alias.",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 11,
+        "w": 6,
+        "h": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(andon_challenge_decision_rank{edition=\"2026\"})",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Éligibles"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 11,
+      "title": "Éligibles avec fusion au rouge",
+      "description": "Au moins un verdict rouge sur le dernier SHA. Cas à examiner, sans exclusion automatique.",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 11,
+        "w": 6,
+        "h": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count((andon_challenge_merge_validation_complete{edition=\"2026\"} == 0) and on(repo) andon_challenge_decision_rank{edition=\"2026\"})",
+          "instant": true,
+          "range": false,
+          "legendFormat": "À revoir"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 12,
+      "title": "Reprises observées · tous dépôts",
+      "description": "Tous les épisodes avec retour au vert, y compris sur les PR abandonnées.",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 11,
+        "w": 6,
+        "h": 5
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(andon_challenge_recoveries{edition=\"2026\"})",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Reprises"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Non mesuré",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto",
+        "graphMode": "none",
+        "colorMode": "value",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 13,
+      "title": "Rangs des dépôts éligibles",
+      "type": "table",
+      "description": "Classement provisoire par points prouvés.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sort(andon_challenge_decision_rank{edition=\"2026\"})",
+          "instant": true,
+          "range": false,
+          "legendFormat": "{{repo}}",
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "job": true,
+              "instance": true,
+              "edition": true
+            },
+            "renameByName": {
+              "repo": "Dépôt",
+              "Value": "Rang"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 14,
+      "title": "Fusions à vérifier · éligibles",
+      "type": "table",
+      "description": "Nombre de fusions dont le verdict avant fusion du dernier SHA manque. Une absence ne prouve aucun échec.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sort_desc((andon_challenge_merged_pull_requests{edition=\"2026\"} - andon_challenge_observed_pull_requests{edition=\"2026\"}) and on(repo) andon_challenge_decision_rank{edition=\"2026\"})",
+          "instant": true,
+          "range": false,
+          "legendFormat": "{{repo}}",
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "job": true,
+              "instance": true,
+              "edition": true
+            },
+            "renameByName": {
+              "repo": "Dépôt",
+              "Value": "Sans verdict"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    }
+  ],
+  "uid": "andon-toyota",
+  "editable": false,
+  "graphTooltip": 1,
+  "links": [
+    {
+      "type": "link",
+      "title": "Suivi des équipes",
+      "url": "/d/andon-flow"
+    },
+    {
+      "type": "link",
+      "title": "Méthode et sources",
+      "url": "https://github.com/amazing-source/andon/blob/main/METHODE.md",
+      "targetBlank": true
+    },
+    {
+      "type": "link",
+      "title": "Classement et contrôles à examiner",
+      "url": "https://github.com/amazing-source/andon/blob/main/reports/palmares.md",
+      "targetBlank": true
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "repo",
+        "label": "Dépôt",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "query": "label_values(andon_challenge_decision_rank_all{edition=\"2026\"}, repo)",
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false,
+        "sort": 1,
+        "current": {
+          "selected": true,
+          "text": "amazing-source/nuit-de-l-info",
+          "value": "amazing-source/nuit-de-l-info"
+        }
+      }
+    ]
+  }
+}
