@@ -13,6 +13,7 @@
     "demo": "node src/report.mjs && node src/site.mjs demo",
     "report": "node src/report.mjs",
     "audit": "node src/audit.mjs",
+    "rescan": "node src/rescan.mjs",
     "test": "node --test",
     "collect": "node src/collect.mjs"
   }

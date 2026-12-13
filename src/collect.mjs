@@ -35,7 +35,7 @@ export async function atomicJSON(file, content) {
   } finally { await rm(tmp,{force:true}); }
 }
 
-function api(root, token) {
+export function api(root, token) {
   const base = new URL(root.endsWith('/') ? root : root + '/');
   if (base.protocol!=='https:' && !['localhost','127.0.0.1'].includes(base.hostname)) throw Error('API HTTPS requise');
   return async function request(path, query={}, format='json') {
@@ -62,13 +62,14 @@ function api(root, token) {
   };
 }
 
-async function pages(request, path, query={}, key) {
+export async function pages(request, path, query={}, key) {
   const list=[];
   for (let page=1; ;page++) {
     const body = await request(path,{...query,per_page:100,page});
     const rows = key ? body[key] : body;
     if (!Array.isArray(rows)) throw Error('Réponse incomplète · '+path);
     list.push(...rows);
+    if (key && list.length===body.total_count) return list;
     if (rows.length<100) {
       if (key && body.total_count>list.length) throw Error('Pagination tronquée · '+path);
       return list;

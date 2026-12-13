@@ -53,6 +53,19 @@ Pour reconstruire la version publique avec les seuls jeux fournis, exécuter `no
 
 Les résultats du défi sont disponibles en [JSON](reports/classement.json) et via `GET /api/challenge`. L’endpoint `/metrics/challenge` expose les bornes, la couverture et les reprises du relevé figé. Les séries portent le préfixe `andon_challenge_`. Dans Grafana, une requête comme `andon_challenge_recoveries{edition="2026"}` donne les reprises par dépôt. La date de collecte Prometheus reste celle de la lecture de l’archive. La chronologie du défi se trouve dans les données sources.
 
+## Refaire la collecte du défi
+
+L’archive suffit pour reconstruire les scores. Pour contrôler les sources en ligne, utiliser un jeton GitHub en lecture via la variable d’environnement `GITHUB_TOKEN`. La collecte entière représente plusieurs milliers de requêtes. Les archives de référence restent intactes.
+
+```powershell
+node src/audit.mjs
+node src/rescan.mjs --repo=amazing-source/nuit-de-l-info
+node src/rescan.mjs --resume
+node src/report.mjs --rescan
+```
+
+Le premier appel compare les quatre fichiers épinglés à la projection locale. Le deuxième relit un seul dépôt. Le troisième complète la collection en utilisant les points de reprise locaux. Omettre `--resume` pour tout relire. Le dernier écrit le nouveau rapport dans `data/replay/reports`, exclu de Git. Les différences peuvent provenir de contrôles expirés, de révisions réécrites ou de titres de PR modifiés.
+
 ## Collecter ses propres données
 
 Copier [andon.config.example.json](andon.config.example.json) vers `andon.config.json` et adapter les projets. Lancer les commandes depuis la racine du projet. Les valeurs des jetons proviennent de l’environnement du processus. Renseigner `GITHUB_TOKEN` dans la session ou le gestionnaire de secrets de la CI. Pour un dépôt privé, prévoir les lectures Actions, contenu, issues et pull requests. Les journaux de jobs nécessitent souvent une authentification, y compris pour un dépôt public.
@@ -137,6 +150,6 @@ Les jauges décrivent les 30 derniers jours civils à la date du scrape. `ANDON_
 
 ## Vérification de cette version
 
-Les 28 tests couvrent notamment les seuils inclusifs, les épisodes encore dans le délai, les reprises au commit suivant, les relances, les SHA ambigus, les périmètres, les changements d’heure, la validation des instantanés, les livraisons qualifiées et le serveur HTTP. Le test du serveur rapproche les huit requêtes du modèle Grafana des séries effectivement exposées.
+Les 30 tests couvrent notamment les seuils inclusifs, les épisodes encore dans le délai, les reprises au commit suivant, les relances, les SHA ambigus, les périmètres, les changements d’heure, la validation des instantanés, le rescannage des contrôles GitHub, les livraisons qualifiées et le serveur HTTP. Le test du serveur rapproche les huit requêtes du modèle Grafana des séries effectivement exposées.
 
 L’interface générée a aussi été parcourue avec jsdom pour les deux dépôts, les 57 fiches, les quatre tableaux du défi, les deux variantes de calcul, la PR #89, les filtres et les objectifs. Le rendu visuel en navigateur et les installations distantes SonarQube, Prometheus et Grafana restent à vérifier dans leur environnement. Les données GitHub de démonstration sont réelles. Le collecteur REST autonome a été testé par rejeu, la session de développement limitant les connexions réseau directes.

@@ -4,7 +4,9 @@ import {scoreRows} from './results.mjs';
 import {source} from './edition.mjs';
 
 const read=async n=>JSON.parse(await readFile('data/'+n+'.json','utf8'));
-const [edition,github]=await Promise.all([read('edition'),read('github')]);
+const live=process.argv.includes('--rescan');
+const output=live?'data/replay/reports':'reports';
+const [edition,github]=await Promise.all([read('edition'),read(live?'replay/github':'github')]);
 const ranked=ranking(edition,github);
 const rows=scoreRows(ranked);
 const variant={...challengeDefaults,prWeight:20};
@@ -58,8 +60,8 @@ function csv(records) {
   return '\uFEFF'+[Object.keys(records[0]),...records.map(r=>Object.values(r))]
     .map(values=>values.map(clean).join(';')).join('\r\n')+'\r\n';
 }
-await mkdir('reports',{recursive:true});
+await mkdir(output,{recursive:true});
 await Promise.all([['README.md',doc],['classement.csv',csv(rows)],['episodes.csv',csv(evidence)],['variante-pr.csv',csv(alternative)],
   ['classement.json',JSON.stringify({source,from:edition.from,to:edition.to,goals:challengeDefaults,rows},null,2)+'\n']]
-  .map(([file,body])=>writeFile('reports/'+file,body)));
+  .map(([file,body])=>writeFile(output+'/'+file,live&&file==='README.md'?body.replace('../METHODE.md','../../../METHODE.md'):body)));
 console.log(`${ranked.length} dépôts · ${evidence.length} épisodes · ${missed.length} reprises avant fusion avec résilience nulle`);
