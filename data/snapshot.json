@@ -1,0 +1,5552 @@
+{
+  "schema": 1,
+  "capturedAt": "2026-12-13T19:28:37Z",
+  "projects": [
+    {
+      "repo": "amazing-source/nuit-de-l-info",
+      "team": "1 of 1's",
+      "branch": "main",
+      "scope": "Pull requests, historique Git, contrôles sur PR, analyses Toyota et commentaires SonarQube Cloud.",
+      "pulls": [
+        {
+          "number": 97,
+          "title": "Present « Casser cette page » as our immersive Casse-site entry, ANOMALIE 2046 as a bonus",
+          "created": "2026-12-04T06:14:42Z",
+          "merged": "2026-12-04T06:16:35Z",
+          "closed": "2026-12-04T06:16:35Z",
+          "base": "main",
+          "sha": "f37f1da90b55f234d5ca44b919e8873e61ad9a16",
+          "mergeSha": "2f8b1f757835c2373dfec06097367a8a8913bd30",
+          "category": "docs",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "f37f1da90b55f234d5ca44b919e8873e61ad9a16",
+              "at": "2026-12-04T06:14:32.000Z",
+              "parents": [
+                "55544892b69477dd37fb6a075673961731d9e6d8"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47279817493,
+              "workflow": "CI",
+              "sha": "f37f1da90b55f234d5ca44b919e8873e61ad9a16",
+              "result": "success"
+            },
+            {
+              "id": 47279817460,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "f37f1da90b55f234d5ca44b919e8873e61ad9a16",
+              "result": "success",
+              "job": 144862389887,
+              "start": "2026-12-04T06:14:48.3296770Z",
+              "at": "2026-12-04T06:16:06.9515573Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/97#issuecomment-7403255316",
+            "at": "2026-12-04T06:16:07Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 96,
+          "title": "Give the site's own domain in the README",
+          "created": "2026-12-04T06:10:38Z",
+          "merged": "2026-12-04T06:12:28Z",
+          "closed": "2026-12-04T06:12:28Z",
+          "base": "main",
+          "sha": "345717a634b95d895f10832fc3f023bb1c9294c3",
+          "mergeSha": "55544892b69477dd37fb6a075673961731d9e6d8",
+          "category": "docs",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "345717a634b95d895f10832fc3f023bb1c9294c3",
+              "at": "2026-12-04T06:10:28.000Z",
+              "parents": [
+                "43c1b604434c9a9178b3f3eb41177509c88efb63"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47279298050,
+              "workflow": "CI",
+              "sha": "345717a634b95d895f10832fc3f023bb1c9294c3",
+              "result": "success"
+            },
+            {
+              "id": 47279298343,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "345717a634b95d895f10832fc3f023bb1c9294c3",
+              "result": "success",
+              "job": 144860665181,
+              "start": "2026-12-04T06:10:44.4711382Z",
+              "at": "2026-12-04T06:12:08.7958023Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/96#issuecomment-7403183038",
+            "at": "2026-12-04T06:12:08Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 95,
+          "title": "Make the bluff call an accusation, stop the game room sliding on phones, opaque top bar",
+          "created": "2026-12-04T06:06:18Z",
+          "merged": "2026-12-04T06:10:54Z",
+          "closed": "2026-12-04T06:10:54Z",
+          "base": "main",
+          "sha": "7ef43ea64e12dd02823a97bde632187de41fbe89",
+          "mergeSha": "415d47806d95f789b09bbfaf5b5a7aae308ce1bb",
+          "category": "fix",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/cgi/views.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "7ef43ea64e12dd02823a97bde632187de41fbe89",
+              "at": "2026-12-04T06:06:08.000Z",
+              "parents": [
+                "43c1b604434c9a9178b3f3eb41177509c88efb63"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47278741963,
+              "workflow": "CI",
+              "sha": "7ef43ea64e12dd02823a97bde632187de41fbe89",
+              "result": "success"
+            },
+            {
+              "id": 47278741939,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "7ef43ea64e12dd02823a97bde632187de41fbe89",
+              "result": "success",
+              "job": 144858830182,
+              "start": "2026-12-04T06:06:24.5762172Z",
+              "at": "2026-12-04T06:08:08.2229262Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/95#issuecomment-7403106311",
+            "at": "2026-12-04T06:08:04Z",
+            "coverage": 100,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 94,
+          "title": "Remove the starter demo and the team's working notes, rewrite the README for the juries",
+          "created": "2026-12-04T05:58:15Z",
+          "merged": "2026-12-04T06:00:27Z",
+          "closed": "2026-12-04T06:00:28Z",
+          "base": "main",
+          "sha": "6b20e15e716851b256d61405dfc6e7ff8e0a9e15",
+          "mergeSha": "43c1b604434c9a9178b3f3eb41177509c88efb63",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "254c2784fda9ce24520b38872fdccee424f824e7",
+              "at": "2026-12-04T05:53:05.000Z",
+              "parents": [
+                "9646a5c44fb4363f4ba5bae0bf1f10d3f6ba8bc5"
+              ]
+            },
+            {
+              "sha": "6b20e15e716851b256d61405dfc6e7ff8e0a9e15",
+              "at": "2026-12-04T05:58:06.000Z",
+              "parents": [
+                "254c2784fda9ce24520b38872fdccee424f824e7"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47277740309,
+              "workflow": "CI",
+              "sha": "6b20e15e716851b256d61405dfc6e7ff8e0a9e15",
+              "result": "success"
+            },
+            {
+              "id": 47277740477,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "6b20e15e716851b256d61405dfc6e7ff8e0a9e15",
+              "result": "success",
+              "job": 144855522435,
+              "start": "2026-12-04T05:58:21.9208184Z",
+              "at": "2026-12-04T06:00:00.9387877Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/94#issuecomment-7402963931",
+            "at": "2026-12-04T06:00:01Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 93,
+          "title": "Keep the station's piece in view and the museum still behind an open game",
+          "created": "2026-12-04T05:46:32Z",
+          "merged": "2026-12-04T05:49:15Z",
+          "closed": "2026-12-04T05:49:15Z",
+          "base": "main",
+          "sha": "2e42dfeea8ff2f88e1d747793f84bd9c80909b37",
+          "mergeSha": "9646a5c44fb4363f4ba5bae0bf1f10d3f6ba8bc5",
+          "category": "fix",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/trajet.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "2e42dfeea8ff2f88e1d747793f84bd9c80909b37",
+              "at": "2026-12-04T05:46:23.000Z",
+              "parents": [
+                "ece173837ea890f6e7cadbf592559d94825a3346"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47276347920,
+              "workflow": "CI",
+              "sha": "2e42dfeea8ff2f88e1d747793f84bd9c80909b37",
+              "result": "success"
+            },
+            {
+              "id": 47276348058,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "2e42dfeea8ff2f88e1d747793f84bd9c80909b37",
+              "result": "success",
+              "job": 144850913526,
+              "start": "2026-12-04T05:46:40.0897531Z",
+              "at": "2026-12-04T05:48:36.3960382Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/93#issuecomment-7402762035",
+            "at": "2026-12-04T05:48:35Z",
+            "coverage": 82.5,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 92,
+          "title": "Let the game room scroll when « Cartel géant » enlarges the text",
+          "created": "2026-12-04T05:15:42Z",
+          "merged": "2026-12-04T05:17:20Z",
+          "closed": "2026-12-04T05:17:20Z",
+          "base": "main",
+          "sha": "0ec0128a4b5dbccd35d3d036c1030b9cc74bce2e",
+          "mergeSha": "ece173837ea890f6e7cadbf592559d94825a3346",
+          "category": "fix",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "0ec0128a4b5dbccd35d3d036c1030b9cc74bce2e",
+              "at": "2026-12-04T05:15:33.000Z",
+              "parents": [
+                "ea33fb3f1b1a5e03224b079e2deb62ee0a9358da"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47272558716,
+              "workflow": "CI",
+              "sha": "0ec0128a4b5dbccd35d3d036c1030b9cc74bce2e",
+              "result": "success"
+            },
+            {
+              "id": 47272558935,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "0ec0128a4b5dbccd35d3d036c1030b9cc74bce2e",
+              "result": "success",
+              "job": 144838424821,
+              "start": "2026-12-04T05:15:49.1584837Z",
+              "at": "2026-12-04T05:17:00.3132487Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/92#issuecomment-7402217389",
+            "at": "2026-12-04T05:17:00Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 91,
+          "title": "Turn the game room into a one-screen 3D casino table",
+          "created": "2026-12-04T05:07:13Z",
+          "merged": "2026-12-04T05:09:36Z",
+          "closed": "2026-12-04T05:09:36Z",
+          "base": "main",
+          "sha": "a84a807774bce445f8a42129e461ad13a0e01b11",
+          "mergeSha": "ea33fb3f1b1a5e03224b079e2deb62ee0a9358da",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/cgi/scene/Casino.test.tsx",
+            "src/features/cgi/scene/faces.test.ts",
+            "src/features/cgi/scene/layout.test.ts",
+            "src/features/cgi/views.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "bc01a90be4c36ee2e6d8e9a2fbc88dcc5db15b9d",
+              "at": "2026-12-04T05:05:30.000Z",
+              "parents": [
+                "a49332c568f59ecf1d89fb91084a05c5a032b224"
+              ]
+            },
+            {
+              "sha": "a84a807774bce445f8a42129e461ad13a0e01b11",
+              "at": "2026-12-04T05:06:01.000Z",
+              "parents": [
+                "bc01a90be4c36ee2e6d8e9a2fbc88dcc5db15b9d",
+                "707130b3a11a4936ff0bc35592899088216a2b5c"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47271488596,
+              "workflow": "CI",
+              "sha": "a84a807774bce445f8a42129e461ad13a0e01b11",
+              "result": "success"
+            },
+            {
+              "id": 47271488576,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "a84a807774bce445f8a42129e461ad13a0e01b11",
+              "result": "success",
+              "job": 144834892342,
+              "start": "2026-12-04T05:07:20.1652766Z",
+              "at": "2026-12-04T05:08:59.7934714Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/91#issuecomment-7402056877",
+            "at": "2026-12-04T05:09:00Z",
+            "coverage": 96.9,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 90,
+          "title": "Add ANOMALIE 2046, the teammates' brick-breaker, as a second Casse-site experience",
+          "created": "2026-12-04T04:56:03Z",
+          "merged": "2026-12-04T04:58:20Z",
+          "closed": "2026-12-04T04:58:20Z",
+          "base": "main",
+          "sha": "6a10ef31e48253240797a25caafe56aedaa6beb8",
+          "mergeSha": "a15593218c644da25444d005fef7b9d075b1f1f5",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/anomalie/dessin.test.ts",
+            "src/features/anomalie/niveau.test.ts",
+            "src/features/anomalie/partie.test.ts",
+            "src/features/anomalie/periodes.test.ts",
+            "src/features/anomalie/rendu.test.tsx",
+            "src/features/anomalie/session.test.ts",
+            "src/features/anomalie/test/niveaux.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "6a10ef31e48253240797a25caafe56aedaa6beb8",
+              "at": "2026-12-04T04:55:34.000Z",
+              "parents": [
+                "86bdb33fe13a6cb362c612398b0a6d833a36bacf"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47270147237,
+              "workflow": "CI",
+              "sha": "6a10ef31e48253240797a25caafe56aedaa6beb8",
+              "result": "success"
+            },
+            {
+              "id": 47270147205,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "6a10ef31e48253240797a25caafe56aedaa6beb8",
+              "result": "success",
+              "job": 144830482067,
+              "start": "2026-12-04T04:56:10.4449381Z",
+              "at": "2026-12-04T04:57:43.2372983Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/90#issuecomment-7401839289",
+            "at": "2026-12-04T04:57:43Z",
+            "coverage": 97.3,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 89,
+          "title": "Make the intro type its request by itself, every time, with safety nets",
+          "created": "2026-12-04T04:54:23Z",
+          "merged": "2026-12-04T05:03:42Z",
+          "closed": "2026-12-04T05:03:42Z",
+          "base": "main",
+          "sha": "b9ea88b8937ad3e980355850893dac5f51cfa884",
+          "mergeSha": "707130b3a11a4936ff0bc35592899088216a2b5c",
+          "category": "fix",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/frappe.test.ts",
+            "src/features/musee/intro.test.ts",
+            "src/features/musee/ui/actions.test.tsx",
+            "src/features/musee/ui/rendu.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "fc5db686faf65fb77656077c8395deba2d55a610",
+              "at": "2026-12-04T04:54:13.000Z",
+              "parents": [
+                "86bdb33fe13a6cb362c612398b0a6d833a36bacf"
+              ]
+            },
+            {
+              "sha": "b9ea88b8937ad3e980355850893dac5f51cfa884",
+              "at": "2026-12-04T05:01:10.000Z",
+              "parents": [
+                "fc5db686faf65fb77656077c8395deba2d55a610"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47269950326,
+              "workflow": "CI",
+              "sha": "fc5db686faf65fb77656077c8395deba2d55a610",
+              "result": "success"
+            },
+            {
+              "id": 47269950266,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "fc5db686faf65fb77656077c8395deba2d55a610",
+              "result": "failure",
+              "job": 144829836920,
+              "start": "2026-12-04T04:54:31.6954154Z",
+              "at": "2026-12-04T04:56:09.5104978Z",
+              "gate": "fail"
+            },
+            {
+              "id": 47270766483,
+              "workflow": "CI",
+              "sha": "b9ea88b8937ad3e980355850893dac5f51cfa884",
+              "result": "success"
+            },
+            {
+              "id": 47270766561,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "b9ea88b8937ad3e980355850893dac5f51cfa884",
+              "result": "success",
+              "job": 144832520424,
+              "start": "2026-12-04T05:01:26.4016300Z",
+              "at": "2026-12-04T05:03:14.6852723Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/89#issuecomment-7401944674",
+            "at": "2026-12-04T05:03:16Z",
+            "coverage": 81.2,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          },
+          "report": {
+            "coverage": 63.5,
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/89#issuecomment-7401907501",
+            "at": "2026-12-04T05:01:18Z"
+          }
+        },
+        {
+          "number": 88,
+          "title": "Add the GreenSkill submission document: the json-server case, token cost against the gain",
+          "created": "2026-12-04T04:25:25Z",
+          "merged": "2026-12-04T04:27:41Z",
+          "closed": "2026-12-04T04:27:41Z",
+          "base": "main",
+          "sha": "10021b7714d390bdf98ef3a1d71f5058e149df22",
+          "mergeSha": "86bdb33fe13a6cb362c612398b0a6d833a36bacf",
+          "category": "docs",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "10021b7714d390bdf98ef3a1d71f5058e149df22",
+              "at": "2026-12-04T04:25:16.000Z",
+              "parents": [
+                "a49332c568f59ecf1d89fb91084a05c5a032b224"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47266467154,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "10021b7714d390bdf98ef3a1d71f5058e149df22",
+              "result": "success",
+              "job": 144818177992,
+              "start": "2026-12-04T04:25:31.9269215Z",
+              "at": "2026-12-04T04:27:06.9561659Z",
+              "gate": "pass"
+            },
+            {
+              "id": 47266467278,
+              "workflow": "CI",
+              "sha": "10021b7714d390bdf98ef3a1d71f5058e149df22",
+              "result": "success"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/88#issuecomment-7401239755",
+            "at": "2026-12-04T04:27:07Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 87,
+          "title": "Add a short guide to the Casse-site game for the Capgemini jury",
+          "created": "2026-12-04T04:06:19Z",
+          "merged": "2026-12-04T04:08:04Z",
+          "closed": "2026-12-04T04:08:04Z",
+          "base": "main",
+          "sha": "70d49abf4d6bdb019a57b12e2c25113012923747",
+          "mergeSha": "a49332c568f59ecf1d89fb91084a05c5a032b224",
+          "category": "docs",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "70d49abf4d6bdb019a57b12e2c25113012923747",
+              "at": "2026-12-04T04:06:10.000Z",
+              "parents": [
+                "94317a41a2f29fefef06904ed44d8827ca195d4a"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47264063358,
+              "workflow": "CI",
+              "sha": "70d49abf4d6bdb019a57b12e2c25113012923747",
+              "result": "success"
+            },
+            {
+              "id": 47264063307,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "70d49abf4d6bdb019a57b12e2c25113012923747",
+              "result": "success",
+              "job": 144810283450,
+              "start": "2026-12-04T04:06:26.3585342Z",
+              "at": "2026-12-04T04:07:42.3381590Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/87#issuecomment-7400853169",
+            "at": "2026-12-04T04:07:42Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 86,
+          "title": "Fix the brick-breaker freezing when the page collapses with several balls in play",
+          "created": "2026-12-04T04:05:18Z",
+          "merged": "2026-12-04T04:07:35Z",
+          "closed": "2026-12-04T04:07:35Z",
+          "base": "main",
+          "sha": "d06509bc7e3a0ee68328a67443add893acf3c961",
+          "mergeSha": "8d4372e54259199144efa2029b9969bdd90252d0",
+          "category": "fix",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/casse-site/partie.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "d06509bc7e3a0ee68328a67443add893acf3c961",
+              "at": "2026-12-04T04:05:09.000Z",
+              "parents": [
+                "94317a41a2f29fefef06904ed44d8827ca195d4a"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47263935431,
+              "workflow": "CI",
+              "sha": "d06509bc7e3a0ee68328a67443add893acf3c961",
+              "result": "success"
+            },
+            {
+              "id": 47263935286,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "d06509bc7e3a0ee68328a67443add893acf3c961",
+              "result": "success",
+              "job": 144809861981,
+              "start": "2026-12-04T04:05:25.2266661Z",
+              "at": "2026-12-04T04:07:23.5271131Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/86#issuecomment-7400846864",
+            "at": "2026-12-04T04:07:23Z",
+            "coverage": 100,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 85,
+          "title": "Add the jury guide for the CGI game room",
+          "created": "2026-12-04T04:01:37Z",
+          "merged": "2026-12-04T04:03:52Z",
+          "closed": "2026-12-04T04:03:52Z",
+          "base": "main",
+          "sha": "035114481d8dc3e8992f8e53371f480b95851fdd",
+          "mergeSha": "94317a41a2f29fefef06904ed44d8827ca195d4a",
+          "category": "docs",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "035114481d8dc3e8992f8e53371f480b95851fdd",
+              "at": "2026-12-04T04:01:28.000Z",
+              "parents": [
+                "8d11687e94e55e567b0d8be8bc75af3e62687d76"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47263473748,
+              "workflow": "CI",
+              "sha": "035114481d8dc3e8992f8e53371f480b95851fdd",
+              "result": "success"
+            },
+            {
+              "id": 47263473540,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "035114481d8dc3e8992f8e53371f480b95851fdd",
+              "result": "success",
+              "job": 144808342617,
+              "start": "2026-12-04T04:01:44.0037366Z",
+              "at": "2026-12-04T04:03:34.0497596Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/85#issuecomment-7400776224",
+            "at": "2026-12-04T04:03:34Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 84,
+          "title": "Say in the README where to find each challenge, with a direct link",
+          "created": "2026-12-04T03:56:31Z",
+          "merged": "2026-12-04T03:58:18Z",
+          "closed": "2026-12-04T03:58:19Z",
+          "base": "main",
+          "sha": "f0c0664e7d8aeb85f4221492345f2e17dfcc8912",
+          "mergeSha": "8d11687e94e55e567b0d8be8bc75af3e62687d76",
+          "category": "docs",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "f0c0664e7d8aeb85f4221492345f2e17dfcc8912",
+              "at": "2026-12-04T03:56:22.000Z",
+              "parents": [
+                "91a26418c8b16a3f09fc1064da61c7550157c254"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47262857209,
+              "workflow": "CI",
+              "sha": "f0c0664e7d8aeb85f4221492345f2e17dfcc8912",
+              "result": "success"
+            },
+            {
+              "id": 47262857379,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "f0c0664e7d8aeb85f4221492345f2e17dfcc8912",
+              "result": "success",
+              "job": 144806323709,
+              "start": "2026-12-04T03:56:36.7260051Z",
+              "at": "2026-12-04T03:57:38.2796000Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/84#issuecomment-7400666623",
+            "at": "2026-12-04T03:57:38Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 83,
+          "title": "Turn each fact of the detailed view into a collectible card",
+          "created": "2026-12-04T03:51:59Z",
+          "merged": "2026-12-04T03:53:44Z",
+          "closed": "2026-12-04T03:53:44Z",
+          "base": "main",
+          "sha": "3a7b5faf3b9c6e0f3f8abca600cbb00454524821",
+          "mergeSha": "1f256bfdb762144322fc044710d8ca1ae769ab6e",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/ui/examen.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "e6cf48e5adcf70b422ded850469d032a01226c46",
+              "at": "2026-12-04T03:51:06.000Z",
+              "parents": [
+                "62f7cd20e26da2122c21518ce20c062f16094b49"
+              ]
+            },
+            {
+              "sha": "3a7b5faf3b9c6e0f3f8abca600cbb00454524821",
+              "at": "2026-12-04T03:51:07.000Z",
+              "parents": [
+                "e6cf48e5adcf70b422ded850469d032a01226c46",
+                "91a26418c8b16a3f09fc1064da61c7550157c254"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47262334068,
+              "workflow": "CI",
+              "sha": "3a7b5faf3b9c6e0f3f8abca600cbb00454524821",
+              "result": "success"
+            },
+            {
+              "id": 47262334049,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "3a7b5faf3b9c6e0f3f8abca600cbb00454524821",
+              "result": "success",
+              "job": 144804549359,
+              "start": "2026-12-04T03:52:05.0712335Z",
+              "at": "2026-12-04T03:53:34.3088777Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/83#issuecomment-7400580839",
+            "at": "2026-12-04T03:53:35Z",
+            "coverage": 100,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 82,
+          "title": "Add the Casse-site game: the museum page becomes the bricks",
+          "created": "2026-12-04T03:45:20Z",
+          "merged": "2026-12-04T03:48:17Z",
+          "closed": "2026-12-04T03:48:17Z",
+          "base": "main",
+          "sha": "4839b075b33d4ca6b29c890037881be3a1f51d5d",
+          "mergeSha": "defdc234d4e96c021a2420c2aedfde1bdd00e664",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/casse-site/dessin.test.ts",
+            "src/features/casse-site/niveau.test.ts",
+            "src/features/casse-site/partie.test.ts",
+            "src/features/casse-site/physique.test.ts",
+            "src/features/casse-site/rendu.test.tsx",
+            "src/features/casse-site/score.test.ts",
+            "src/features/casse-site/session.test.ts",
+            "src/features/casse-site/test/page.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "65160510816b2fe8a3c829f3550d8babbd4c6a98",
+              "at": "2026-12-04T03:19:14.000Z",
+              "parents": [
+                "8b781fd30f91fff923c01c5e23d49b8dcbdd0743"
+              ]
+            },
+            {
+              "sha": "cf838a24c1795db5b0378e76633a7c142fe014da",
+              "at": "2026-12-04T03:19:14.000Z",
+              "parents": [
+                "65160510816b2fe8a3c829f3550d8babbd4c6a98",
+                "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf"
+              ]
+            },
+            {
+              "sha": "ea5e75bb3a81ece72daafcbc4ef6ec0467442734",
+              "at": "2026-12-04T03:38:53.000Z",
+              "parents": [
+                "cf838a24c1795db5b0378e76633a7c142fe014da"
+              ]
+            },
+            {
+              "sha": "a689b3d43d96f14c275ceb29f7e5a9733743da43",
+              "at": "2026-12-04T03:41:56.000Z",
+              "parents": [
+                "ea5e75bb3a81ece72daafcbc4ef6ec0467442734",
+                "e1e1bcf47f88fe7c96d7fefe7149275d354cfdfd"
+              ]
+            },
+            {
+              "sha": "6275ccb327940c21ff4c4edf5a991cf0284a0344",
+              "at": "2026-12-04T03:44:29.000Z",
+              "parents": [
+                "a689b3d43d96f14c275ceb29f7e5a9733743da43"
+              ]
+            },
+            {
+              "sha": "4839b075b33d4ca6b29c890037881be3a1f51d5d",
+              "at": "2026-12-04T03:44:29.000Z",
+              "parents": [
+                "6275ccb327940c21ff4c4edf5a991cf0284a0344",
+                "62f7cd20e26da2122c21518ce20c062f16094b49"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47261535637,
+              "workflow": "CI",
+              "sha": "4839b075b33d4ca6b29c890037881be3a1f51d5d",
+              "result": "success"
+            },
+            {
+              "id": 47261535587,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "4839b075b33d4ca6b29c890037881be3a1f51d5d",
+              "result": "success",
+              "job": 144801898801,
+              "start": "2026-12-04T03:45:26.0656001Z",
+              "at": "2026-12-04T03:47:27.8199310Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/82#issuecomment-7400461270",
+            "at": "2026-12-04T03:47:28Z",
+            "coverage": 94.6,
+            "duplication": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 81,
+          "title": "GreenSkill: fit the skill to Salvia's brief, C# first, measured on 57 open-source repositories",
+          "created": "2026-12-04T03:43:28Z",
+          "merged": "2026-12-04T03:49:05Z",
+          "closed": "2026-12-04T03:49:05Z",
+          "base": "main",
+          "sha": "2d724092d4109c8ae79e6dfdd47f44679f776b52",
+          "mergeSha": "91a26418c8b16a3f09fc1064da61c7550157c254",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            ".claude/skills/greenskill-analyser/tests/fixtures/Bad.cs.txt",
+            ".claude/skills/greenskill-analyser/tests/fixtures/bad.py.txt",
+            ".claude/skills/greenskill-analyser/tests/fixtures/bad.tsx.txt",
+            ".claude/skills/greenskill-analyser/tests/fixtures/ok-musee.tsx.txt",
+            ".claude/skills/greenskill-analyser/tests/run.mjs",
+            "src/features/greenskill/bench.test.ts",
+            "src/features/greenskill/corpus.test.ts",
+            "src/features/greenskill/cout.test.ts",
+            "src/features/greenskill/scan.test.ts",
+            "src/features/greenskill/skill.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "d958af1c8dd873b4ddec4ecb97641e310035929d",
+              "at": "2026-12-03T18:38:26.000Z",
+              "parents": [
+                "ea7e21a0d353890ccf1d7d60a4cad4cc6265017f"
+              ]
+            },
+            {
+              "sha": "f45e07b54494a96108ff5e86475bdc24f4a26830",
+              "at": "2026-12-03T18:51:47.000Z",
+              "parents": [
+                "d958af1c8dd873b4ddec4ecb97641e310035929d"
+              ]
+            },
+            {
+              "sha": "79e6651d68fc735d5f03a326d7e68908b403c033",
+              "at": "2026-12-03T20:36:24.000Z",
+              "parents": [
+                "f45e07b54494a96108ff5e86475bdc24f4a26830"
+              ]
+            },
+            {
+              "sha": "bc9e88f5641e7fcffa539c6ae1729766f52e0485",
+              "at": "2026-12-04T00:06:48.000Z",
+              "parents": [
+                "79e6651d68fc735d5f03a326d7e68908b403c033"
+              ]
+            },
+            {
+              "sha": "95cdf98bf8e22590e085557a30da95f861eb00e7",
+              "at": "2026-12-04T02:06:20.000Z",
+              "parents": [
+                "bc9e88f5641e7fcffa539c6ae1729766f52e0485"
+              ]
+            },
+            {
+              "sha": "c0f34160f89ad2635e8ca8f318d6338d67a56023",
+              "at": "2026-12-04T02:25:15.000Z",
+              "parents": [
+                "8b781fd30f91fff923c01c5e23d49b8dcbdd0743",
+                "95cdf98bf8e22590e085557a30da95f861eb00e7"
+              ]
+            },
+            {
+              "sha": "d5e84e4add1bdc16c1b453125023b28d02765ee9",
+              "at": "2026-12-04T03:24:12.000Z",
+              "parents": [
+                "c0f34160f89ad2635e8ca8f318d6338d67a56023"
+              ]
+            },
+            {
+              "sha": "13402ccabc5269a16d555518503a6685aee63b0e",
+              "at": "2026-12-04T03:24:18.000Z",
+              "parents": [
+                "d5e84e4add1bdc16c1b453125023b28d02765ee9",
+                "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf"
+              ]
+            },
+            {
+              "sha": "f08f4331af08b9721ac7387d5a7e182cea9c868b",
+              "at": "2026-12-04T03:42:32.000Z",
+              "parents": [
+                "13402ccabc5269a16d555518503a6685aee63b0e"
+              ]
+            },
+            {
+              "sha": "2d724092d4109c8ae79e6dfdd47f44679f776b52",
+              "at": "2026-12-04T03:42:32.000Z",
+              "parents": [
+                "f08f4331af08b9721ac7387d5a7e182cea9c868b",
+                "62f7cd20e26da2122c21518ce20c062f16094b49"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47261304935,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "2d724092d4109c8ae79e6dfdd47f44679f776b52",
+              "result": "success",
+              "job": 144801132598,
+              "start": "2026-12-04T03:43:34.5186569Z",
+              "at": "2026-12-04T03:44:59.8165783Z",
+              "gate": "pass"
+            },
+            {
+              "id": 47261304887,
+              "workflow": "CI",
+              "sha": "2d724092d4109c8ae79e6dfdd47f44679f776b52",
+              "result": "success"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/81#issuecomment-7400412299",
+            "at": "2026-12-04T03:45:00Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 80,
+          "title": "Centre each model as it is seen, and end the ride in the night of 2026",
+          "created": "2026-12-04T03:37:39Z",
+          "merged": "2026-12-04T03:39:57Z",
+          "closed": "2026-12-04T03:39:57Z",
+          "base": "main",
+          "sha": "58cf86e6c3a22e6699c87f5b1784bac5fa58faac",
+          "mergeSha": "62f7cd20e26da2122c21518ce20c062f16094b49",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/scene/Maquette.test.tsx",
+            "src/features/musee/ui/rendu.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "7d00485497fcc8bae6a754fe2cc1369e7e48a66e",
+              "at": "2026-12-04T03:27:58.000Z",
+              "parents": [
+                "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf"
+              ]
+            },
+            {
+              "sha": "8bacde6ab9932e2dec2e463d474e6f25b073edaa",
+              "at": "2026-12-04T03:36:54.000Z",
+              "parents": [
+                "7d00485497fcc8bae6a754fe2cc1369e7e48a66e"
+              ]
+            },
+            {
+              "sha": "58cf86e6c3a22e6699c87f5b1784bac5fa58faac",
+              "at": "2026-12-04T03:36:55.000Z",
+              "parents": [
+                "8bacde6ab9932e2dec2e463d474e6f25b073edaa",
+                "e1e1bcf47f88fe7c96d7fefe7149275d354cfdfd"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47260599541,
+              "workflow": "CI",
+              "sha": "58cf86e6c3a22e6699c87f5b1784bac5fa58faac",
+              "result": "success"
+            },
+            {
+              "id": 47260599530,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "58cf86e6c3a22e6699c87f5b1784bac5fa58faac",
+              "result": "success",
+              "job": 144798800191,
+              "start": "2026-12-04T03:37:46.1037982Z",
+              "at": "2026-12-04T03:39:42.0982355Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/80#issuecomment-7400317143",
+            "at": "2026-12-04T03:39:42Z",
+            "coverage": 97.5,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 79,
+          "title": "Add Prime arcade game with progressive text reveal",
+          "created": "2026-12-04T03:30:29Z",
+          "closed": null,
+          "base": "main",
+          "sha": "eca7617efd751f2e2c6ce596297b50aec5619852",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "revisions": [
+            {
+              "sha": "1c15fefd3893001e8ab90a969cc6fdcef13b6a2e",
+              "at": "2026-12-04T03:24:07.000Z",
+              "parents": [
+                "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf"
+              ]
+            },
+            {
+              "sha": "eca7617efd751f2e2c6ce596297b50aec5619852",
+              "at": "2026-12-04T03:34:16.000Z",
+              "parents": [
+                "1c15fefd3893001e8ab90a969cc6fdcef13b6a2e"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47259706268,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "1c15fefd3893001e8ab90a969cc6fdcef13b6a2e",
+              "result": "failure",
+              "job": 144795835272,
+              "start": "2026-12-04T03:30:36.7071956Z",
+              "at": "2026-12-04T03:32:45.2548788Z",
+              "gate": "fail"
+            },
+            {
+              "id": 47259706282,
+              "workflow": "CI",
+              "sha": "1c15fefd3893001e8ab90a969cc6fdcef13b6a2e",
+              "result": "success"
+            },
+            {
+              "id": 47260178643,
+              "workflow": "CI",
+              "sha": "eca7617efd751f2e2c6ce596297b50aec5619852",
+              "result": "success"
+            },
+            {
+              "id": 47260178590,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "eca7617efd751f2e2c6ce596297b50aec5619852",
+              "result": "failure",
+              "job": 144797415072,
+              "start": "2026-12-04T03:34:17.9586396Z",
+              "at": "2026-12-04T03:36:08.0194911Z",
+              "gate": "fail"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/79#issuecomment-7400252941",
+            "at": "2026-12-04T03:36:08Z",
+            "coverage": 0,
+            "gate": "fail"
+          }
+        },
+        {
+          "number": 78,
+          "title": "Give each era its own typeface: pixel archives, paper present, geometric future",
+          "created": "2026-12-04T03:28:13Z",
+          "merged": "2026-12-04T03:30:35Z",
+          "closed": "2026-12-04T03:30:35Z",
+          "base": "main",
+          "sha": "7d00485497fcc8bae6a754fe2cc1369e7e48a66e",
+          "mergeSha": "55e1eb979e24f51a272979ab04edf23bb259985a",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/polices.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "7d00485497fcc8bae6a754fe2cc1369e7e48a66e",
+              "at": "2026-12-04T03:27:58.000Z",
+              "parents": [
+                "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47259415672,
+              "workflow": "CI",
+              "sha": "7d00485497fcc8bae6a754fe2cc1369e7e48a66e",
+              "result": "success"
+            },
+            {
+              "id": 47259415630,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "7d00485497fcc8bae6a754fe2cc1369e7e48a66e",
+              "result": "success",
+              "job": 144794883882,
+              "start": "2026-12-04T03:28:19.9256856Z",
+              "at": "2026-12-04T03:30:06.0009686Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/78#issuecomment-7400144974",
+            "at": "2026-12-04T03:30:06Z",
+            "coverage": 88.9,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 77,
+          "title": "Rebuild the CGI casino feature as the museum's one bright room, where the House always adapts",
+          "created": "2026-12-04T03:11:05Z",
+          "merged": "2026-12-04T03:34:33Z",
+          "closed": "2026-12-04T03:34:33Z",
+          "base": "main",
+          "sha": "8500f98e817e97b409a62efd105c80dd219c0796",
+          "mergeSha": "e1e1bcf47f88fe7c96d7fefe7149275d354cfdfd",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/cgi/croupier.test.ts",
+            "src/features/cgi/signals.test.ts",
+            "src/features/cgi/store.test.ts",
+            "src/features/cgi/test/salle.ts",
+            "src/features/cgi/ticket.test.ts",
+            "src/features/cgi/views.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "f65efeaeef0c94ca92914b415cac45adcbbe9897",
+              "at": "2026-12-04T03:10:02.000Z",
+              "parents": [
+                "8b781fd30f91fff923c01c5e23d49b8dcbdd0743"
+              ]
+            },
+            {
+              "sha": "d8df70daebd3aea4fa3b672429de7215684eddfb",
+              "at": "2026-12-04T03:10:08.000Z",
+              "parents": [
+                "f65efeaeef0c94ca92914b415cac45adcbbe9897",
+                "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf"
+              ]
+            },
+            {
+              "sha": "fe0a0de927f7fa8f3b74e4fd7c4bbfdbc4463cc7",
+              "at": "2026-12-04T03:31:06.000Z",
+              "parents": [
+                "d8df70daebd3aea4fa3b672429de7215684eddfb"
+              ]
+            },
+            {
+              "sha": "8500f98e817e97b409a62efd105c80dd219c0796",
+              "at": "2026-12-04T03:31:20.000Z",
+              "parents": [
+                "fe0a0de927f7fa8f3b74e4fd7c4bbfdbc4463cc7",
+                "55e1eb979e24f51a272979ab04edf23bb259985a"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47257256296,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "d8df70daebd3aea4fa3b672429de7215684eddfb",
+              "result": "success",
+              "job": 144787562648,
+              "start": "2026-12-04T03:11:12.2174841Z",
+              "at": "2026-12-04T03:12:29.1158671Z",
+              "gate": "pass"
+            },
+            {
+              "id": 47257256310,
+              "workflow": "CI",
+              "sha": "d8df70daebd3aea4fa3b672429de7215684eddfb",
+              "result": "success"
+            },
+            {
+              "id": 47259818212,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "fe0a0de927f7fa8f3b74e4fd7c4bbfdbc4463cc7",
+              "result": "cancelled",
+              "job": 144796198922,
+              "start": "2026-12-04T03:31:27.2731657Z",
+              "at": "2026-12-04T03:32:04.2111380Z"
+            },
+            {
+              "id": 47259818208,
+              "workflow": "CI",
+              "sha": "fe0a0de927f7fa8f3b74e4fd7c4bbfdbc4463cc7",
+              "result": "success"
+            },
+            {
+              "id": 47259900931,
+              "workflow": "CI",
+              "sha": "8500f98e817e97b409a62efd105c80dd219c0796",
+              "result": "success"
+            },
+            {
+              "id": 47259901226,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "8500f98e817e97b409a62efd105c80dd219c0796",
+              "result": "success",
+              "job": 144796510103,
+              "start": "2026-12-04T03:32:09.5311199Z",
+              "at": "2026-12-04T03:33:55.7549576Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/77#issuecomment-7400213512",
+            "at": "2026-12-04T03:33:56Z",
+            "coverage": 99.3,
+            "duplication": 0.7,
+            "issues": 2,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 76,
+          "title": "Rebuild the end of the ride: a gate the rails enter, a crossing, and an arrival in the present",
+          "created": "2026-12-04T02:54:15Z",
+          "merged": "2026-12-04T02:55:42Z",
+          "closed": "2026-12-04T02:55:43Z",
+          "base": "main",
+          "sha": "f0f3c4b4a98b9d459e4c0ad6ef19720aa98ebe78",
+          "mergeSha": "98f6bd4963bca69353242af3a72df43d5e651c9f",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/porte.test.ts",
+            "src/features/musee/scene/Porte.test.tsx",
+            "src/features/musee/scene/Reserve.test.tsx",
+            "src/features/musee/ui/actions.test.tsx",
+            "src/features/musee/ui/rendu.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "f0f3c4b4a98b9d459e4c0ad6ef19720aa98ebe78",
+              "at": "2026-12-04T02:54:02.000Z",
+              "parents": [
+                "8b781fd30f91fff923c01c5e23d49b8dcbdd0743"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47255148363,
+              "workflow": "CI",
+              "sha": "f0f3c4b4a98b9d459e4c0ad6ef19720aa98ebe78",
+              "result": "success"
+            },
+            {
+              "id": 47255148456,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "f0f3c4b4a98b9d459e4c0ad6ef19720aa98ebe78",
+              "result": "success",
+              "job": 144780424297,
+              "start": "2026-12-04T02:54:21.6271183Z",
+              "at": "2026-12-04T02:55:34.5960598Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/76#issuecomment-7399494968",
+            "at": "2026-12-04T02:55:35Z",
+            "coverage": 94.3,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 75,
+          "title": "Harden the MCP server to the level of the best public servers",
+          "created": "2026-12-04T02:53:51Z",
+          "merged": "2026-12-04T02:56:44Z",
+          "closed": "2026-12-04T02:56:44Z",
+          "base": "main",
+          "sha": "a01ea30ae79e9d76722ba487fb5ea5d405a052f2",
+          "mergeSha": "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/mcp/conformite.test.ts",
+            "src/features/mcp/serveur.test.ts",
+            "src/features/mcp/unites.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "a01ea30ae79e9d76722ba487fb5ea5d405a052f2",
+              "at": "2026-12-04T02:53:25.000Z",
+              "parents": [
+                "8b781fd30f91fff923c01c5e23d49b8dcbdd0743"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47255099370,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "a01ea30ae79e9d76722ba487fb5ea5d405a052f2",
+              "result": "success",
+              "job": 144780262075,
+              "start": "2026-12-04T02:53:58.6888403Z",
+              "at": "2026-12-04T02:55:41.5861291Z",
+              "gate": "pass"
+            },
+            {
+              "id": 47255099252,
+              "workflow": "CI",
+              "sha": "a01ea30ae79e9d76722ba487fb5ea5d405a052f2",
+              "result": "success"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/75#issuecomment-7399496904",
+            "at": "2026-12-04T02:55:41Z",
+            "coverage": 97.9,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 74,
+          "title": "amélioration de la pr 2",
+          "created": "2026-12-04T02:34:30Z",
+          "closed": "2026-12-04T05:55:28Z",
+          "base": "main",
+          "sha": "9f5f8b48d43e08b16178998ad106f5bf8f3caa46",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "revisions": [
+            {
+              "sha": "9f5f8b48d43e08b16178998ad106f5bf8f3caa46"
+            }
+          ],
+          "checks": [
+            {
+              "id": 47252646026,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "9f5f8b48d43e08b16178998ad106f5bf8f3caa46",
+              "result": "failure"
+            },
+            {
+              "id": 47252645809,
+              "workflow": "CI",
+              "sha": "9f5f8b48d43e08b16178998ad106f5bf8f3caa46",
+              "result": "failure"
+            }
+          ]
+        },
+        {
+          "number": 73,
+          "title": "amélioration de la pr",
+          "created": "2026-12-04T02:32:06Z",
+          "closed": "2026-12-04T05:55:26Z",
+          "base": "main",
+          "sha": "1115190623b16db3746b18360a811d1709f7499d",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "revisions": [
+            {
+              "sha": "1115190623b16db3746b18360a811d1709f7499d"
+            }
+          ],
+          "checks": [
+            {
+              "id": 47252334048,
+              "workflow": "CI",
+              "sha": "1115190623b16db3746b18360a811d1709f7499d",
+              "result": "failure"
+            },
+            {
+              "id": 47252334115,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "1115190623b16db3746b18360a811d1709f7499d",
+              "result": "failure"
+            }
+          ]
+        },
+        {
+          "number": 72,
+          "title": "test(ci): vérifier l’échec d’un test",
+          "created": "2026-12-04T02:20:31Z",
+          "closed": "2026-12-04T05:55:25Z",
+          "base": "main",
+          "sha": "69ba48e8d701897895d598bac4163f5e06874eed",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "revisions": [
+            {
+              "sha": "69ba48e8d701897895d598bac4163f5e06874eed"
+            }
+          ],
+          "checks": [
+            {
+              "id": 47250828010,
+              "workflow": "CI",
+              "sha": "69ba48e8d701897895d598bac4163f5e06874eed",
+              "result": "failure"
+            },
+            {
+              "id": 47250828038,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "69ba48e8d701897895d598bac4163f5e06874eed",
+              "result": "failure"
+            }
+          ]
+        },
+        {
+          "number": 71,
+          "title": "GreenSkill: a control case on testhunch, five detector false positives removed, Creedengo rule ids",
+          "created": "2026-12-04T02:05:58Z",
+          "merged": "2026-12-04T02:06:20Z",
+          "closed": "2026-12-04T02:06:20Z",
+          "base": "greenskill/skill",
+          "sha": "40f607cef76d406eb6ca4dce3e3fcef5602d815a",
+          "mergeSha": "95cdf98bf8e22590e085557a30da95f861eb00e7",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [
+            ".claude/skills/greenskill/tests/fixtures/bad.py"
+          ],
+          "revisions": [
+            {
+              "sha": "40f607cef76d406eb6ca4dce3e3fcef5602d815a",
+              "at": "2026-12-04T02:05:49.000Z",
+              "parents": [
+                "bc9e88f5641e7fcffa539c6ae1729766f52e0485"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47248942414,
+              "workflow": "CI",
+              "sha": "40f607cef76d406eb6ca4dce3e3fcef5602d815a",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 70,
+          "title": "Add an MCP server to the museum: an AI can visit it, anchor a memory and talk to Obscura",
+          "created": "2026-12-04T02:02:06Z",
+          "merged": "2026-12-04T02:09:42Z",
+          "closed": "2026-12-04T02:09:42Z",
+          "base": "main",
+          "sha": "ab23cc86781da67ab0ffd128d3afd9ee3c62ea28",
+          "mergeSha": "8b781fd30f91fff923c01c5e23d49b8dcbdd0743",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/mcp/entree.test.ts",
+            "src/features/mcp/serveur.test.ts",
+            "src/features/mcp/unites.test.ts",
+            "src/features/musee/data/stops.test.ts",
+            "src/features/musee/intro.test.ts",
+            "src/features/musee/trajet.test.ts",
+            "src/features/musee/ui/rendu.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "533994e5fb68de315847cdb0de2bc6e81ef15e74",
+              "at": "2026-12-04T02:01:57.000Z",
+              "parents": [
+                "ffc18ef5d0fa52ef1984335de033ce71f517190d"
+              ]
+            },
+            {
+              "sha": "ab23cc86781da67ab0ffd128d3afd9ee3c62ea28",
+              "at": "2026-12-04T02:07:12.000Z",
+              "parents": [
+                "533994e5fb68de315847cdb0de2bc6e81ef15e74"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47248433446,
+              "workflow": "CI",
+              "sha": "533994e5fb68de315847cdb0de2bc6e81ef15e74",
+              "result": "success"
+            },
+            {
+              "id": 47248433278,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "533994e5fb68de315847cdb0de2bc6e81ef15e74",
+              "result": "failure",
+              "job": 144757578582,
+              "start": "2026-12-04T02:02:12.7314726Z",
+              "at": "2026-12-04T02:03:40.2643894Z",
+              "gate": "fail"
+            },
+            {
+              "id": 47249117476,
+              "workflow": "CI",
+              "sha": "ab23cc86781da67ab0ffd128d3afd9ee3c62ea28",
+              "result": "success"
+            },
+            {
+              "id": 47249117455,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "ab23cc86781da67ab0ffd128d3afd9ee3c62ea28",
+              "result": "success",
+              "job": 144759952843,
+              "start": "2026-12-04T02:07:27.6987737Z",
+              "at": "2026-12-04T02:09:21.6821369Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/70#issuecomment-7398638055",
+            "at": "2026-12-04T02:09:23Z",
+            "coverage": 96.8,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 69,
+          "title": "Turn the memory montage into a tunnel, and give the intro its sound",
+          "created": "2026-12-04T01:29:18Z",
+          "merged": "2026-12-04T01:31:24Z",
+          "closed": "2026-12-04T01:31:24Z",
+          "base": "main",
+          "sha": "c6cfa0da4cfa472ee2bd3f28bfe6cd1a4b1da0cd",
+          "mergeSha": "ffc18ef5d0fa52ef1984335de033ce71f517190d",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/defile.test.ts",
+            "src/features/musee/sfx-intro.test.ts",
+            "src/features/musee/ui/rendu.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "c6cfa0da4cfa472ee2bd3f28bfe6cd1a4b1da0cd",
+              "at": "2026-12-04T01:28:40.000Z",
+              "parents": [
+                "7e8fe850a80543286d422f458ab3e10e495a7c07"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47243896961,
+              "workflow": "CI",
+              "sha": "c6cfa0da4cfa472ee2bd3f28bfe6cd1a4b1da0cd",
+              "result": "success"
+            },
+            {
+              "id": 47243896891,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "c6cfa0da4cfa472ee2bd3f28bfe6cd1a4b1da0cd",
+              "result": "success",
+              "job": 144741854452,
+              "start": "2026-12-04T01:29:25.3866555Z",
+              "at": "2026-12-04T01:31:01.3265130Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/69#issuecomment-7397919795",
+            "at": "2026-12-04T01:30:57Z",
+            "coverage": 92,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 68,
+          "title": "Rebuild the loading screen: a block bar that fills, real counts, and an Enter gate that unlocks sound",
+          "created": "2026-12-04T01:16:46Z",
+          "merged": "2026-12-04T01:25:24Z",
+          "closed": "2026-12-04T01:25:24Z",
+          "base": "main",
+          "sha": "cb3984a788f2eaf2c5e1cbee125930a2ce0fd9ec",
+          "mergeSha": "7e8fe850a80543286d422f458ab3e10e495a7c07",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/chargement.test.ts",
+            "src/features/musee/sfx-panne.test.ts",
+            "src/features/musee/ui/rendu.test.tsx",
+            "src/test/audio.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "cb3984a788f2eaf2c5e1cbee125930a2ce0fd9ec",
+              "at": "2026-12-04T01:16:33.000Z",
+              "parents": [
+                "aec84cdb56ac7132ff9d1ccae68a6391505a94d0"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47242988413,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "cb3984a788f2eaf2c5e1cbee125930a2ce0fd9ec",
+              "result": "success",
+              "job": 144738097965,
+              "start": "2026-12-04T01:22:56.5013333Z",
+              "at": "2026-12-04T01:24:39.8994488Z",
+              "gate": "pass"
+            },
+            {
+              "id": 47242988554,
+              "workflow": "CI",
+              "sha": "cb3984a788f2eaf2c5e1cbee125930a2ce0fd9ec",
+              "result": "success"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/68#issuecomment-7397792674",
+            "at": "2026-12-04T01:24:36Z",
+            "coverage": 89.6,
+            "duplication": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 67,
+          "title": "Block merging a pull request whose SonarCloud quality gate is red",
+          "created": "2026-12-04T00:47:29Z",
+          "merged": "2026-12-04T01:05:13Z",
+          "closed": "2026-12-04T01:05:13Z",
+          "base": "main",
+          "sha": "4b5fa998786e39e9d06f13d508a575f5e1bf1869",
+          "mergeSha": "70a8bf6fb4879149b149ae6011c6b24c0763b182",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "2106a9db714cfacfdea3f75a43c5604995924dde",
+              "at": "2026-12-04T00:47:20.000Z",
+              "parents": [
+                "a0514149f8a768b039b90f4ec6251b8dad5b7015"
+              ]
+            },
+            {
+              "sha": "4b5fa998786e39e9d06f13d508a575f5e1bf1869",
+              "at": "2026-12-04T00:48:46.000Z",
+              "parents": [
+                "2106a9db714cfacfdea3f75a43c5604995924dde"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47239487007,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "2106a9db714cfacfdea3f75a43c5604995924dde",
+              "result": "success",
+              "job": 144727026844,
+              "start": "2026-12-04T00:55:32.1498175Z",
+              "at": "2026-12-04T00:56:37.8390421Z",
+              "gate": "pass"
+            },
+            {
+              "id": 47239487090,
+              "workflow": "CI",
+              "sha": "2106a9db714cfacfdea3f75a43c5604995924dde",
+              "result": "success"
+            },
+            {
+              "id": 47240011031,
+              "workflow": "CI",
+              "sha": "4b5fa998786e39e9d06f13d508a575f5e1bf1869",
+              "result": "success"
+            },
+            {
+              "id": 47240010832,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "4b5fa998786e39e9d06f13d508a575f5e1bf1869",
+              "result": "success",
+              "job": 144728836460,
+              "start": "2026-12-04T01:00:41.1247500Z",
+              "at": "2026-12-04T01:01:41.5732781Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/67#issuecomment-7397403003",
+            "at": "2026-12-04T01:01:42Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 66,
+          "title": "Fix the critical cross-spawn vulnerability and drop the unused glTF CLI",
+          "created": "2026-12-04T00:45:17Z",
+          "merged": "2026-12-04T00:52:51Z",
+          "closed": "2026-12-04T00:52:51Z",
+          "base": "main",
+          "sha": "16b042943076d7c6bc94b33469cc0b8c7d3aacb5",
+          "mergeSha": "aec84cdb56ac7132ff9d1ccae68a6391505a94d0",
+          "category": "fix",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "16b042943076d7c6bc94b33469cc0b8c7d3aacb5",
+              "at": "2026-12-04T00:45:04.000Z",
+              "parents": [
+                "b6f5e2ad57cf83112cc67326a5ff765a69f25cf9"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47239117838,
+              "workflow": "CI",
+              "sha": "16b042943076d7c6bc94b33469cc0b8c7d3aacb5",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 65,
+          "title": "Make Obscura's failure a hacked screen: red, scrambled signal, cracked glass",
+          "created": "2026-12-04T00:31:18Z",
+          "merged": "2026-12-04T00:43:05Z",
+          "closed": "2026-12-04T00:43:05Z",
+          "base": "main",
+          "sha": "613b1ba129494009ca4a1e2c21cb897eacbfe321",
+          "mergeSha": "a0514149f8a768b039b90f4ec6251b8dad5b7015",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/sfx-panne.test.ts",
+            "src/features/musee/ui/rendu.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "613b1ba129494009ca4a1e2c21cb897eacbfe321",
+              "at": "2026-12-04T00:31:09.000Z",
+              "parents": [
+                "b6f5e2ad57cf83112cc67326a5ff765a69f25cf9"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47236974051,
+              "workflow": "CI",
+              "sha": "613b1ba129494009ca4a1e2c21cb897eacbfe321",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 64,
+          "title": "Test the 3D scene, the furniture, the exhibits and the guided tour",
+          "created": "2026-12-04T00:24:04Z",
+          "merged": "2026-12-04T00:24:31Z",
+          "closed": "2026-12-04T00:24:31Z",
+          "base": "main",
+          "sha": "77342abf3a87afbeefac2434cb28e74fa0683a25",
+          "mergeSha": "b6f5e2ad57cf83112cc67326a5ff765a69f25cf9",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/scene/Exhibit.test.tsx",
+            "src/features/musee/scene/Maquette.test.tsx",
+            "src/features/musee/scene/Mobilier.test.tsx",
+            "src/features/musee/scene/Planche.test.tsx",
+            "src/features/musee/scene/Reserve.test.tsx",
+            "src/features/musee/scene/sculptures.test.tsx",
+            "src/features/musee/sfx-examen.test.ts",
+            "src/features/musee/state-examen.test.ts",
+            "src/features/musee/tour.test.tsx",
+            "src/features/musee/ui/actions.test.tsx",
+            "src/features/musee/ui/examen.test.tsx",
+            "src/test/fibre.tsx",
+            "src/test/modeles.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "77342abf3a87afbeefac2434cb28e74fa0683a25",
+              "at": "2026-12-04T00:23:55.000Z",
+              "parents": [
+                "5944fe08bb7a7441398bf2a49b3cc6eeb25b5bd7"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47235937841,
+              "workflow": "CI",
+              "sha": "77342abf3a87afbeefac2434cb28e74fa0683a25",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 63,
+          "title": "Open the museum with a loading screen, a prompt to Obscura and a life flashing by",
+          "created": "2026-12-04T00:19:57Z",
+          "merged": "2026-12-04T00:20:36Z",
+          "closed": "2026-12-04T00:20:36Z",
+          "base": "main",
+          "sha": "bf6c5440353c1792919f2a162f341a7ca3ceefa5",
+          "mergeSha": "5944fe08bb7a7441398bf2a49b3cc6eeb25b5bd7",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/chargement.test.ts",
+            "src/features/musee/intro.test.ts",
+            "src/features/musee/ui/rendu.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "bf6c5440353c1792919f2a162f341a7ca3ceefa5",
+              "at": "2026-12-04T00:19:47.000Z",
+              "parents": [
+                "e26a3a65442fa42a365443c0da5e384af34cb81b"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47235353751,
+              "workflow": "CI",
+              "sha": "bf6c5440353c1792919f2a162f341a7ca3ceefa5",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 62,
+          "title": "Add a piece: the Paris swimming pool heated by computer servers",
+          "created": "2026-12-03T23:41:43Z",
+          "merged": "2026-12-03T23:42:31Z",
+          "closed": "2026-12-03T23:42:31Z",
+          "base": "main",
+          "sha": "142bbfc8b650edc7ac46a2f5d8237f1a8df82151",
+          "mergeSha": "e26a3a65442fa42a365443c0da5e384af34cb81b",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "142bbfc8b650edc7ac46a2f5d8237f1a8df82151",
+              "at": "2026-12-03T23:41:33.000Z",
+              "parents": [
+                "29c821765a0affa6163dc0a9068e4ce285c2be49"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47229684996,
+              "workflow": "CI",
+              "sha": "142bbfc8b650edc7ac46a2f5d8237f1a8df82151",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 61,
+          "title": "Add a piece: Pl@ntNet, a photo and the plant has a name",
+          "created": "2026-12-03T23:38:01Z",
+          "merged": "2026-12-03T23:38:29Z",
+          "closed": "2026-12-03T23:38:29Z",
+          "base": "main",
+          "sha": "5a64f0b18f0658758682cd2f9cc25470f1405a0a",
+          "mergeSha": "29c821765a0affa6163dc0a9068e4ce285c2be49",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "5a64f0b18f0658758682cd2f9cc25470f1405a0a",
+              "at": "2026-12-03T23:37:51.000Z",
+              "parents": [
+                "89b931f8ebff23e89b707ecd4ffee077b24e69dc"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47229128080,
+              "workflow": "CI",
+              "sha": "5a64f0b18f0658758682cd2f9cc25470f1405a0a",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 60,
+          "title": "Add a piece: the Olympic flame carried in an exoskeleton",
+          "created": "2026-12-03T23:30:55Z",
+          "merged": "2026-12-03T23:31:23Z",
+          "closed": "2026-12-03T23:31:23Z",
+          "base": "main",
+          "sha": "49b39fed44246e554ca60499546d7929edbc7b52",
+          "mergeSha": "89b931f8ebff23e89b707ecd4ffee077b24e69dc",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "49b39fed44246e554ca60499546d7929edbc7b52",
+              "at": "2026-12-03T23:30:46.000Z",
+              "parents": [
+                "1eb3169f7545c74d365e8c5a420c53307f478ae9"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47228043421,
+              "workflow": "CI",
+              "sha": "49b39fed44246e554ca60499546d7929edbc7b52",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 59,
+          "title": "Add a piece: the first Nuit de l'Info",
+          "created": "2026-12-03T23:28:25Z",
+          "merged": "2026-12-03T23:29:02Z",
+          "closed": "2026-12-03T23:29:02Z",
+          "base": "main",
+          "sha": "0ced3a6cacabc2c147cf44bafe750de774b928be",
+          "mergeSha": "1eb3169f7545c74d365e8c5a420c53307f478ae9",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/data/stops.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "0ced3a6cacabc2c147cf44bafe750de774b928be",
+              "at": "2026-12-03T23:28:15.000Z",
+              "parents": [
+                "e802f236569019eec6e4aed35a2db5ff048dd4e2"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47227646023,
+              "workflow": "CI",
+              "sha": "0ced3a6cacabc2c147cf44bafe750de774b928be",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 58,
+          "title": "Add a piece: Notre-Dame, rebuilt thanks to a cloud of points",
+          "created": "2026-12-03T23:26:49Z",
+          "merged": "2026-12-03T23:27:28Z",
+          "closed": "2026-12-03T23:27:28Z",
+          "base": "main",
+          "sha": "14f0d7d89c253feca7c02e106d3a3e1f071caf3f",
+          "mergeSha": "e802f236569019eec6e4aed35a2db5ff048dd4e2",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "14f0d7d89c253feca7c02e106d3a3e1f071caf3f",
+              "at": "2026-12-03T23:26:40.000Z",
+              "parents": [
+                "bfe20e7bca2c4d395c68b07f5224b6e7d1206888"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47227397859,
+              "workflow": "CI",
+              "sha": "14f0d7d89c253feca7c02e106d3a3e1f071caf3f",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 57,
+          "title": "Add the modelled cart and rails, and two pieces: Philae and Artemis II",
+          "created": "2026-12-03T23:22:03Z",
+          "merged": "2026-12-03T23:22:41Z",
+          "closed": "2026-12-03T23:22:41Z",
+          "base": "main",
+          "sha": "f7ef14658cba2cbd63b7289f83aab7ac00ada577",
+          "mergeSha": "bfe20e7bca2c4d395c68b07f5224b6e7d1206888",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "f7ef14658cba2cbd63b7289f83aab7ac00ada577",
+              "at": "2026-12-03T23:21:54.000Z",
+              "parents": [
+                "ad97d577943ea8788f9e4f72bbe0685ed574517a"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47226662793,
+              "workflow": "CI",
+              "sha": "f7ef14658cba2cbd63b7289f83aab7ac00ada577",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 56,
+          "title": "Replace the bars and cylinders with modelled gates, stands and spotlights",
+          "created": "2026-12-03T23:17:48Z",
+          "merged": "2026-12-03T23:18:47Z",
+          "closed": "2026-12-03T23:18:47Z",
+          "base": "main",
+          "sha": "f4950f17fd96f4b4f54b031eef86ee4b3b82a81b",
+          "mergeSha": "ad97d577943ea8788f9e4f72bbe0685ed574517a",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "f4950f17fd96f4b4f54b031eef86ee4b3b82a81b",
+              "at": "2026-12-03T23:17:39.000Z",
+              "parents": [
+                "7cea7c611a94b1565382e291e7d75b23559d73f0"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47225985287,
+              "workflow": "CI",
+              "sha": "f4950f17fd96f4b4f54b031eef86ee4b3b82a81b",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 55,
+          "title": "Add three pieces: the gendarmes' Linux, the archive of all source code, Riemann",
+          "created": "2026-12-03T23:10:39Z",
+          "merged": "2026-12-03T23:11:18Z",
+          "closed": "2026-12-03T23:11:18Z",
+          "base": "main",
+          "sha": "cefe6b3f58b94b6930e201096ab50b9d8543409a",
+          "mergeSha": "7cea7c611a94b1565382e291e7d75b23559d73f0",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/data/stops.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "cefe6b3f58b94b6930e201096ab50b9d8543409a",
+              "at": "2026-12-03T23:10:29.000Z",
+              "parents": [
+                "d769abf109089898a1e70702d7d02d15f36d35f2"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47224854741,
+              "workflow": "CI",
+              "sha": "cefe6b3f58b94b6930e201096ab50b9d8543409a",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 54,
+          "title": "Add an arrival sound, the E key to examine, and two guards for the examine mode",
+          "created": "2026-12-03T22:55:23Z",
+          "merged": "2026-12-03T22:55:54Z",
+          "closed": "2026-12-03T22:55:55Z",
+          "base": "main",
+          "sha": "8d54759904e2b20e664edd8ddffd658dec5cc280",
+          "mergeSha": "d769abf109089898a1e70702d7d02d15f36d35f2",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "8d54759904e2b20e664edd8ddffd658dec5cc280",
+              "at": "2026-12-03T22:55:14.000Z",
+              "parents": [
+                "d2bc4bc3211474d62500decabfae08022944d6c6"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47222372932,
+              "workflow": "CI",
+              "sha": "8d54759904e2b20e664edd8ddffd658dec5cc280",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 53,
+          "title": "Write each piece's facts in the text-only version of the museum",
+          "created": "2026-12-03T22:53:09Z",
+          "merged": "2026-12-03T22:53:45Z",
+          "closed": "2026-12-03T22:53:45Z",
+          "base": "main",
+          "sha": "64f899c5956f1b945b328f95ccae1e7771daecb1",
+          "mergeSha": "d2bc4bc3211474d62500decabfae08022944d6c6",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/scene/lots.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "64f899c5956f1b945b328f95ccae1e7771daecb1",
+              "at": "2026-12-03T22:53:00.000Z",
+              "parents": [
+                "b83dbdc43a2fa26571d00c0e2d6f97e748d71fab"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47221999947,
+              "workflow": "CI",
+              "sha": "64f899c5956f1b945b328f95ccae1e7771daecb1",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 52,
+          "title": "Open the showcase while a piece is examined; fit 26 stations on the timeline",
+          "created": "2026-12-03T22:49:17Z",
+          "merged": "2026-12-03T22:49:50Z",
+          "closed": "2026-12-03T22:49:50Z",
+          "base": "main",
+          "sha": "ced49799f1fe585d21480e354f719e1dd794aaf9",
+          "mergeSha": "b83dbdc43a2fa26571d00c0e2d6f97e748d71fab",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "ced49799f1fe585d21480e354f719e1dd794aaf9",
+              "at": "2026-12-03T22:49:07.000Z",
+              "parents": [
+                "eec8d5bd34cd717e572ab3fef50885c3002d079a"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47221343815,
+              "workflow": "CI",
+              "sha": "ced49799f1fe585d21480e354f719e1dd794aaf9",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 51,
+          "title": "Examine a piece up close, with facts around it; sky props for every era",
+          "created": "2026-12-03T22:39:03Z",
+          "merged": "2026-12-03T22:39:53Z",
+          "closed": "2026-12-03T22:39:53Z",
+          "base": "main",
+          "sha": "c053c07a3cc7c47f80109644c0767a86432c1b89",
+          "mergeSha": "eec8d5bd34cd717e572ab3fef50885c3002d079a",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/decor.test.ts",
+            "src/features/musee/scene/Decor.test.tsx",
+            "src/features/musee/scene/lots.test.ts",
+            "src/test/fibre.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "c053c07a3cc7c47f80109644c0767a86432c1b89",
+              "at": "2026-12-03T22:38:53.000Z",
+              "parents": [
+                "1f67959e857d8365cb225902c3eff0ed47dcf46b"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47219585091,
+              "workflow": "CI",
+              "sha": "c053c07a3cc7c47f80109644c0767a86432c1b89",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 50,
+          "title": "Let the fog and the coloured light reach the era's tint all the way",
+          "created": "2026-12-03T22:22:53Z",
+          "merged": "2026-12-03T22:23:26Z",
+          "closed": "2026-12-03T22:23:26Z",
+          "base": "main",
+          "sha": "dceff59c92fe6c611eaca0d4652c9d87c1eb3bef",
+          "mergeSha": "1f67959e857d8365cb225902c3eff0ed47dcf46b",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/scene/Ciel.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "dceff59c92fe6c611eaca0d4652c9d87c1eb3bef",
+              "at": "2026-12-03T22:22:45.000Z",
+              "parents": [
+                "eba442c974ced43029d28e45e45bf78320c638d9"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47216745712,
+              "workflow": "CI",
+              "sha": "dceff59c92fe6c611eaca0d4652c9d87c1eb3bef",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 49,
+          "title": "Test 3D scene components without a graphics card",
+          "created": "2026-12-03T22:19:45Z",
+          "merged": "2026-12-03T22:20:30Z",
+          "closed": "2026-12-03T22:20:30Z",
+          "base": "main",
+          "sha": "9294f430b1999335d7912786fb1b26dce4cec48e",
+          "mergeSha": "eba442c974ced43029d28e45e45bf78320c638d9",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/scene/Portiques.test.tsx",
+            "src/test/fibre.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "9294f430b1999335d7912786fb1b26dce4cec48e",
+              "at": "2026-12-03T22:19:36.000Z",
+              "parents": [
+                "7110b23c1be342bbbf48626b9d8b8fe72b199ae6"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47216189217,
+              "workflow": "CI",
+              "sha": "9294f430b1999335d7912786fb1b26dce4cec48e",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 48,
+          "title": "Show the name of the era under the year counter during the ride",
+          "created": "2026-12-03T22:13:31Z",
+          "merged": "2026-12-03T22:14:03Z",
+          "closed": "2026-12-03T22:14:03Z",
+          "base": "main",
+          "sha": "3d83709262af09998e5e654f778133a473a12ab3",
+          "mergeSha": "7110b23c1be342bbbf48626b9d8b8fe72b199ae6",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/ui/rendu.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "3d83709262af09998e5e654f778133a473a12ab3",
+              "at": "2026-12-03T22:13:21.000Z",
+              "parents": [
+                "f1eead87b9c9e15b5a37d08512a05c92b09f4762"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47215094357,
+              "workflow": "CI",
+              "sha": "3d83709262af09998e5e654f778133a473a12ab3",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 47,
+          "title": "Add the ?sanschrono option to open the museum without the timer",
+          "created": "2026-12-03T22:11:26Z",
+          "merged": "2026-12-03T22:11:58Z",
+          "closed": "2026-12-03T22:11:58Z",
+          "base": "main",
+          "sha": "31cefcfe767ac4c77d3d747282863852eedf1fdf",
+          "mergeSha": "f1eead87b9c9e15b5a37d08512a05c92b09f4762",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/state.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "31cefcfe767ac4c77d3d747282863852eedf1fdf",
+              "at": "2026-12-03T22:11:17.000Z",
+              "parents": [
+                "3d6390cca32da38657d24e7bf726dc652953f4a5"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47214729551,
+              "workflow": "CI",
+              "sha": "31cefcfe767ac4c77d3d747282863852eedf1fdf",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 46,
+          "title": "Silence the music when the visit is paused",
+          "created": "2026-12-03T22:07:40Z",
+          "merged": "2026-12-03T22:08:21Z",
+          "closed": "2026-12-03T22:08:21Z",
+          "base": "main",
+          "sha": "b417378c83a1bcb515d6325f830b59513cf01339",
+          "mergeSha": "3d6390cca32da38657d24e7bf726dc652953f4a5",
+          "category": "fix",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/sfx.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "b417378c83a1bcb515d6325f830b59513cf01339",
+              "at": "2026-12-03T22:07:31.000Z",
+              "parents": [
+                "68ba5cdd0d70e851c70604b128dbb8e3e967b71f"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47214064327,
+              "workflow": "CI",
+              "sha": "b417378c83a1bcb515d6325f830b59513cf01339",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 45,
+          "title": "Plan the decor so that nothing overlaps or hides a museum piece",
+          "created": "2026-12-03T22:04:21Z",
+          "merged": "2026-12-03T22:04:53Z",
+          "closed": "2026-12-03T22:04:54Z",
+          "base": "main",
+          "sha": "d5c3bddccaddae05851ab6136357f97baf30693d",
+          "mergeSha": "68ba5cdd0d70e851c70604b128dbb8e3e967b71f",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/decor.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "d5c3bddccaddae05851ab6136357f97baf30693d",
+              "at": "2026-12-03T22:04:13.000Z",
+              "parents": [
+                "56409a9ed6455e468ee86b17f739610c4ceb036e"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47213467645,
+              "workflow": "CI",
+              "sha": "d5c3bddccaddae05851ab6136357f97baf30693d",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 44,
+          "title": "Add the decor of the repair years and of the far future",
+          "created": "2026-12-03T21:57:22Z",
+          "merged": "2026-12-03T21:58:00Z",
+          "closed": "2026-12-03T21:58:00Z",
+          "base": "main",
+          "sha": "a196e30f6f2522c934a2f78e93cc287c10a04d82",
+          "mergeSha": "56409a9ed6455e468ee86b17f739610c4ceb036e",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/decor.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "a196e30f6f2522c934a2f78e93cc287c10a04d82",
+              "at": "2026-12-03T21:57:12.000Z",
+              "parents": [
+                "726801a4b46b18f7f3273da78dbbff0d6abf1285"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47212207476,
+              "workflow": "CI",
+              "sha": "a196e30f6f2522c934a2f78e93cc287c10a04d82",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 43,
+          "title": "Add the decor of the past: archives, labs and the sky race",
+          "created": "2026-12-03T21:51:07Z",
+          "merged": "2026-12-03T21:51:44Z",
+          "closed": "2026-12-03T21:51:44Z",
+          "base": "main",
+          "sha": "b0c867770e1c2b72e56ae62d88e5f7e4d442e312",
+          "mergeSha": "726801a4b46b18f7f3273da78dbbff0d6abf1285",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "b0c867770e1c2b72e56ae62d88e5f7e4d442e312",
+              "at": "2026-12-03T21:50:57.000Z",
+              "parents": [
+                "643baee17e324b83bd1fd60c559b5318389e13b6"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47211085537,
+              "workflow": "CI",
+              "sha": "b0c867770e1c2b72e56ae62d88e5f7e4d442e312",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 42,
+          "title": "Bring the music back when sound is switched on again",
+          "created": "2026-12-03T21:42:37Z",
+          "merged": "2026-12-03T21:43:13Z",
+          "closed": "2026-12-03T21:43:13Z",
+          "base": "main",
+          "sha": "45492bd74daf39d4f2d6ee39295f7a45d7f5fa5d",
+          "mergeSha": "643baee17e324b83bd1fd60c559b5318389e13b6",
+          "category": "fix",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "45492bd74daf39d4f2d6ee39295f7a45d7f5fa5d",
+              "at": "2026-12-03T21:42:29.000Z",
+              "parents": [
+                "4cef83d9b2bdd4ee3fef8936e32f1d25db3505bd"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47209536269,
+              "workflow": "CI",
+              "sha": "45492bd74daf39d4f2d6ee39295f7a45d7f5fa5d",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 41,
+          "title": "Add music, colour for each era, and the loader for era decor",
+          "created": "2026-12-03T21:38:03Z",
+          "merged": "2026-12-03T21:38:43Z",
+          "closed": "2026-12-03T21:38:43Z",
+          "base": "main",
+          "sha": "f50b955dc8583efa08bbf295b3bc08e4e23360aa",
+          "mergeSha": "4cef83d9b2bdd4ee3fef8936e32f1d25db3505bd",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/decor.test.ts",
+            "src/features/musee/epoques.test.ts",
+            "src/features/musee/sfx.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "f50b955dc8583efa08bbf295b3bc08e4e23360aa",
+              "at": "2026-12-03T21:37:53.000Z",
+              "parents": [
+                "f62afeaa3d642db3738ec1ad04cc297fa57b6229"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47208705914,
+              "workflow": "CI",
+              "sha": "f50b955dc8583efa08bbf295b3bc08e4e23360aa",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 40,
+          "title": "Add light-speed streaks and a different sky for each era",
+          "created": "2026-12-03T21:30:51Z",
+          "merged": "2026-12-03T21:31:21Z",
+          "closed": "2026-12-03T21:31:22Z",
+          "base": "main",
+          "sha": "8d6dcc5e9fccbe33bf17562996d4c8fe8240ddfa",
+          "mergeSha": "f62afeaa3d642db3738ec1ad04cc297fa57b6229",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/epoques.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "8d6dcc5e9fccbe33bf17562996d4c8fe8240ddfa",
+              "at": "2026-12-03T21:30:42.000Z",
+              "parents": [
+                "d736338cff42bd07f087574e683217bb4f80b0dd"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47207435564,
+              "workflow": "CI",
+              "sha": "8d6dcc5e9fccbe33bf17562996d4c8fe8240ddfa",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 39,
+          "title": "Finish the switch to real models and lighten the scene",
+          "created": "2026-12-03T21:25:38Z",
+          "merged": "2026-12-03T21:26:26Z",
+          "closed": "2026-12-03T21:26:26Z",
+          "base": "main",
+          "sha": "14b28e22549ce291c20c9e9f45e5eb88096ab11c",
+          "mergeSha": "d736338cff42bd07f087574e683217bb4f80b0dd",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "14b28e22549ce291c20c9e9f45e5eb88096ab11c",
+              "at": "2026-12-03T21:25:29.000Z",
+              "parents": [
+                "ff70e45f1e50f37f35a82cf88a41b9ac2916f849"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47206504157,
+              "workflow": "CI",
+              "sha": "14b28e22549ce291c20c9e9f45e5eb88096ab11c",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 38,
+          "title": "Make each model fill its glass sphere exactly",
+          "created": "2026-12-03T21:17:43Z",
+          "merged": "2026-12-03T21:18:22Z",
+          "closed": "2026-12-03T21:18:22Z",
+          "base": "main",
+          "sha": "bfa7aea95f4d25c114dacb849992ebaaa4f1c006",
+          "mergeSha": "ff70e45f1e50f37f35a82cf88a41b9ac2916f849",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "bfa7aea95f4d25c114dacb849992ebaaa4f1c006",
+              "at": "2026-12-03T21:17:33.000Z",
+              "parents": [
+                "0582df65e81800147e90bc3e3337de0ee1370c10"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47205097976,
+              "workflow": "CI",
+              "sha": "bfa7aea95f4d25c114dacb849992ebaaa4f1c006",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 37,
+          "title": "Replace five more code-drawn sculptures with models made in Blender",
+          "created": "2026-12-03T21:15:51Z",
+          "merged": "2026-12-03T21:16:34Z",
+          "closed": "2026-12-03T21:16:34Z",
+          "base": "main",
+          "sha": "f37aa287e1b69d48fc039218de94103265a07464",
+          "mergeSha": "0582df65e81800147e90bc3e3337de0ee1370c10",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "f37aa287e1b69d48fc039218de94103265a07464",
+              "at": "2026-12-03T21:15:38.000Z",
+              "parents": [
+                "a08f7f0ec9b940c6778ba01f8afd3de66d100eb8"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47204754532,
+              "workflow": "CI",
+              "sha": "f37aa287e1b69d48fc039218de94103265a07464",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 36,
+          "title": "Test the pages as HTML and the plan of the year gates",
+          "created": "2026-12-03T21:05:13Z",
+          "merged": "2026-12-03T21:05:44Z",
+          "closed": "2026-12-03T21:05:44Z",
+          "base": "main",
+          "sha": "a51930b2e014953663e7b92f447de132b2a5be86",
+          "mergeSha": "a08f7f0ec9b940c6778ba01f8afd3de66d100eb8",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/portiques.test.ts",
+            "src/features/musee/ui/rendu.test.tsx"
+          ],
+          "revisions": [
+            {
+              "sha": "a51930b2e014953663e7b92f447de132b2a5be86",
+              "at": "2026-12-03T21:05:04.000Z",
+              "parents": [
+                "4c3d57ed0e1a8c23135fec32856711dfe26d2406"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47202866105,
+              "workflow": "CI",
+              "sha": "a51930b2e014953663e7b92f447de132b2a5be86",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 35,
+          "title": "Cover the five families of achievements named by the subject",
+          "created": "2026-12-03T21:01:51Z",
+          "merged": "2026-12-03T21:02:33Z",
+          "closed": "2026-12-03T21:02:34Z",
+          "base": "main",
+          "sha": "1ef9ecb6b526812d2f35ab7dde4f532c837b6805",
+          "mergeSha": "4c3d57ed0e1a8c23135fec32856711dfe26d2406",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/data/stops.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "1ef9ecb6b526812d2f35ab7dde4f532c837b6805",
+              "at": "2026-12-03T21:01:41.000Z",
+              "parents": [
+                "ebce9e1282fad48cfb8e660d9c78163694893bdd"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47202263744,
+              "workflow": "CI",
+              "sha": "1ef9ecb6b526812d2f35ab7dde4f532c837b6805",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 34,
+          "title": "Show the seed vault and CRISPR as real models made in Blender",
+          "created": "2026-12-03T20:53:02Z",
+          "merged": "2026-12-03T20:53:33Z",
+          "closed": "2026-12-03T20:53:33Z",
+          "base": "main",
+          "sha": "01a4ea910e92ef387b098ccc8cabc6060dcdbc64",
+          "mergeSha": "ebce9e1282fad48cfb8e660d9c78163694893bdd",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "01a4ea910e92ef387b098ccc8cabc6060dcdbc64",
+              "at": "2026-12-03T20:52:52.000Z",
+              "parents": [
+                "32aa4f1931fee672606866fabfe4855f14fb359e"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47200690677,
+              "workflow": "CI",
+              "sha": "01a4ea910e92ef387b098ccc8cabc6060dcdbc64",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 33,
+          "title": "Add the museum's collective memory: how many visitors anchored each memory",
+          "created": "2026-12-03T20:49:36Z",
+          "merged": "2026-12-03T20:50:08Z",
+          "closed": "2026-12-03T20:50:08Z",
+          "base": "main",
+          "sha": "86af394863b1dc3d1a6bb8c9df4ede2fc8f73de5",
+          "mergeSha": "32aa4f1931fee672606866fabfe4855f14fb359e",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/collectif.test.ts",
+            "src/features/musee/state.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "86af394863b1dc3d1a6bb8c9df4ede2fc8f73de5",
+              "at": "2026-12-03T20:49:27.000Z",
+              "parents": [
+                "ce041f8d20dd0b5fd75dbec407cbb32888ae5edb"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47200078110,
+              "workflow": "CI",
+              "sha": "86af394863b1dc3d1a6bb8c9df4ede2fc8f73de5",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 32,
+          "title": "Add a far field of memories and a dazzle of light at the exit",
+          "created": "2026-12-03T20:43:44Z",
+          "merged": "2026-12-03T20:44:15Z",
+          "closed": "2026-12-03T20:44:15Z",
+          "base": "main",
+          "sha": "4838988fa6c16f3ed0daf994a90ce3b03e2bca36",
+          "mergeSha": "ce041f8d20dd0b5fd75dbec407cbb32888ae5edb",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "4838988fa6c16f3ed0daf994a90ce3b03e2bca36",
+              "at": "2026-12-03T20:43:35.000Z",
+              "parents": [
+                "825a46954ccc206cbe57f6075e4a5af86b9e79b3"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47199036701,
+              "workflow": "CI",
+              "sha": "4838988fa6c16f3ed0daf994a90ce3b03e2bca36",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 31,
+          "title": "Add spotlights and year plates, fix two scan findings and the tour timing",
+          "created": "2026-12-03T20:40:27Z",
+          "merged": "2026-12-03T20:41:58Z",
+          "closed": "2026-12-03T20:41:58Z",
+          "base": "main",
+          "sha": "62a8d8d93329b020d3ebc253335dea5d29ea8294",
+          "mergeSha": "825a46954ccc206cbe57f6075e4a5af86b9e79b3",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/scene/commun.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "b4f2de77296d1283b999c4eb6b66122551a716cc",
+              "at": "2026-12-03T20:40:17.000Z",
+              "parents": [
+                "41976f072b85d6882616e266c50869c4d53a237d"
+              ]
+            },
+            {
+              "sha": "62a8d8d93329b020d3ebc253335dea5d29ea8294",
+              "at": "2026-12-03T20:41:07.000Z",
+              "parents": [
+                "b4f2de77296d1283b999c4eb6b66122551a716cc"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47198456451,
+              "workflow": "CI",
+              "sha": "b4f2de77296d1283b999c4eb6b66122551a716cc",
+              "result": "success"
+            },
+            {
+              "id": 47198596622,
+              "workflow": "CI",
+              "sha": "62a8d8d93329b020d3ebc253335dea5d29ea8294",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 30,
+          "title": "Add the sound of the ride: rolling noise and one note per year",
+          "created": "2026-12-03T20:37:29Z",
+          "merged": "2026-12-03T20:38:01Z",
+          "closed": "2026-12-03T20:38:01Z",
+          "base": "main",
+          "sha": "9363fe100cb8480c37f038345719f57b40121e12",
+          "mergeSha": "41976f072b85d6882616e266c50869c4d53a237d",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/sfx.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "9363fe100cb8480c37f038345719f57b40121e12",
+              "at": "2026-12-03T20:37:20.000Z",
+              "parents": [
+                "023f5306138653052d76dbfe3e178988ee63874a"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47197936837,
+              "workflow": "CI",
+              "sha": "9363fe100cb8480c37f038345719f57b40121e12",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 29,
+          "title": "Musée : réutiliser un Vector3 dans Neurones au lieu d'en créer un par image",
+          "created": "2026-12-03T20:35:56Z",
+          "closed": "2026-12-04T00:04:09Z",
+          "base": "main",
+          "sha": "d7c431fbd36863b87acb69d9c77db4086403b72c",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "revisions": [
+            {
+              "sha": "d7c431fbd36863b87acb69d9c77db4086403b72c",
+              "at": "2026-12-03T20:35:28.000Z",
+              "parents": [
+                "e11b682522818d47979a8649dbab85f9226fc36a"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47197658517,
+              "workflow": "CI",
+              "sha": "d7c431fbd36863b87acb69d9c77db4086403b72c",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 28,
+          "title": "Model the 2033 toaster in Blender and add the modelling toolkit",
+          "created": "2026-12-03T20:34:47Z",
+          "merged": "2026-12-03T20:36:07Z",
+          "closed": "2026-12-03T20:36:07Z",
+          "base": "main",
+          "sha": "47dce230ce2918ce4f321ab9c74ca06f134a1d57",
+          "mergeSha": "023f5306138653052d76dbfe3e178988ee63874a",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "868fca644fc161e8e149896bde3a58264633bef0",
+              "at": "2026-12-03T20:34:38.000Z",
+              "parents": [
+                "e11b682522818d47979a8649dbab85f9226fc36a"
+              ]
+            },
+            {
+              "sha": "47dce230ce2918ce4f321ab9c74ca06f134a1d57",
+              "at": "2026-12-03T20:35:22.000Z",
+              "parents": [
+                "868fca644fc161e8e149896bde3a58264633bef0"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47197453327,
+              "workflow": "CI",
+              "sha": "868fca644fc161e8e149896bde3a58264633bef0",
+              "result": "success"
+            },
+            {
+              "id": 47197578663,
+              "workflow": "CI",
+              "sha": "47dce230ce2918ce4f321ab9c74ca06f134a1d57",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 27,
+          "title": "Show real NASA models for two new archive pieces",
+          "created": "2026-12-03T20:27:43Z",
+          "merged": "2026-12-03T20:29:24Z",
+          "closed": "2026-12-03T20:29:24Z",
+          "base": "main",
+          "sha": "866b1e5a94ddce0f1b3d4b03657dc0b0be9eff1d",
+          "mergeSha": "e11b682522818d47979a8649dbab85f9226fc36a",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "866b1e5a94ddce0f1b3d4b03657dc0b0be9eff1d",
+              "at": "2026-12-03T20:27:31.000Z",
+              "parents": [
+                "c5533ee23d6ad347326d04ce5201d20583a33d4d"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47196193317,
+              "workflow": "CI",
+              "sha": "866b1e5a94ddce0f1b3d4b03657dc0b0be9eff1d",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 26,
+          "title": "Add year gates, a clickable timeline and a ride feel to the museum",
+          "created": "2026-12-03T20:20:52Z",
+          "merged": "2026-12-03T20:21:27Z",
+          "closed": "2026-12-03T20:21:27Z",
+          "base": "main",
+          "sha": "25905e809e76163b62917f2945417bf917fcfbe3",
+          "mergeSha": "c5533ee23d6ad347326d04ce5201d20583a33d4d",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/data/stops.test.ts",
+            "src/features/musee/voie.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "25905e809e76163b62917f2945417bf917fcfbe3",
+              "at": "2026-12-03T20:20:43.000Z",
+              "parents": [
+                "33c2854f1ab610556492c968637e2b7143f99e93"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47194971626,
+              "workflow": "CI",
+              "sha": "25905e809e76163b62917f2945417bf917fcfbe3",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 25,
+          "title": "Défi CGI : la Maison s'adapte toujours",
+          "created": "2026-12-03T20:08:40Z",
+          "closed": "2026-12-04T03:34:35Z",
+          "base": "main",
+          "sha": "7a335e85763d3a76b99a6451e47dcd590f2d0866",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "revisions": [
+            {
+              "sha": "cfbcbce04baa3999aa97384f846aed46f1edd6a6",
+              "at": "2026-12-03T20:04:55.000Z",
+              "parents": [
+                "f23501895391d7a6e8f42d52099863f719966a3b"
+              ]
+            },
+            {
+              "sha": "737c040c343c15a1ab606b896f306a98fb07437d",
+              "at": "2026-12-03T20:08:31.000Z",
+              "parents": [
+                "cfbcbce04baa3999aa97384f846aed46f1edd6a6",
+                "33c2854f1ab610556492c968637e2b7143f99e93"
+              ]
+            },
+            {
+              "sha": "ad42bb63a3a2c3e38ac2f26348d05327fbbe8c9c",
+              "at": "2026-12-03T20:18:47.000Z",
+              "parents": [
+                "737c040c343c15a1ab606b896f306a98fb07437d"
+              ]
+            },
+            {
+              "sha": "2582b21e02a61640e3a1561c5c53d43cc3f5941b",
+              "at": "2026-12-03T20:57:58.000Z",
+              "parents": [
+                "ad42bb63a3a2c3e38ac2f26348d05327fbbe8c9c"
+              ]
+            },
+            {
+              "sha": "2ac82f842b45cc80394c890a748bbcb2d7f5b201",
+              "at": "2026-12-03T20:58:10.000Z",
+              "parents": [
+                "2582b21e02a61640e3a1561c5c53d43cc3f5941b"
+              ]
+            },
+            {
+              "sha": "7e4c110aa899423ed98aface7bae880a73e1c2b4",
+              "at": "2026-12-03T21:06:42.000Z",
+              "parents": [
+                "2ac82f842b45cc80394c890a748bbcb2d7f5b201"
+              ]
+            },
+            {
+              "sha": "3fa42bfcc31a6c2cfbeaa8efcec1e9d7f2a9050d",
+              "at": "2026-12-03T21:18:06.000Z",
+              "parents": [
+                "7e4c110aa899423ed98aface7bae880a73e1c2b4"
+              ]
+            },
+            {
+              "sha": "179d36568b359e165345dde03558c98a90c26d67",
+              "at": "2026-12-03T21:26:21.000Z",
+              "parents": [
+                "3fa42bfcc31a6c2cfbeaa8efcec1e9d7f2a9050d"
+              ]
+            },
+            {
+              "sha": "603fa2e8d1d1cfcf40f0c660b3f6a36f0c30319d",
+              "at": "2026-12-03T21:31:42.000Z",
+              "parents": [
+                "179d36568b359e165345dde03558c98a90c26d67"
+              ]
+            },
+            {
+              "sha": "7a335e85763d3a76b99a6451e47dcd590f2d0866",
+              "at": "2026-12-03T21:36:37.000Z",
+              "parents": [
+                "603fa2e8d1d1cfcf40f0c660b3f6a36f0c30319d"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47192743882,
+              "workflow": "CI",
+              "sha": "737c040c343c15a1ab606b896f306a98fb07437d",
+              "result": "success"
+            },
+            {
+              "id": 47194611970,
+              "workflow": "CI",
+              "sha": "ad42bb63a3a2c3e38ac2f26348d05327fbbe8c9c",
+              "result": "success"
+            },
+            {
+              "id": 47201583133,
+              "workflow": "CI",
+              "sha": "2582b21e02a61640e3a1561c5c53d43cc3f5941b",
+              "result": "cancelled"
+            },
+            {
+              "id": 47201616693,
+              "workflow": "CI",
+              "sha": "2ac82f842b45cc80394c890a748bbcb2d7f5b201",
+              "result": "success"
+            },
+            {
+              "id": 47203146853,
+              "workflow": "CI",
+              "sha": "7e4c110aa899423ed98aface7bae880a73e1c2b4",
+              "result": "success"
+            },
+            {
+              "id": 47205186008,
+              "workflow": "CI",
+              "sha": "3fa42bfcc31a6c2cfbeaa8efcec1e9d7f2a9050d",
+              "result": "success"
+            },
+            {
+              "id": 47206648879,
+              "workflow": "CI",
+              "sha": "179d36568b359e165345dde03558c98a90c26d67",
+              "result": "success"
+            },
+            {
+              "id": 47207600338,
+              "workflow": "CI",
+              "sha": "603fa2e8d1d1cfcf40f0c660b3f6a36f0c30319d",
+              "result": "success"
+            },
+            {
+              "id": 47208471778,
+              "workflow": "CI",
+              "sha": "7a335e85763d3a76b99a6451e47dcd590f2d0866",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 24,
+          "title": "Build the museum as a rail ride through the reserve of memories",
+          "created": "2026-12-03T19:45:59Z",
+          "merged": "2026-12-03T19:47:06Z",
+          "closed": "2026-12-03T19:47:06Z",
+          "base": "main",
+          "sha": "dd5a440383fbe77ae1877ef881fde9e128ce3e03",
+          "mergeSha": "33c2854f1ab610556492c968637e2b7143f99e93",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/features/musee/data/stops.test.ts",
+            "src/features/musee/state.test.ts",
+            "src/features/musee/trajet.test.ts",
+            "src/features/musee/voie.test.ts",
+            "src/test/navigateur.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "dd5a440383fbe77ae1877ef881fde9e128ce3e03",
+              "at": "2026-12-03T19:45:41.000Z",
+              "parents": [
+                "f23501895391d7a6e8f42d52099863f719966a3b"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47188615184,
+              "workflow": "CI",
+              "sha": "dd5a440383fbe77ae1877ef881fde9e128ce3e03",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 23,
+          "title": "GreenSkill: detect and fix resource-wasting code",
+          "created": "2026-12-03T18:49:37Z",
+          "closed": "2026-12-04T03:49:22Z",
+          "base": "main",
+          "sha": "95cdf98bf8e22590e085557a30da95f861eb00e7",
+          "category": "feature",
+          "classification": "Lecture de la PR",
+          "revisions": [
+            {
+              "sha": "d958af1c8dd873b4ddec4ecb97641e310035929d",
+              "at": "2026-12-03T18:38:26.000Z",
+              "parents": [
+                "ea7e21a0d353890ccf1d7d60a4cad4cc6265017f"
+              ]
+            },
+            {
+              "sha": "f45e07b54494a96108ff5e86475bdc24f4a26830",
+              "at": "2026-12-03T18:51:47.000Z",
+              "parents": [
+                "d958af1c8dd873b4ddec4ecb97641e310035929d"
+              ]
+            },
+            {
+              "sha": "79e6651d68fc735d5f03a326d7e68908b403c033",
+              "at": "2026-12-03T20:36:24.000Z",
+              "parents": [
+                "f45e07b54494a96108ff5e86475bdc24f4a26830"
+              ]
+            },
+            {
+              "sha": "bc9e88f5641e7fcffa539c6ae1729766f52e0485",
+              "at": "2026-12-04T00:06:48.000Z",
+              "parents": [
+                "79e6651d68fc735d5f03a326d7e68908b403c033"
+              ]
+            },
+            {
+              "sha": "95cdf98bf8e22590e085557a30da95f861eb00e7",
+              "at": "2026-12-04T02:06:20.000Z",
+              "parents": [
+                "bc9e88f5641e7fcffa539c6ae1729766f52e0485"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47178170465,
+              "workflow": "CI",
+              "sha": "d958af1c8dd873b4ddec4ecb97641e310035929d",
+              "result": "success"
+            },
+            {
+              "id": 47178589910,
+              "workflow": "CI",
+              "sha": "f45e07b54494a96108ff5e86475bdc24f4a26830",
+              "result": "success"
+            },
+            {
+              "id": 47197751067,
+              "workflow": "CI",
+              "sha": "79e6651d68fc735d5f03a326d7e68908b403c033",
+              "result": "success"
+            },
+            {
+              "id": 47233447379,
+              "workflow": "CI",
+              "sha": "bc9e88f5641e7fcffa539c6ae1729766f52e0485",
+              "result": "success"
+            },
+            {
+              "id": 47248996960,
+              "workflow": "CI",
+              "sha": "95cdf98bf8e22590e085557a30da95f861eb00e7",
+              "result": "success"
+            },
+            {
+              "id": 47248996782,
+              "workflow": "Quality Gate SonarCloud",
+              "sha": "95cdf98bf8e22590e085557a30da95f861eb00e7",
+              "result": "success",
+              "job": 144759528726,
+              "start": "2026-12-04T02:06:30.5058142Z",
+              "at": "2026-12-04T02:07:42.2491505Z",
+              "gate": "pass"
+            }
+          ],
+          "sonar": {
+            "url": "https://github.com/amazing-source/nuit-de-l-info/pull/23#issuecomment-7398606803",
+            "at": "2026-12-04T02:07:42Z",
+            "coverage": 0,
+            "duplication": 0,
+            "issues": 0,
+            "gate": "pass"
+          }
+        },
+        {
+          "number": 22,
+          "title": "Brancher l'usine qualité Toyota et ajouter les premiers tests",
+          "created": "2026-12-03T18:22:13Z",
+          "merged": "2026-12-03T18:23:37Z",
+          "closed": "2026-12-03T18:23:37Z",
+          "base": "main",
+          "sha": "b34adbd527c93d2622ce854294d0bbf43acb1612",
+          "mergeSha": "f23501895391d7a6e8f42d52099863f719966a3b",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [
+            "src/lib/quality.test.ts",
+            "src/lib/supabase.test.ts"
+          ],
+          "revisions": [
+            {
+              "sha": "ef0f2430bd69934356dc0a9329e751e653c118b6",
+              "at": "2026-12-03T18:10:38.000Z",
+              "parents": [
+                "ea7e21a0d353890ccf1d7d60a4cad4cc6265017f"
+              ]
+            },
+            {
+              "sha": "b34adbd527c93d2622ce854294d0bbf43acb1612",
+              "at": "2026-12-03T18:22:04.000Z",
+              "parents": [
+                "ef0f2430bd69934356dc0a9329e751e653c118b6"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "id": 47173016820,
+              "workflow": "CI",
+              "sha": "b34adbd527c93d2622ce854294d0bbf43acb1612",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Doc : où trouver des modèles 3D et des sons libres",
+          "created": "2026-12-03T16:26:46Z",
+          "merged": "2026-12-03T16:27:24Z",
+          "closed": "2026-12-03T16:27:24Z",
+          "base": "main",
+          "sha": "f3c81486ff22f985d7ccd306f68925347adeca5c",
+          "mergeSha": "ea7e21a0d353890ccf1d7d60a4cad4cc6265017f",
+          "category": "docs",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "f3c81486ff22f985d7ccd306f68925347adeca5c"
+            }
+          ],
+          "checks": [
+            {
+              "id": 47150663913,
+              "workflow": "CI",
+              "sha": "f3c81486ff22f985d7ccd306f68925347adeca5c",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Doc : éditions 2023 à 2025, URL de production, mise en pause de Supabase",
+          "created": "2026-12-03T10:28:47Z",
+          "merged": "2026-12-03T10:29:18Z",
+          "closed": "2026-12-03T10:29:18Z",
+          "base": "main",
+          "sha": "64ffb8b336178f47040c25839e68dac5973e8e76",
+          "mergeSha": "25c5d8c07e5fe43a1591a65e5187e48e85870fc7",
+          "category": "docs",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "64ffb8b336178f47040c25839e68dac5973e8e76"
+            }
+          ],
+          "checks": [
+            {
+              "id": 47086450948,
+              "workflow": "CI",
+              "sha": "64ffb8b336178f47040c25839e68dac5973e8e76",
+              "result": "success"
+            }
+          ]
+        },
+        {
+          "number": 1,
+          "title": "Brancher Vercel et Supabase",
+          "created": "2026-12-03T10:26:09Z",
+          "merged": "2026-12-03T10:27:39Z",
+          "closed": "2026-12-03T10:27:39Z",
+          "base": "main",
+          "sha": "d3deea7d055abda868ec684e950cc9dfb2e8806d",
+          "mergeSha": "8ae4c302253deeb1893f37d8d6f2e088f6014d4b",
+          "category": "maintenance",
+          "classification": "Lecture de la PR",
+          "tests": [],
+          "revisions": [
+            {
+              "sha": "d3deea7d055abda868ec684e950cc9dfb2e8806d"
+            }
+          ],
+          "checks": [
+            {
+              "id": 47086020337,
+              "workflow": "CI",
+              "sha": "d3deea7d055abda868ec684e950cc9dfb2e8806d",
+              "result": "success"
+            }
+          ]
+        }
+      ],
+      "main": [
+        {
+          "number": 97,
+          "sha": "2f8b1f757835c2373dfec06097367a8a8913bd30",
+          "id": 47280060663,
+          "job": 144863715616,
+          "at": "2026-12-04T06:19:42.5036072Z",
+          "start": "2026-12-04T06:18:01.0993844Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 96,
+          "sha": "55544892b69477dd37fb6a075673961731d9e6d8",
+          "id": 47279536976,
+          "job": 144862000723,
+          "at": "2026-12-04T06:15:38.3441707Z",
+          "start": "2026-12-04T06:13:52.1890751Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 95,
+          "sha": "415d47806d95f789b09bbfaf5b5a7aae308ce1bb",
+          "id": 47279336222,
+          "job": 144861327203,
+          "at": "2026-12-04T06:14:00.1799424Z",
+          "start": "2026-12-04T06:12:16.9499782Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 94,
+          "sha": "43c1b604434c9a9178b3f3eb41177509c88efb63",
+          "id": 47278004153,
+          "job": 144856886656,
+          "at": "2026-12-04T06:03:20.2899730Z",
+          "start": "2026-12-04T06:01:44.5445141Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 93,
+          "sha": "9646a5c44fb4363f4ba5bae0bf1f10d3f6ba8bc5",
+          "id": 47276670729,
+          "job": 144852537096,
+          "at": "2026-12-04T05:52:33.5905474Z",
+          "start": "2026-12-04T05:50:44.4304848Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 92,
+          "sha": "ece173837ea890f6e7cadbf592559d94825a3346",
+          "id": 47272761818,
+          "job": 144839651747,
+          "at": "2026-12-04T05:20:42.0120202Z",
+          "start": "2026-12-04T05:18:49.2391012Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 91,
+          "sha": "ea33fb3f1b1a5e03224b079e2deb62ee0a9358da",
+          "id": 47271779420,
+          "job": 144836367876,
+          "at": "2026-12-04T05:12:36.7837847Z",
+          "start": "2026-12-04T05:10:56.2075878Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 90,
+          "sha": "a15593218c644da25444d005fef7b9d075b1f1f5",
+          "id": 47270401260,
+          "job": 144831827407,
+          "at": "2026-12-04T05:01:32.8297010Z",
+          "start": "2026-12-04T04:59:43.2978404Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 89,
+          "sha": "707130b3a11a4936ff0bc35592899088216a2b5c",
+          "id": 47271058943,
+          "job": 144834085829,
+          "at": "2026-12-04T05:06:57.6927293Z",
+          "start": "2026-12-04T05:05:19.4418074Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 88,
+          "sha": "86bdb33fe13a6cb362c612398b0a6d833a36bacf",
+          "id": 47266739321,
+          "job": 144819527518,
+          "at": "2026-12-04T04:30:25.8236861Z",
+          "start": "2026-12-04T04:28:52.5568394Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 87,
+          "sha": "a49332c568f59ecf1d89fb91084a05c5a032b224",
+          "id": 47264289967,
+          "job": 144811581615,
+          "at": "2026-12-04T04:11:19.5722024Z",
+          "start": "2026-12-04T04:09:31.0485218Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 86,
+          "sha": "8d4372e54259199144efa2029b9969bdd90252d0",
+          "id": 47264224976,
+          "job": 144811293020,
+          "at": "2026-12-04T04:10:33.5041905Z",
+          "start": "2026-12-04T04:08:49.5009602Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 85,
+          "sha": "94317a41a2f29fefef06904ed44d8827ca195d4a",
+          "id": 47263750862,
+          "job": 144809766657,
+          "at": "2026-12-04T04:06:40.3750023Z",
+          "start": "2026-12-04T04:05:11.8375152Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 84,
+          "sha": "8d11687e94e55e567b0d8be8bc75af3e62687d76",
+          "id": 47263059874,
+          "job": 144807535693,
+          "at": "2026-12-04T04:01:45.5480451Z",
+          "start": "2026-12-04T03:59:49.8632887Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 83,
+          "sha": "1f256bfdb762144322fc044710d8ca1ae769ab6e",
+          "id": 47262536587,
+          "job": 144805723579,
+          "at": "2026-12-04T03:56:55.2727302Z",
+          "start": "2026-12-04T03:55:05.7185694Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 82,
+          "sha": "defdc234d4e96c021a2420c2aedfde1bdd00e664",
+          "id": 47261894413,
+          "job": 144803584256,
+          "at": "2026-12-04T03:51:29.9430739Z",
+          "start": "2026-12-04T03:49:37.6903157Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 81,
+          "sha": "91a26418c8b16a3f09fc1064da61c7550157c254",
+          "id": 47261988483,
+          "job": 144803913564,
+          "at": "2026-12-04T03:52:17.6943953Z",
+          "start": "2026-12-04T03:50:27.3011869Z",
+          "result": "success",
+          "gate": "pass",
+          "unresolvedPaths": 17
+        },
+        {
+          "number": 80,
+          "sha": "62f7cd20e26da2122c21518ce20c062f16094b49",
+          "id": 47260865442,
+          "job": 144800164663,
+          "at": "2026-12-04T03:42:55.4905969Z",
+          "start": "2026-12-04T03:41:15.5311250Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 78,
+          "sha": "55e1eb979e24f51a272979ab04edf23bb259985a",
+          "id": 47259717938,
+          "job": 144796420938,
+          "at": "2026-12-04T03:33:36.0883943Z",
+          "start": "2026-12-04T03:31:56.6407692Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 77,
+          "sha": "e1e1bcf47f88fe7c96d7fefe7149275d354cfdfd",
+          "id": 47260223396,
+          "job": 144798065727,
+          "at": "2026-12-04T03:37:39.8622363Z",
+          "start": "2026-12-04T03:35:50.3956858Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 76,
+          "sha": "98f6bd4963bca69353242af3a72df43d5e651c9f",
+          "id": 47255326617,
+          "job": 144781541047,
+          "at": "2026-12-04T02:58:45.9772979Z",
+          "start": "2026-12-04T02:57:04.2081060Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 75,
+          "sha": "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf",
+          "id": 47255451944,
+          "job": 144781985042,
+          "at": "2026-12-04T02:59:36.0943591Z",
+          "start": "2026-12-04T02:58:07.9715394Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 70,
+          "sha": "8b781fd30f91fff923c01c5e23d49b8dcbdd0743",
+          "id": 47249417644,
+          "job": 144761521624,
+          "at": "2026-12-04T02:12:46.6291388Z",
+          "start": "2026-12-04T02:10:59.1027840Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 69,
+          "sha": "ffc18ef5d0fa52ef1984335de033ce71f517190d",
+          "id": 47244204015,
+          "job": 144743756190,
+          "at": "2026-12-04T01:34:33.6926707Z",
+          "start": "2026-12-04T01:32:57.9856025Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 68,
+          "sha": "7e8fe850a80543286d422f458ab3e10e495a7c07",
+          "id": 47243355138,
+          "job": 144740286726,
+          "at": "2026-12-04T01:28:49.6531735Z",
+          "start": "2026-12-04T01:27:05.2337891Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 67,
+          "sha": "70a8bf6fb4879149b149ae6011c6b24c0763b182",
+          "id": 47241967933,
+          "job": 144738808074,
+          "at": "2026-12-04T01:25:37.9678576Z",
+          "start": "2026-12-04T01:24:15.1621462Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 66,
+          "sha": "aec84cdb56ac7132ff9d1ccae68a6391505a94d0",
+          "id": 47240454270,
+          "job": 144731912961,
+          "at": "2026-12-04T01:11:21.6401672Z",
+          "start": "2026-12-04T01:09:57.7970995Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 65,
+          "sha": "a0514149f8a768b039b90f4ec6251b8dad5b7015",
+          "id": 47238798210,
+          "job": 144727327066,
+          "at": "2026-12-04T00:57:47.6528057Z",
+          "start": "2026-12-04T00:56:25.3612685Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 64,
+          "sha": "b6f5e2ad57cf83112cc67326a5ff765a69f25cf9",
+          "id": 47235998855,
+          "job": 144715749219,
+          "at": "2026-12-04T00:27:45.9334981Z",
+          "start": "2026-12-04T00:25:59.6484944Z",
+          "result": "success",
+          "gate": "pass"
+        },
+        {
+          "number": 63,
+          "sha": "5944fe08bb7a7441398bf2a49b3cc6eeb25b5bd7",
+          "id": 47235452244,
+          "job": 144713828412,
+          "at": "2026-12-04T00:23:30.6487240Z",
+          "start": "2026-12-04T00:21:57.4369614Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 62,
+          "sha": "e26a3a65442fa42a365443c0da5e384af34cb81b",
+          "id": 47229806571,
+          "job": 144694266086,
+          "at": "2026-12-03T23:45:12.3081045Z",
+          "start": "2026-12-03T23:43:54.7271319Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 61,
+          "sha": "29c821765a0affa6163dc0a9068e4ce285c2be49",
+          "id": 47229194490,
+          "job": 144692054990,
+          "at": "2026-12-03T23:42:23.9297696Z",
+          "start": "2026-12-03T23:39:45.8915721Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 60,
+          "sha": "89b931f8ebff23e89b707ecd4ffee077b24e69dc",
+          "id": 47228111988,
+          "job": 144688292990,
+          "at": "2026-12-03T23:34:08.2143724Z",
+          "start": "2026-12-03T23:32:39.6524138Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 59,
+          "sha": "1eb3169f7545c74d365e8c5a420c53307f478ae9",
+          "id": 47227739075,
+          "job": 144687074891,
+          "at": "2026-12-03T23:31:50.4164970Z",
+          "start": "2026-12-03T23:30:24.1481383Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 58,
+          "sha": "e802f236569019eec6e4aed35a2db5ff048dd4e2",
+          "id": 47227492503,
+          "job": 144686290525,
+          "at": "2026-12-03T23:30:19.1859832Z",
+          "start": "2026-12-03T23:28:56.2469372Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 57,
+          "sha": "bfe20e7bca2c4d395c68b07f5224b6e7d1206888",
+          "id": 47226759265,
+          "job": 144683706996,
+          "at": "2026-12-03T23:25:19.9822471Z",
+          "start": "2026-12-03T23:24:07.2826694Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 56,
+          "sha": "ad97d577943ea8788f9e4f72bbe0685ed574517a",
+          "id": 47226141007,
+          "job": 144681515895,
+          "at": "2026-12-03T23:21:47.8467146Z",
+          "start": "2026-12-03T23:20:09.8299932Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 55,
+          "sha": "7cea7c611a94b1565382e291e7d75b23559d73f0",
+          "id": 47224958322,
+          "job": 144677396028,
+          "at": "2026-12-03T23:13:58.3707410Z",
+          "start": "2026-12-03T23:12:39.6369484Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 54,
+          "sha": "d769abf109089898a1e70702d7d02d15f36d35f2",
+          "id": 47222456699,
+          "job": 144668733599,
+          "at": "2026-12-03T22:58:40.6363888Z",
+          "start": "2026-12-03T22:57:19.6746454Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 53,
+          "sha": "d2bc4bc3211474d62500decabfae08022944d6c6",
+          "id": 47222098756,
+          "job": 144667307678,
+          "at": "2026-12-03T22:55:56.7517296Z",
+          "start": "2026-12-03T22:54:50.2813038Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 52,
+          "sha": "b83dbdc43a2fa26571d00c0e2d6f97e748d71fab",
+          "id": 47221436000,
+          "job": 144665148027,
+          "at": "2026-12-03T22:52:37.3176096Z",
+          "start": "2026-12-03T22:51:09.9109422Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 51,
+          "sha": "eec8d5bd34cd717e572ab3fef50885c3002d079a",
+          "id": 47219729236,
+          "job": 144659294944,
+          "at": "2026-12-03T22:42:39.1658383Z",
+          "start": "2026-12-03T22:41:20.6132811Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 50,
+          "sha": "1f67959e857d8365cb225902c3eff0ed47dcf46b",
+          "id": 47216841075,
+          "job": 144649227199,
+          "at": "2026-12-03T22:26:14.2795256Z",
+          "start": "2026-12-03T22:24:48.1946461Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 49,
+          "sha": "eba442c974ced43029d28e45e45bf78320c638d9",
+          "id": 47216325110,
+          "job": 144647386901,
+          "at": "2026-12-03T22:23:09.3145094Z",
+          "start": "2026-12-03T22:21:47.2031043Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 48,
+          "sha": "7110b23c1be342bbbf48626b9d8b8fe72b199ae6",
+          "id": 47215184896,
+          "job": 144643413157,
+          "at": "2026-12-03T22:16:48.9463465Z",
+          "start": "2026-12-03T22:15:19.5906876Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 47,
+          "sha": "f1eead87b9c9e15b5a37d08512a05c92b09f4762",
+          "id": 47214819680,
+          "job": 144642111553,
+          "at": "2026-12-03T22:14:44.2656320Z",
+          "start": "2026-12-03T22:13:12.2035370Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 46,
+          "sha": "3d6390cca32da38657d24e7bf726dc652953f4a5",
+          "id": 47214187243,
+          "job": 144639928835,
+          "at": "2026-12-03T22:10:58.7554593Z",
+          "start": "2026-12-03T22:09:40.2304311Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 45,
+          "sha": "68ba5cdd0d70e851c70604b128dbb8e3e967b71f",
+          "id": 47213569872,
+          "job": 144637841535,
+          "at": "2026-12-03T22:07:33.5047680Z",
+          "start": "2026-12-03T22:06:20.4247616Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 44,
+          "sha": "56409a9ed6455e468ee86b17f739610c4ceb036e",
+          "id": 47212310017,
+          "job": 144633337450,
+          "at": "2026-12-03T22:00:34.9190917Z",
+          "start": "2026-12-03T21:59:14.4151629Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 43,
+          "sha": "726801a4b46b18f7f3273da78dbbff0d6abf1285",
+          "id": 47211194884,
+          "job": 144629448572,
+          "at": "2026-12-03T21:54:16.0795005Z",
+          "start": "2026-12-03T21:52:59.8138311Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 42,
+          "sha": "643baee17e324b83bd1fd60c559b5318389e13b6",
+          "id": 47209645673,
+          "job": 144623997392,
+          "at": "2026-12-03T21:45:47.3485306Z",
+          "start": "2026-12-03T21:44:26.0350593Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 41,
+          "sha": "4cef83d9b2bdd4ee3fef8936e32f1d25db3505bd",
+          "id": 47208825414,
+          "job": 144621096473,
+          "at": "2026-12-03T21:41:18.1299444Z",
+          "start": "2026-12-03T21:39:54.7771519Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 40,
+          "sha": "f62afeaa3d642db3738ec1ad04cc297fa57b6229",
+          "id": 47207523245,
+          "job": 144616477016,
+          "at": "2026-12-03T21:34:15.8058817Z",
+          "start": "2026-12-03T21:32:40.7776182Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 39,
+          "sha": "d736338cff42bd07f087574e683217bb4f80b0dd",
+          "id": 47206644091,
+          "job": 144613265541,
+          "at": "2026-12-03T21:29:02.7623023Z",
+          "start": "2026-12-03T21:27:43.3624756Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 38,
+          "sha": "ff70e45f1e50f37f35a82cf88a41b9ac2916f849",
+          "id": 47205212958,
+          "job": 144608169800,
+          "at": "2026-12-03T21:21:14.0170136Z",
+          "start": "2026-12-03T21:19:45.2055800Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 37,
+          "sha": "0582df65e81800147e90bc3e3337de0ee1370c10",
+          "id": 47204882740,
+          "job": 144606980987,
+          "at": "2026-12-03T21:19:08.6986775Z",
+          "start": "2026-12-03T21:17:54.0423043Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 36,
+          "sha": "a08f7f0ec9b940c6778ba01f8afd3de66d100eb8",
+          "id": 47202954911,
+          "job": 144599938748,
+          "at": "2026-12-03T21:08:11.0593297Z",
+          "start": "2026-12-03T21:06:51.4850904Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 35,
+          "sha": "4c3d57ed0e1a8c23135fec32856711dfe26d2406",
+          "id": 47202384098,
+          "job": 144598075643,
+          "at": "2026-12-03T21:05:23.1791848Z",
+          "start": "2026-12-03T21:03:58.1615812Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 34,
+          "sha": "ebce9e1282fad48cfb8e660d9c78163694893bdd",
+          "id": 47200780077,
+          "job": 144592143415,
+          "at": "2026-12-03T20:55:56.2068151Z",
+          "start": "2026-12-03T20:54:42.8262002Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 33,
+          "sha": "32aa4f1931fee672606866fabfe4855f14fb359e",
+          "id": 47200171591,
+          "job": 144590015165,
+          "at": "2026-12-03T20:52:43.5407359Z",
+          "start": "2026-12-03T20:51:22.2343500Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 32,
+          "sha": "ce041f8d20dd0b5fd75dbec407cbb32888ae5edb",
+          "id": 47199128548,
+          "job": 144586215810,
+          "at": "2026-12-03T20:46:35.4869341Z",
+          "start": "2026-12-03T20:45:26.0936884Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 31,
+          "sha": "825a46954ccc206cbe57f6075e4a5af86b9e79b3",
+          "id": 47198720692,
+          "job": 144584785214,
+          "at": "2026-12-03T20:44:32.1605438Z",
+          "start": "2026-12-03T20:43:15.5626210Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 30,
+          "sha": "41976f072b85d6882616e266c50869c4d53a237d",
+          "id": 47198027076,
+          "job": 144582299463,
+          "at": "2026-12-03T20:40:40.5785927Z",
+          "start": "2026-12-03T20:39:22.9496320Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 28,
+          "sha": "023f5306138653052d76dbfe3e178988ee63874a",
+          "id": 47197690569,
+          "job": 144580957146,
+          "at": "2026-12-03T20:38:29.8080886Z",
+          "start": "2026-12-03T20:37:17.1370216Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 27,
+          "sha": "e11b682522818d47979a8649dbab85f9226fc36a",
+          "id": 47196487269,
+          "job": 144576689934,
+          "at": "2026-12-03T20:32:05.2388281Z",
+          "start": "2026-12-03T20:30:42.2476634Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 26,
+          "sha": "c5533ee23d6ad347326d04ce5201d20583a33d4d",
+          "id": 47195073084,
+          "job": 144571500666,
+          "at": "2026-12-03T20:24:05.6632743Z",
+          "start": "2026-12-03T20:22:41.2096406Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 24,
+          "sha": "33c2854f1ab610556492c968637e2b7143f99e93",
+          "id": 47188811326,
+          "job": 144548875975,
+          "at": "2026-12-03T19:49:40.7372259Z",
+          "start": "2026-12-03T19:48:14.2377406Z",
+          "result": "success",
+          "gate": "fail"
+        },
+        {
+          "number": 22,
+          "sha": "f23501895391d7a6e8f42d52099863f719966a3b",
+          "id": 47173282983,
+          "job": 144495480976,
+          "at": "2026-12-03T18:29:46.7287508Z",
+          "start": "2026-12-03T18:28:38.3177545Z",
+          "result": "success",
+          "gate": "unknown"
+        }
+      ],
+      "measures": [],
+      "deployments": [],
+      "mainWorkflow": "TPS Challenge — Appel de l'usine qualité"
+    },
+    {
+      "repo": "amazing-source/testhunch",
+      "team": "TestHunch",
+      "scope": "Pull requests et jobs de déploiement réussis des PR #86 à #113. TestHunch désigne le périmètre du projet.",
+      "pulls": [
+        {
+          "number": 125,
+          "title": "Bump astral-sh/setup-uv from 10.1.0 to 10.4.2",
+          "created": "2026-12-06T12:02:14Z",
+          "closed": null,
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ],
+          "checks": []
+        },
+        {
+          "number": 124,
+          "title": "Bump astral-sh/setup-uv from 10.1.0 to 10.4.0",
+          "created": "2026-11-22T12:03:13Z",
+          "closed": "2026-12-06T12:02:17Z",
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ],
+          "checks": []
+        },
+        {
+          "number": 123,
+          "title": "Bump astral-sh/setup-uv from 10.1.0 to 10.3.3",
+          "created": "2026-11-01T12:11:59Z",
+          "closed": "2026-11-22T12:03:20Z",
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ],
+          "checks": []
+        },
+        {
+          "number": 122,
+          "title": "Bump python from 3.14-slim to 3.15-slim",
+          "created": "2026-11-01T12:11:45Z",
+          "closed": null,
+          "labels": [
+            "dependencies",
+            "docker"
+          ],
+          "checks": []
+        },
+        {
+          "number": 121,
+          "title": "Bump pypa/gh-action-pypi-publish from 1.14.2 to 1.14.3",
+          "created": "2026-10-25T12:03:52Z",
+          "closed": null,
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ],
+          "checks": []
+        },
+        {
+          "number": 120,
+          "title": "Bump astral-sh/setup-uv from 10.1.0 to 10.3.2",
+          "created": "2026-10-25T12:03:14Z",
+          "closed": "2026-11-01T12:12:07Z",
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ],
+          "checks": []
+        },
+        {
+          "number": 119,
+          "title": "Bump astral-sh/setup-uv from 10.1.0 to 10.3.0",
+          "created": "2026-10-18T12:03:22Z",
+          "closed": "2026-10-25T12:03:22Z",
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ],
+          "checks": []
+        },
+        {
+          "number": 118,
+          "title": "Bump the python group across 1 directory with 5 updates",
+          "created": "2026-10-11T12:07:07Z",
+          "closed": null,
+          "labels": [
+            "dependencies",
+            "python:uv"
+          ],
+          "checks": []
+        },
+        {
+          "number": 117,
+          "title": "Bump the python group across 1 directory with 4 updates",
+          "created": "2026-10-04T12:04:14Z",
+          "closed": "2026-10-11T12:06:40Z",
+          "labels": [
+            "dependencies",
+            "python:uv"
+          ],
+          "checks": []
+        },
+        {
+          "number": 116,
+          "title": "Bump astral-sh/setup-uv from 10.1.0 to 10.2.0",
+          "created": "2026-09-27T12:03:22Z",
+          "closed": "2026-10-18T12:03:29Z",
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ],
+          "checks": []
+        },
+        {
+          "number": 115,
+          "title": "Bump the python group with 3 updates",
+          "created": "2026-09-20T12:04:05Z",
+          "closed": "2026-10-04T12:03:54Z",
+          "labels": [
+            "dependencies",
+            "python:uv"
+          ],
+          "checks": []
+        },
+        {
+          "number": 114,
+          "title": "Bump hashicorp/setup-terraform from 3 to 4",
+          "created": "2026-09-20T12:03:54Z",
+          "closed": null,
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ],
+          "checks": []
+        },
+        {
+          "number": 113,
+          "title": "Version 0.6.0",
+          "created": "2026-09-18T19:15:52Z",
+          "closed": "2026-09-18T19:17:38Z",
+          "merged": "2026-09-18T19:17:38Z",
+          "checks": []
+        },
+        {
+          "number": 112,
+          "title": "Mettre la documentation au niveau des faits",
+          "created": "2026-09-18T19:11:01Z",
+          "closed": "2026-09-18T19:12:29Z",
+          "merged": "2026-09-18T19:12:28Z",
+          "checks": []
+        },
+        {
+          "number": 111,
+          "title": "Quatre entrées qui faisaient planter ou fuiter",
+          "created": "2026-09-18T19:06:42Z",
+          "closed": "2026-09-18T19:11:13Z",
+          "merged": "2026-09-18T19:11:13Z",
+          "checks": []
+        },
+        {
+          "number": 110,
+          "title": "La règle en temps, deux candidats, et un regard annulé",
+          "created": "2026-09-18T18:55:32Z",
+          "closed": "2026-09-18T18:56:56Z",
+          "merged": "2026-09-18T18:56:56Z",
+          "checks": []
+        },
+        {
+          "number": 109,
+          "title": "Échecs répétés : la perte est le prix de la règle, pas une erreur de calibration",
+          "created": "2026-09-18T17:53:31Z",
+          "closed": "2026-09-18T17:54:55Z",
+          "merged": "2026-09-18T17:54:55Z",
+          "checks": []
+        },
+        {
+          "number": 108,
+          "title": "Un taux d'échec mesuré à la place de la priorité : refusé, et ce qu'il montre",
+          "created": "2026-09-18T17:32:38Z",
+          "closed": "2026-09-18T17:34:00Z",
+          "merged": "2026-09-18T17:34:00Z",
+          "checks": []
+        },
+        {
+          "number": 107,
+          "title": "Le départage restreint : un résultat négatif, et pourquoi",
+          "created": "2026-09-18T17:03:17Z",
+          "closed": "2026-09-18T17:05:16Z",
+          "merged": "2026-09-18T17:05:16Z",
+          "checks": []
+        },
+        {
+          "number": 106,
+          "title": "select : chaque lanceur reçoit sa valeur neutre quand rien n'est écarté",
+          "created": "2026-09-18T15:55:56Z",
+          "closed": "2026-09-18T15:59:16Z",
+          "merged": "2026-09-18T15:59:16Z",
+          "checks": []
+        },
+        {
+          "number": 105,
+          "title": "Le départage des égalités : une cause réelle, pas l'explication",
+          "created": "2026-09-17T07:13:22Z",
+          "closed": "2026-09-17T07:16:16Z",
+          "merged": "2026-09-17T07:16:16Z",
+          "checks": []
+        },
+        {
+          "number": 104,
+          "title": "LRTS : le classement tient dehors, et le défaut aussi",
+          "created": "2026-09-17T06:27:59Z",
+          "closed": "2026-09-17T06:29:18Z",
+          "merged": "2026-09-17T06:29:18Z",
+          "checks": []
+        },
+        {
+          "number": 103,
+          "title": "La commande qui mesure LRTS, et la règle d'arbitrage en code",
+          "created": "2026-09-16T18:11:10Z",
+          "closed": "2026-09-16T19:39:59Z",
+          "merged": "2026-09-16T19:39:59Z",
+          "checks": []
+        },
+        {
+          "number": 102,
+          "title": "Le moteur du rejeu de LRTS, et un seul scoreur pour deux jeux de données",
+          "created": "2026-09-16T18:04:26Z",
+          "closed": "2026-09-16T18:06:17Z",
+          "merged": "2026-09-16T18:06:17Z",
+          "checks": []
+        },
+        {
+          "number": 101,
+          "title": "Lire LRTS, sans extraire ni vendoriser",
+          "created": "2026-09-16T17:55:35Z",
+          "closed": "2026-09-16T17:56:54Z",
+          "merged": "2026-09-16T17:56:54Z",
+          "checks": []
+        },
+        {
+          "number": 100,
+          "title": "Le protocole LRTS, écrit avant le moindre chiffre",
+          "created": "2026-09-16T15:36:00Z",
+          "closed": "2026-09-16T15:37:51Z",
+          "merged": "2026-09-16T15:37:51Z",
+          "checks": []
+        },
+        {
+          "number": 99,
+          "title": "Version 0.5.0",
+          "created": "2026-09-16T15:25:17Z",
+          "closed": "2026-09-16T15:27:07Z",
+          "merged": "2026-09-16T15:27:07Z",
+          "checks": []
+        },
+        {
+          "number": 98,
+          "title": "Donner aux instantanés une description que DLM accepte",
+          "created": "2026-09-16T15:20:25Z",
+          "closed": "2026-09-16T15:22:14Z",
+          "merged": "2026-09-16T15:22:14Z",
+          "checks": []
+        },
+        {
+          "number": 97,
+          "title": "Sauvegarder chaque jour le disque qui porte les historiques",
+          "created": "2026-09-16T15:15:43Z",
+          "closed": "2026-09-16T15:17:34Z",
+          "merged": "2026-09-16T15:17:33Z",
+          "checks": []
+        },
+        {
+          "number": 96,
+          "title": "Mettre la feuille de route au niveau des tableaux refaits",
+          "created": "2026-09-16T15:07:47Z",
+          "closed": "2026-09-16T15:09:35Z",
+          "merged": "2026-09-16T15:09:35Z",
+          "checks": []
+        },
+        {
+          "number": 95,
+          "title": "Refaire les tableaux de budgets avec la règle livrée",
+          "created": "2026-09-16T15:04:32Z",
+          "closed": "2026-09-16T15:06:31Z",
+          "merged": "2026-09-16T15:06:31Z",
+          "checks": []
+        },
+        {
+          "number": 94,
+          "title": "Arrêter de télécharger un jeu de données qu'on a déjà",
+          "created": "2026-09-16T10:14:34Z",
+          "closed": "2026-09-16T10:16:40Z",
+          "merged": "2026-09-16T10:16:40Z",
+          "checks": []
+        },
+        {
+          "number": 93,
+          "title": "Où le modèle aide, et pourquoi on ne peut pas le garder",
+          "created": "2026-09-16T09:43:20Z",
+          "closed": "2026-09-16T10:00:15Z",
+          "merged": "2026-09-16T10:00:15Z",
+          "checks": []
+        },
+        {
+          "number": 92,
+          "title": "Un budget passe outre ce qu'il ne peut pas s'offrir",
+          "created": "2026-09-16T05:59:13Z",
+          "closed": "2026-09-16T06:17:38Z",
+          "merged": "2026-09-16T06:17:38Z",
+          "checks": []
+        },
+        {
+          "number": 91,
+          "title": "Phase 6 : le modèle appris ne passe pas, et la seule chose qu'il améliore",
+          "created": "2026-09-16T05:52:37Z",
+          "closed": "2026-09-16T06:17:13Z",
+          "merged": "2026-09-16T06:17:13Z",
+          "checks": []
+        },
+        {
+          "number": 90,
+          "title": "Une page pour faire une démonstration en cinq minutes",
+          "created": "2026-09-15T23:04:26Z",
+          "closed": "2026-09-15T23:07:18Z",
+          "merged": "2026-09-15T23:07:18Z",
+          "checks": []
+        },
+        {
+          "number": 89,
+          "title": "Publier ce que testhunch mesure sur testhunch, y compris le zéro",
+          "created": "2026-09-15T22:48:55Z",
+          "closed": "2026-09-15T22:53:13Z",
+          "merged": "2026-09-15T22:53:13Z",
+          "checks": []
+        },
+        {
+          "number": 88,
+          "title": "Dire quelle image tourne, pas seulement quelle version",
+          "created": "2026-09-15T22:30:25Z",
+          "closed": "2026-09-15T22:32:49Z",
+          "merged": "2026-09-15T22:32:49Z",
+          "checks": []
+        },
+        {
+          "number": 87,
+          "title": "L'objectif, c'est ce que le mode fantôme aurait manqué",
+          "created": "2026-09-15T22:16:20Z",
+          "closed": "2026-09-15T22:18:45Z",
+          "merged": "2026-09-15T22:18:45Z",
+          "checks": []
+        },
+        {
+          "number": 86,
+          "title": "Accepter le sujet OIDC que GitHub envoie vraiment",
+          "created": "2026-09-15T22:02:22Z",
+          "closed": "2026-09-15T22:07:39Z",
+          "merged": "2026-09-15T22:07:39Z",
+          "checks": []
+        },
+        {
+          "number": 85,
+          "title": "Fusionner main, c'est déployer",
+          "created": "2026-09-15T21:36:16Z",
+          "closed": "2026-09-15T21:52:46Z",
+          "merged": "2026-09-15T21:52:46Z",
+          "checks": []
+        },
+        {
+          "number": 84,
+          "title": "Lire le rapport du mode fantôme par l'API",
+          "created": "2026-09-15T21:20:16Z",
+          "closed": "2026-09-15T21:22:41Z",
+          "merged": "2026-09-15T21:22:41Z",
+          "checks": []
+        },
+        {
+          "number": 83,
+          "title": "Le disque survit au serveur",
+          "created": "2026-09-15T21:10:08Z",
+          "closed": "2026-09-15T21:12:54Z",
+          "merged": "2026-09-15T21:12:54Z",
+          "checks": []
+        },
+        {
+          "number": 82,
+          "title": "Le serveur garde le classement qu'il a servi",
+          "created": "2026-09-15T19:08:10Z",
+          "closed": "2026-09-15T19:12:32Z",
+          "merged": "2026-09-15T19:12:32Z",
+          "checks": []
+        },
+        {
+          "number": 81,
+          "title": "Version 0.4.0",
+          "created": "2026-09-15T18:47:06Z",
+          "closed": "2026-09-15T18:51:57Z",
+          "merged": "2026-09-15T18:51:57Z",
+          "checks": []
+        },
+        {
+          "number": 80,
+          "title": "L'Action sait envoyer à un testhunch hébergé",
+          "created": "2026-09-15T18:29:11Z",
+          "closed": "2026-09-15T18:32:35Z",
+          "merged": "2026-09-15T18:32:35Z",
+          "checks": []
+        },
+        {
+          "number": 79,
+          "title": "La CI envoie son historique au testhunch hébergé",
+          "created": "2026-09-15T18:16:54Z",
+          "closed": "2026-09-15T18:26:21Z",
+          "merged": "2026-09-15T18:26:21Z",
+          "checks": []
+        },
+        {
+          "number": 78,
+          "title": "Un jeton n'ouvre qu'un dépôt, et se frappe hors du réseau",
+          "created": "2026-09-15T18:03:51Z",
+          "closed": "2026-09-15T18:13:26Z",
+          "merged": "2026-09-15T18:13:26Z",
+          "checks": []
+        },
+        {
+          "number": 77,
+          "title": "Envoyer un run à un testhunch hébergé, sans dépendance de plus",
+          "created": "2026-09-15T17:48:21Z",
+          "closed": "2026-09-15T17:51:36Z",
+          "merged": "2026-09-15T17:51:36Z",
+          "checks": []
+        },
+        {
+          "number": 76,
+          "title": "L'API répond sur un nom public, derrière un certificat qu'elle obtient seule",
+          "created": "2026-09-15T17:31:52Z",
+          "closed": "2026-09-15T17:46:09Z",
+          "merged": "2026-09-15T17:46:09Z",
+          "checks": []
+        },
+        {
+          "number": 75,
+          "title": "Un seul serveur sur AWS, décrit par Terraform",
+          "created": "2026-09-15T16:43:24Z",
+          "closed": "2026-09-15T17:04:06Z",
+          "merged": "2026-09-15T17:04:06Z",
+          "checks": []
+        },
+        {
+          "number": 74,
+          "title": "README réduit, et ses chiffres tenus par un test",
+          "created": "2026-09-15T16:03:56Z",
+          "closed": "2026-09-15T16:06:52Z",
+          "merged": "2026-09-15T16:06:52Z",
+          "checks": []
+        },
+        {
+          "number": 73,
+          "title": "Site : déployer, référence et mesures",
+          "created": "2026-09-15T13:30:24Z",
+          "closed": "2026-09-15T13:33:27Z",
+          "merged": "2026-09-15T13:33:27Z",
+          "checks": []
+        },
+        {
+          "number": 72,
+          "title": "Site : un logo, le thème maple, et une icône par page",
+          "created": "2026-09-15T13:18:41Z",
+          "closed": "2026-09-15T13:29:48Z",
+          "merged": "2026-09-15T13:29:48Z",
+          "checks": []
+        },
+        {
+          "number": 71,
+          "title": "Site : la section CI et les six lanceurs",
+          "created": "2026-09-15T12:54:38Z",
+          "closed": "2026-09-15T13:01:03Z",
+          "merged": "2026-09-15T13:01:03Z",
+          "checks": []
+        },
+        {
+          "number": 70,
+          "title": "Poser docs.json et les trois premières pages du site",
+          "created": "2026-09-15T12:40:46Z",
+          "closed": "2026-09-15T12:44:14Z",
+          "merged": "2026-09-15T12:44:14Z",
+          "checks": []
+        },
+        {
+          "number": 69,
+          "title": "ADR 0019 : le site de documentation ne porte aucun chiffre à lui",
+          "created": "2026-09-15T12:29:17Z",
+          "closed": "2026-09-15T12:36:21Z",
+          "merged": "2026-09-15T12:36:21Z",
+          "checks": []
+        },
+        {
+          "number": 68,
+          "title": "Version 0.3.0 : publier le classement que le README mesure",
+          "created": "2026-09-15T12:18:34Z",
+          "closed": "2026-09-15T12:21:55Z",
+          "merged": "2026-09-15T12:21:55Z",
+          "checks": []
+        },
+        {
+          "number": 67,
+          "title": "Deux tableaux d'une même page ne comptaient pas les mêmes fautes, sans le dire",
+          "created": "2026-09-15T11:55:21Z",
+          "closed": "2026-09-15T11:58:31Z",
+          "merged": "2026-09-15T11:58:30Z",
+          "checks": []
+        },
+        {
+          "number": 66,
+          "title": "Les pages de l'étude comptaient 80 jobs dans la tranche qu'ils sont l'inverse de",
+          "created": "2026-09-15T11:35:46Z",
+          "closed": "2026-09-15T11:40:44Z",
+          "merged": "2026-09-15T11:40:44Z",
+          "checks": []
+        },
+        {
+          "number": 65,
+          "title": "Le registre des regards ne se lisait plus comme un tableau",
+          "created": "2026-09-15T11:19:21Z",
+          "closed": "2026-09-15T11:22:29Z",
+          "merged": "2026-09-15T11:22:29Z",
+          "checks": []
+        },
+        {
+          "number": 64,
+          "title": "Corriger six chiffres et une affirmation que les données publiées démentent",
+          "created": "2026-09-15T11:13:35Z",
+          "closed": "2026-09-15T11:17:02Z",
+          "merged": "2026-09-15T11:17:02Z",
+          "checks": []
+        },
+        {
+          "number": 63,
+          "title": "Le diviseur n'y est pour rien : trois familles éliminées, on s'arrête",
+          "created": "2026-09-15T08:18:09Z",
+          "closed": "2026-09-15T08:21:30Z",
+          "merged": "2026-09-15T08:21:30Z",
+          "checks": []
+        },
+        {
+          "number": 62,
+          "title": "Le signal de nom ne suffit pas : c'est le diviseur de durée qui l'annule",
+          "created": "2026-09-15T08:00:19Z",
+          "closed": "2026-09-15T08:07:07Z",
+          "merged": "2026-09-15T08:07:07Z",
+          "checks": []
+        },
+        {
+          "number": 61,
+          "title": "L'étape du signal sélectif : celui que l'étape à froid n'a pas pu essayer",
+          "created": "2026-09-15T07:48:39Z",
+          "closed": "2026-09-15T07:51:34Z",
+          "merged": "2026-09-15T07:51:34Z",
+          "checks": []
+        },
+        {
+          "number": 60,
+          "title": "L'étape « à froid » : aucun candidat, et la régression vient de nous",
+          "created": "2026-09-15T07:42:20Z",
+          "closed": "2026-09-15T07:47:35Z",
+          "merged": "2026-09-15T07:47:35Z",
+          "checks": []
+        },
+        {
+          "number": 59,
+          "title": "L'étape « à froid » de l'ADR 0018, et le garde-fou dans le moteur",
+          "created": "2026-09-15T07:28:31Z",
+          "closed": "2026-09-15T07:31:45Z",
+          "merged": "2026-09-15T07:31:45Z",
+          "checks": []
+        },
+        {
+          "number": 58,
+          "title": "Les signaux rejetés par l'étude portent le signal qui nous manque",
+          "created": "2026-09-15T07:18:14Z",
+          "closed": "2026-09-15T07:21:27Z",
+          "merged": "2026-09-15T07:21:27Z",
+          "checks": []
+        },
+        {
+          "number": 57,
+          "title": "Mesurer l'angle mort : sur un premier échec, on fait pire que le hasard",
+          "created": "2026-09-15T07:02:48Z",
+          "closed": "2026-09-15T07:05:58Z",
+          "merged": "2026-09-15T07:05:58Z",
+          "checks": []
+        },
+        {
+          "number": 56,
+          "title": "La comparaison juste est à temps égal, et elle nous est favorable",
+          "created": "2026-09-15T06:02:59Z",
+          "closed": "2026-09-15T06:04:31Z",
+          "merged": "2026-09-15T06:04:31Z",
+          "checks": []
+        },
+        {
+          "number": 55,
+          "title": "Feuille de route : la phase 4 est finie",
+          "created": "2026-09-15T01:28:35Z",
+          "closed": "2026-09-15T01:29:46Z",
+          "merged": "2026-09-15T01:29:46Z",
+          "checks": []
+        },
+        {
+          "number": 54,
+          "title": "Résultats : le classement et le budget actuels sur les 24 projets",
+          "created": "2026-09-15T01:26:23Z",
+          "closed": "2026-09-15T01:27:40Z",
+          "merged": "2026-09-15T01:27:40Z",
+          "checks": []
+        },
+        {
+          "number": 53,
+          "title": "Le contrôle de gel lit vraiment la sortie de git status",
+          "created": "2026-09-15T00:53:46Z",
+          "closed": "2026-09-15T00:55:07Z",
+          "merged": "2026-09-15T00:55:07Z",
+          "checks": []
+        },
+        {
+          "number": 52,
+          "title": "Le contrôle de gel porte sur le code, pas sur ce que le rejeu écrit",
+          "created": "2026-09-15T00:47:11Z",
+          "closed": "2026-09-15T00:48:59Z",
+          "merged": "2026-09-15T00:48:59Z",
+          "checks": []
+        },
+        {
+          "number": 51,
+          "title": "Le registre ne bloque plus le regard suivant de la même campagne",
+          "created": "2026-09-14T22:39:38Z",
+          "closed": "2026-09-14T22:40:58Z",
+          "merged": "2026-09-14T22:40:58Z",
+          "checks": []
+        },
+        {
+          "number": 50,
+          "title": "Un budget est une part du temps de test, pas un nombre de tests",
+          "created": "2026-09-14T22:06:07Z",
+          "closed": "2026-09-14T22:07:44Z",
+          "merged": "2026-09-14T22:07:44Z",
+          "checks": []
+        },
+        {
+          "number": 49,
+          "title": "Garde-fous : tout regard aux projets mis de côté laisse une trace",
+          "created": "2026-09-14T21:44:05Z",
+          "closed": "2026-09-14T21:45:41Z",
+          "merged": "2026-09-14T21:45:41Z",
+          "checks": []
+        },
+        {
+          "number": 48,
+          "title": "Le classement de l'étude devient celui de testhunch",
+          "created": "2026-09-14T21:07:53Z",
+          "closed": "2026-09-14T21:08:59Z",
+          "merged": "2026-09-14T21:08:59Z",
+          "checks": []
+        },
+        {
+          "number": 47,
+          "title": "Étude : le banc d'essai mis de côté confirme la durée",
+          "created": "2026-09-14T20:20:15Z",
+          "closed": "2026-09-14T20:22:11Z",
+          "merged": "2026-09-14T20:22:11Z",
+          "checks": []
+        },
+        {
+          "number": 46,
+          "title": "Étude : sur les projets mis de côté, la version finale tient",
+          "created": "2026-09-14T12:50:46Z",
+          "closed": "2026-09-14T12:52:23Z",
+          "merged": "2026-09-14T12:52:23Z",
+          "checks": []
+        },
+        {
+          "number": 45,
+          "title": "Étude, étape 4 : plus rien ne gagne, l'étude s'arrête",
+          "created": "2026-09-14T12:42:51Z",
+          "closed": "2026-09-14T12:43:48Z",
+          "merged": "2026-09-14T12:43:48Z",
+          "checks": []
+        },
+        {
+          "number": 44,
+          "title": "Étude, étape 3 : le fichier du test modifié gagne, de justesse",
+          "created": "2026-09-14T12:36:44Z",
+          "closed": "2026-09-14T12:37:58Z",
+          "merged": "2026-09-14T12:37:58Z",
+          "checks": []
+        },
+        {
+          "number": 43,
+          "title": "Étude : mesurer le temps de test qu'il faut pour rattraper les builds cassés",
+          "created": "2026-09-14T12:24:34Z",
+          "closed": "2026-09-14T12:25:52Z",
+          "merged": "2026-09-14T12:25:52Z",
+          "checks": []
+        },
+        {
+          "number": 42,
+          "title": "Étude, étape 2 : plus rien ne gagne nettement, un effet minimal ajouté",
+          "created": "2026-09-14T12:14:45Z",
+          "closed": "2026-09-14T12:15:57Z",
+          "merged": "2026-09-14T12:15:57Z",
+          "checks": []
+        },
+        {
+          "number": 41,
+          "title": "Étude, étape 1 : la durée gagne sur les 10 projets",
+          "created": "2026-09-14T12:08:09Z",
+          "closed": "2026-09-14T12:09:24Z",
+          "merged": "2026-09-14T12:09:24Z",
+          "checks": []
+        },
+        {
+          "number": 40,
+          "title": "Étude : « le plus récemment échoué » comme référence, mesuré en temps",
+          "created": "2026-09-14T11:59:02Z",
+          "closed": "2026-09-14T12:00:17Z",
+          "merged": "2026-09-14T12:00:17Z",
+          "checks": []
+        },
+        {
+          "number": 39,
+          "title": "Feuille de route : l'étude des heuristiques avant le service hébergé",
+          "created": "2026-09-14T11:35:48Z",
+          "closed": "2026-09-14T11:38:35Z",
+          "merged": "2026-09-14T11:38:35Z",
+          "checks": []
+        },
+        {
+          "number": 38,
+          "title": "Banc d'essai : fastapi et ollama, mis de côté pour mesurer",
+          "created": "2026-09-14T11:12:22Z",
+          "closed": "2026-09-14T11:13:56Z",
+          "merged": "2026-09-14T11:13:56Z",
+          "checks": []
+        },
+        {
+          "number": 37,
+          "title": "Benchmark : des projets pour régler, d'autres mis de côté pour mesurer",
+          "created": "2026-09-14T09:30:59Z",
+          "closed": "2026-09-14T09:32:13Z",
+          "merged": "2026-09-14T09:32:13Z",
+          "checks": []
+        },
+        {
+          "number": 36,
+          "title": "Feuille de route : trouver la meilleure heuristique avant le modèle appris",
+          "created": "2026-09-14T09:23:00Z",
+          "closed": "2026-09-14T09:24:14Z",
+          "merged": "2026-09-14T09:24:14Z",
+          "checks": []
+        },
+        {
+          "number": 35,
+          "title": "Publier les résultats du benchmark, y compris les mauvais",
+          "created": "2026-09-14T02:34:14Z",
+          "closed": "2026-09-14T02:35:29Z",
+          "merged": "2026-09-14T02:35:29Z",
+          "checks": []
+        },
+        {
+          "number": 34,
+          "title": "Banc d'essai : ne pas prendre une panne réseau pour un commit cassé",
+          "created": "2026-09-14T00:16:53Z",
+          "closed": "2026-09-14T00:18:11Z",
+          "merged": "2026-09-14T00:18:11Z",
+          "checks": []
+        },
+        {
+          "number": 33,
+          "title": "Banc d'essai : des mutants dans les lignes que chaque commit a changées",
+          "created": "2026-09-13T23:29:12Z",
+          "closed": "2026-09-13T23:30:35Z",
+          "merged": "2026-09-13T23:30:35Z",
+          "checks": []
+        },
+        {
+          "number": 32,
+          "title": "Banc d'essai : lancer les suites de vrais projets commit par commit",
+          "created": "2026-09-13T23:10:20Z",
+          "closed": "2026-09-13T23:12:01Z",
+          "merged": "2026-09-13T23:12:01Z",
+          "checks": []
+        },
+        {
+          "number": 31,
+          "title": "Benchmark RTPTorrent : lire les jobs en flux, pour SonarQube",
+          "created": "2026-09-13T22:48:55Z",
+          "closed": "2026-09-13T22:50:34Z",
+          "merged": "2026-09-13T22:50:34Z",
+          "checks": []
+        },
+        {
+          "number": 30,
+          "title": "Benchmark RTPTorrent : téléchargement robuste et page récapitulative",
+          "created": "2026-09-13T22:19:06Z",
+          "closed": "2026-09-13T22:20:18Z",
+          "merged": "2026-09-13T22:20:18Z",
+          "checks": []
+        },
+        {
+          "number": 29,
+          "title": "Benchmark RTPTorrent : rejeu des jobs et métriques",
+          "created": "2026-09-13T22:07:46Z",
+          "closed": "2026-09-13T22:10:24Z",
+          "merged": "2026-09-13T22:10:24Z",
+          "checks": []
+        },
+        {
+          "number": 28,
+          "title": "Benchmark RTPTorrent : méthode et lecture des données",
+          "created": "2026-09-13T21:58:47Z",
+          "closed": "2026-09-13T22:00:04Z",
+          "merged": "2026-09-13T22:00:04Z",
+          "checks": []
+        },
+        {
+          "number": 27,
+          "title": "Recommander l'Action à la version v0.2.0 dans le README",
+          "created": "2026-09-13T21:47:26Z",
+          "closed": "2026-09-13T21:48:23Z",
+          "merged": "2026-09-13T21:48:23Z",
+          "checks": []
+        },
+        {
+          "number": 26,
+          "title": "Version 0.2.0",
+          "created": "2026-09-13T21:42:41Z",
+          "closed": "2026-09-13T21:43:38Z",
+          "merged": "2026-09-13T21:43:38Z",
+          "checks": []
+        },
+        {
+          "number": 25,
+          "title": "Sélection pour Jest : écarter des fichiers entiers, seule forme sûre",
+          "created": "2026-09-13T21:36:39Z",
+          "closed": "2026-09-13T21:37:36Z",
+          "merged": "2026-09-13T21:37:36Z",
+          "checks": []
+        },
+        {
+          "number": 24,
+          "title": "Sélection pour Vitest : un motif -t qui ne filtre que les noms complets uniques",
+          "created": "2026-09-13T18:57:02Z",
+          "closed": "2026-09-13T18:57:59Z",
+          "merged": "2026-09-13T18:57:59Z",
+          "checks": []
+        },
+        {
+          "number": 23,
+          "title": "Sélection pour cargo-nextest : un filterset qui vise chaque test par binaire et nom exacts",
+          "created": "2026-09-13T18:48:48Z",
+          "closed": "2026-09-13T18:49:47Z",
+          "merged": "2026-09-13T18:49:46Z",
+          "checks": []
+        },
+        {
+          "number": 22,
+          "title": "Sélection pour Maven Surefire : des exclusions -Dtest qui n'écartent que ce qu'elles visent",
+          "created": "2026-09-13T18:42:05Z",
+          "closed": "2026-09-13T18:43:03Z",
+          "merged": "2026-09-13T18:43:02Z",
+          "checks": []
+        },
+        {
+          "number": 21,
+          "title": "Sélection pour Go : un motif go test -skip qui n'écarte que ce qu'il vise",
+          "created": "2026-09-13T18:32:54Z",
+          "closed": "2026-09-13T18:33:53Z",
+          "merged": "2026-09-13T18:33:52Z",
+          "checks": []
+        },
+        {
+          "number": 20,
+          "title": "Learning runs : continuer à mesurer quand des tests sont sautés",
+          "created": "2026-09-13T18:14:46Z",
+          "closed": "2026-09-13T18:15:44Z",
+          "merged": "2026-09-13T18:15:44Z",
+          "checks": []
+        },
+        {
+          "number": 19,
+          "title": "Confirmer les échecs par les relances, et lire correctement pytest-rerunfailures",
+          "created": "2026-09-13T18:06:58Z",
+          "closed": "2026-09-13T18:07:56Z",
+          "merged": "2026-09-13T18:07:56Z",
+          "checks": []
+        },
+        {
+          "number": 18,
+          "title": "Intégrer à la feuille de route les leçons de l'article de Facebook",
+          "created": "2026-09-13T17:53:12Z",
+          "closed": "2026-09-13T17:54:10Z",
+          "merged": "2026-09-13T17:54:10Z",
+          "checks": []
+        },
+        {
+          "number": 17,
+          "title": "Sélection pour pytest : laisser de côté les tests connus classés sous le budget",
+          "created": "2026-09-13T17:50:29Z",
+          "closed": "2026-09-13T17:51:57Z",
+          "merged": "2026-09-13T17:51:57Z",
+          "checks": []
+        },
+        {
+          "number": 16,
+          "title": "Faire tourner testhunch sur sa propre CI, historique conservé",
+          "created": "2026-09-13T17:31:43Z",
+          "closed": "2026-09-13T17:33:04Z",
+          "merged": "2026-09-13T17:33:04Z",
+          "checks": []
+        },
+        {
+          "number": 15,
+          "title": "Activer le mode fantôme dans la GitHub Action",
+          "created": "2026-09-13T17:24:11Z",
+          "closed": "2026-09-13T17:25:35Z",
+          "merged": "2026-09-13T17:25:35Z",
+          "checks": []
+        },
+        {
+          "number": 14,
+          "title": "Mode fantôme : enregistrer les classements et mesurer ce qu'ils auraient manqué",
+          "created": "2026-09-13T17:20:47Z",
+          "closed": "2026-09-13T17:21:44Z",
+          "merged": "2026-09-13T17:21:44Z",
+          "checks": []
+        },
+        {
+          "number": 13,
+          "title": "Ajouter une GitHub Action qui enveloppe ingest et prioritize",
+          "created": "2026-09-13T17:05:27Z",
+          "closed": "2026-09-13T17:06:43Z",
+          "merged": "2026-09-13T17:06:43Z",
+          "checks": []
+        },
+        {
+          "number": 12,
+          "title": "Installer testhunch depuis PyPI dans le README",
+          "created": "2026-09-13T16:51:33Z",
+          "closed": "2026-09-13T16:52:30Z",
+          "merged": "2026-09-13T16:52:30Z",
+          "checks": []
+        },
+        {
+          "number": 11,
+          "title": "Utiliser des liens absolus dans le README pour la page PyPI",
+          "created": "2026-09-13T16:43:24Z",
+          "closed": "2026-09-13T16:44:21Z",
+          "merged": "2026-09-13T16:44:21Z",
+          "checks": []
+        },
+        {
+          "number": 10,
+          "title": "Préciser trois points de la feuille de route",
+          "created": "2026-09-13T16:33:05Z",
+          "closed": "2026-09-13T16:34:03Z",
+          "merged": "2026-09-13T16:34:03Z",
+          "checks": []
+        },
+        {
+          "number": 9,
+          "title": "Préparer la publication sur PyPI par publication de confiance",
+          "created": "2026-09-13T16:04:26Z",
+          "closed": "2026-09-13T16:05:24Z",
+          "merged": "2026-09-13T16:05:24Z",
+          "checks": []
+        },
+        {
+          "number": 8,
+          "title": "Compter les relances d'une même exécution comme indice d'instabilité",
+          "created": "2026-09-13T16:00:34Z",
+          "closed": "2026-09-13T16:01:26Z",
+          "merged": "2026-09-13T16:01:26Z",
+          "checks": []
+        },
+        {
+          "number": 7,
+          "title": "Ajouter un vrai rapport cargo-nextest, relances comprises",
+          "created": "2026-09-13T15:52:01Z",
+          "closed": "2026-09-13T15:53:00Z",
+          "merged": "2026-09-13T15:53:00Z",
+          "checks": []
+        },
+        {
+          "number": 6,
+          "title": "Ajouter un vrai rapport Maven Surefire, relances comprises",
+          "created": "2026-09-13T15:48:15Z",
+          "closed": "2026-09-13T15:49:42Z",
+          "merged": "2026-09-13T15:49:42Z",
+          "checks": []
+        },
+        {
+          "number": 5,
+          "title": "Ajouter un vrai rapport gotestsum et ne plus prendre un chemin d'import pour un fichier",
+          "created": "2026-09-13T15:43:50Z",
+          "closed": "2026-09-13T15:45:07Z",
+          "merged": "2026-09-13T15:45:07Z",
+          "checks": []
+        },
+        {
+          "number": 4,
+          "title": "Regrouper les insertions de tests dans ingest",
+          "created": "2026-09-13T15:35:26Z",
+          "closed": "2026-09-13T15:36:30Z",
+          "merged": "2026-09-13T15:36:30Z",
+          "checks": []
+        },
+        {
+          "number": 3,
+          "title": "Échouer vite quand Postgres ne répond pas",
+          "created": "2026-09-13T15:26:12Z",
+          "closed": "2026-09-13T15:28:31Z",
+          "merged": "2026-09-13T15:28:31Z",
+          "checks": []
+        },
+        {
+          "number": 2,
+          "title": "Passer le README et la feuille de route en français",
+          "created": "2026-09-13T15:20:44Z",
+          "closed": "2026-09-13T15:22:08Z",
+          "merged": "2026-09-13T15:22:08Z",
+          "checks": []
+        },
+        {
+          "number": 1,
+          "title": "Fix CI: pin setup-uv to v10.1.0",
+          "created": "2026-09-13T14:05:25Z",
+          "closed": "2026-09-13T14:07:09Z",
+          "merged": "2026-09-13T14:07:09Z",
+          "checks": []
+        }
+      ],
+      "main": [],
+      "measures": [],
+      "deployments": [
+        {
+          "id": "104584620148",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35029348085/job/104584620148",
+          "at": "2026-09-15T22:10:51.8458494Z",
+          "commits": [
+            {
+              "sha": "17a2aa0be7814f13d8faf6a3c3456a175c3c99b5",
+              "at": "2026-09-15T22:07:39Z"
+            }
+          ],
+          "number": 86
+        },
+        {
+          "id": "104587973222",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35030316993/job/104587973222",
+          "at": "2026-09-15T22:22:49.1264284Z",
+          "commits": [
+            {
+              "sha": "02a41f6f9ff0c0b6feb15aa259f0b727f0586a17",
+              "at": "2026-09-15T22:18:45Z"
+            }
+          ],
+          "number": 87
+        },
+        {
+          "id": "104591476591",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35031503128/job/104591476591",
+          "at": "2026-09-15T22:36:03.0987240Z",
+          "commits": [
+            {
+              "sha": "b12b3e9bb464c0b23199e9625e86a838d60ebb21",
+              "at": "2026-09-15T22:32:49Z"
+            }
+          ],
+          "number": 88
+        },
+        {
+          "id": "104596576341",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35033130440/job/104596576341",
+          "at": "2026-09-15T22:56:10.9433259Z",
+          "commits": [
+            {
+              "sha": "8497a29f92edf3ce1cb5a7ecbc2bc48c61660a75",
+              "at": "2026-09-15T22:53:12Z"
+            }
+          ],
+          "number": 89
+        },
+        {
+          "id": "104599912493",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35034218825/job/104599912493",
+          "at": "2026-09-15T23:09:50.7308819Z",
+          "commits": [
+            {
+              "sha": "44aa7f6c37c46fdc1b8f850160af1fcb1ef97454",
+              "at": "2026-09-15T23:07:17Z"
+            }
+          ],
+          "number": 90
+        },
+        {
+          "id": "104688220771",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35063066611/job/104688220771",
+          "at": "2026-09-16T06:22:21.9277580Z",
+          "commits": [
+            {
+              "sha": "b3bd91e4315980aa739db3ccd75078b28f919340",
+              "at": "2026-09-16T06:17:38Z"
+            }
+          ],
+          "number": 92
+        },
+        {
+          "id": "104755252131",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35084104877/job/104755252131",
+          "at": "2026-09-16T10:19:10.0334275Z",
+          "commits": [
+            {
+              "sha": "cf211220f0cda898c1f1705d7ef0a2805e533ffc",
+              "at": "2026-09-16T10:16:39Z"
+            }
+          ],
+          "number": 94
+        },
+        {
+          "id": "104852166410",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35113091290/job/104852166410",
+          "at": "2026-09-16T15:09:28.7856781Z",
+          "commits": [
+            {
+              "sha": "b67cea460b9ea2f7b9e77963fab7f0be96cd0ddb",
+              "at": "2026-09-16T15:06:31Z"
+            }
+          ],
+          "number": 95
+        },
+        {
+          "id": "104853391574",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35113436178/job/104853391574",
+          "at": "2026-09-16T15:12:04.7707856Z",
+          "commits": [
+            {
+              "sha": "4a618c45afa16e321f0bc09d8e131dd197eec8c2",
+              "at": "2026-09-16T15:09:34Z"
+            }
+          ],
+          "number": 96
+        },
+        {
+          "id": "104856771796",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35114339282/job/104856771796",
+          "at": "2026-09-16T15:20:55.0466478Z",
+          "commits": [
+            {
+              "sha": "715181f2f8081ae71b89d7f1287b5ceb1278ed8e",
+              "at": "2026-09-16T15:17:33Z"
+            }
+          ],
+          "number": 97
+        },
+        {
+          "id": "104858327014",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35114872848/job/104858327014",
+          "at": "2026-09-16T15:24:52.4501119Z",
+          "commits": [
+            {
+              "sha": "1d91d18de177f6433477fe3feeed62f0d681ce3d",
+              "at": "2026-09-16T15:22:14Z"
+            }
+          ],
+          "number": 98
+        },
+        {
+          "id": "104860293950",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35115428362/job/104860293950",
+          "at": "2026-09-16T15:29:53.7729143Z",
+          "commits": [
+            {
+              "sha": "787a9883d534ccb63912a8c5fe1877dafaf31bb7",
+              "at": "2026-09-16T15:27:06Z"
+            }
+          ],
+          "number": 99
+        },
+        {
+          "id": "104864327437",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35116637202/job/104864327437",
+          "at": "2026-09-16T15:40:25.1202615Z",
+          "commits": [
+            {
+              "sha": "968757b378095887338d0a4244b4ace953f00bed",
+              "at": "2026-09-16T15:37:50Z"
+            }
+          ],
+          "number": 100
+        },
+        {
+          "id": "104913504248",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35131319492/job/104913504248",
+          "at": "2026-09-16T17:59:52.8156249Z",
+          "commits": [
+            {
+              "sha": "10587387f54b6a682ec6a6141574444b42c17b98",
+              "at": "2026-09-16T17:56:53Z"
+            }
+          ],
+          "number": 101
+        },
+        {
+          "id": "104916959871",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35132309068/job/104916959871",
+          "at": "2026-09-16T18:09:42.2230570Z",
+          "commits": [
+            {
+              "sha": "6c9b188a34d5dbc854e4cbc6ece6682bc1d2ca4d",
+              "at": "2026-09-16T18:06:16Z"
+            }
+          ],
+          "number": 102
+        },
+        {
+          "id": "104948780769",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35141927112/job/104948780769",
+          "at": "2026-09-16T19:42:10.3748410Z",
+          "commits": [
+            {
+              "sha": "002aba9f6b2de8c68aa6bc938ef997a3303f828b",
+              "at": "2026-09-16T19:39:58Z"
+            }
+          ],
+          "number": 103
+        },
+        {
+          "id": "105100737594",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35190040455/job/105100737594",
+          "at": "2026-09-17T06:31:31.1206916Z",
+          "commits": [
+            {
+              "sha": "4337123a0580bbfebaec399d6bd353f6465672b4",
+              "at": "2026-09-17T06:29:18Z"
+            }
+          ],
+          "number": 104
+        },
+        {
+          "id": "105112329723",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35193705322/job/105112329723",
+          "at": "2026-09-17T07:18:45.7586582Z",
+          "commits": [
+            {
+              "sha": "8fd9b19d1465534492752147e0e6abd87a78caa1",
+              "at": "2026-09-17T07:16:15Z"
+            }
+          ],
+          "number": 105
+        },
+        {
+          "id": "105668503990",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35365731358/job/105668503990",
+          "at": "2026-09-18T16:02:35.1441403Z",
+          "commits": [
+            {
+              "sha": "76ce90adb57970a99c550800131054f094e9d787",
+              "at": "2026-09-18T15:59:15Z"
+            }
+          ],
+          "number": 106
+        },
+        {
+          "id": "105689259760",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35372265876/job/105689259760",
+          "at": "2026-09-18T17:07:41.1160281Z",
+          "commits": [
+            {
+              "sha": "0d47342385517ef36877091cf98660d446995304",
+              "at": "2026-09-18T17:05:15Z"
+            }
+          ],
+          "number": 107
+        },
+        {
+          "id": "105704855938",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35377121359/job/105704855938",
+          "at": "2026-09-18T17:57:58.7830203Z",
+          "commits": [
+            {
+              "sha": "6ca9ba45cb70a40362b5040838dccb52ccaf22a0",
+              "at": "2026-09-18T17:54:54Z"
+            }
+          ],
+          "number": 109
+        },
+        {
+          "id": "105724330459",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35383136923/job/105724330459",
+          "at": "2026-09-18T18:59:28.6552352Z",
+          "commits": [
+            {
+              "sha": "ac160b6119cf77f021bbe16c4ea1b6ecf6b42162",
+              "at": "2026-09-18T18:56:55Z"
+            }
+          ],
+          "number": 110
+        },
+        {
+          "id": "105729196381",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35384631983/job/105729196381",
+          "at": "2026-09-18T19:15:25.0775352Z",
+          "commits": [
+            {
+              "sha": "1c354e85ba99547596d12229ecdd6c31748cdf59",
+              "at": "2026-09-18T19:12:28Z"
+            }
+          ],
+          "number": 112
+        },
+        {
+          "id": "105730796369",
+          "url": "https://github.com/amazing-source/testhunch/actions/runs/35385122451/job/105730796369",
+          "at": "2026-09-18T19:20:46.8979932Z",
+          "commits": [
+            {
+              "sha": "25ee859b06d2f77a02ce19b11e5f2c1ef004fa56",
+              "at": "2026-09-18T19:17:37Z"
+            }
+          ],
+          "number": 113
+        }
+      ],
+      "productionWindow": {
+        "start": "2026-09-16",
+        "end": "2026-09-18"
+      },
+      "productionNote": "Échantillon du 16 au 18 septembre 2026, heure de Paris. Les jobs « Deploy main to the server » réussis attestent la livraison. Le délai relie le commit de fusion déployé à la dernière ligne du job, une approximation de la fin de livraison. Les déploiements annulés, ignorés ou introuvables sont exclus."
+    }
+  ]
+}

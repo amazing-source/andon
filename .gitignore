@@ -1,0 +1,14 @@
+dist/
+.openai/
+.gh-local/
+node_modules/
+.env*
+andon.config.json
+data/*
+!data/snapshot.json
+!data/edition.json
+!data/github.json
+!data/registrations.json
+!data/LICENSE.source.txt
+*.tmp
+*.zip

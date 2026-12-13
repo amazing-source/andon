@@ -1,0 +1,184 @@
+const archive=JSON.parse(document.getElementById('contest').textContent);
+const baseline=ranking(archive.edition,archive.github);
+const competitionView={rows:baseline,goals:{...challengeDefaults},query:'',scope:'all',tab:'ranking'};
+const fileProof=key=>'https://github.com/'+archive.source.repository+'/blob/'+archive.source.ref+'/'+(archive.source.files[key]||key);
+const checkProof=(t,c)=>'https://github.com/'+t.repo+'/runs/'+c.id;
+const sourcePull=(t,p)=>'https://github.com/'+t.repo+'/pull/'+p.number;
+const scoreText=t=>number(t.score.low,2)+(t.score.missing.length?' – '+number(t.score.high,2):'');
+const scopeNames={all:'Tous les dépôts',eligible:'Éligibles à la source',complete:'Résultats complets',partial:'Preuves manquantes',recovered:'Avec reprise sur PR',blind:'Reprises et résilience nulle',red:'Dernier SHA rouge'};
+const uncounted=t=>t.published.resilience===0?t.pr.restored.filter(x=>x.merged).length:0;
+const boardTabs={ranking:'Classement',recovery:'Fusions et reprises',work:'Changements',compare:'Comparaison des barèmes'};
+const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').toLowerCase();
+function challenge() {
+  const {rows,goals,tab,query,scope}=competitionView;
+  const sum=f=>rows.reduce((n,t)=>n+f(t),0);
+  const completed=rows.filter(t=>!t.score.missing.length).length;
+  const hero=rows.find(t=>t.repo==='amazing-source/nuit-de-l-info');
+  return `<div class="kpis">
+    ${card('Dépôts étudiés',rows.length,`${sum(t=>t.aliases.length)} inscriptions · ${sum(t=>t.aliases.filter(x=>x.rank).length)} lignes publiées`,'users','rules','blue')}
+    ${card('Barèmes complets',completed+' / '+rows.length,`${rows.length-completed} fourchettes à vérifier`,'quality','scope:partial')}
+    ${card('Fusions observées',number(sum(t=>t.pr.evaluated),0),`sur ${number(sum(t=>t.pr.merged),0)} PR fusionnées · SHA vérifié`,'changes','ctab:recovery','purple')}
+    ${card('Retours au vert',sum(t=>t.pr.restored.length),`${sum(t=>t.pr.onTime)} en ${goals.minutes} min ou moins sur PR`,'incidents','scope:recovered','amber')}
+  </div>
+  <div class="case-note">${icon('incidents',22)}<div><strong>${sum(uncounted)} retours au vert avant fusion chez ${rows.filter(uncounted).length} équipes à zéro en résilience</strong>
+    <p>La ${tiny('PR #89','detail:'+hero.id+':recovery')} en est un exemple. Sa couverture du nouveau code passe de 63,5 % à 81,2 % au commit suivant.</p></div>
+    ${action('Examiner ces équipes','scope:blind','right')}</div>
+  <section class="panel board">
+    <div class="board-tabs">${Object.entries(boardTabs).map(([k,label])=>`<button data-action="ctab:${k}" aria-pressed="${tab===k}">${label}</button>`).join('')}</div>
+    <div class="filters"><label class="search">${icon('search',16)}<input type="search" id="teamSearch" placeholder="Rechercher une équipe ou un dépôt" aria-label="Équipe ou dépôt" value="${esc(query)}"></label>
+      <label class="select"><select id="scope" aria-label="Filtrer les résultats">${Object.entries(scopeNames).map(([v,label])=>`<option value="${v}" ${scope===v?'selected':''}>${label}</option>`).join('')}</select>${icon('down',14)}</label>
+      ${tiny(`Cibles · ${goals.coverage} % · ${goals.quality}/60 · ${goals.minutes} min · PR ${goals.prWeight} pts`,'rules')}
+      ${tiny('Effacer les filtres','clearBoard')}</div>
+    ${goals.prWeight?`<div class="table-hint">Simulation en cours · ${100-goals.prWeight} % du barème de base + ${goals.prWeight} points de protection sur PR. Les colonnes Livré et Suivi sont affichées avant pondération. ${tiny('Réinitialiser','resetRules')}</div>`:''}
+    <div id="boardResults">${competitionTable()}</div>
+  </section>
+  <p class="contest-foot">Fenêtre du 3 décembre à 12 h au 4 décembre à 8 h, heure de Paris. Les résultats techniques sont indépendants du jury.
+    ${link(fileProof('board'),'Classement source')} · ${link(fileProof('scan'),'Relevés du 11 décembre')} · ${tiny('Comprendre les calculs','rules')}</p>`;
+}
+function filteredTeams() {
+  const {rows,scope,query}=competitionView;
+  return rows.filter(t=>({all:true,complete:!t.score.missing.length,eligible:t.published.eligible,partial:!!t.score.missing.length,
+    recovered:t.pr.restored.length>0,blind:uncounted(t)>0,red:t.pr.redAtMerge>0})[scope] &&
+    fold([t.repo,...t.aliases.flatMap(a=>[a.team,a.repo])].join(' ')).includes(fold(query.trim())));
+}
+function spark(t) {
+  const {quality}=competitionView.goals;
+  const width=Math.max(1,t.points.length)*5;
+  return `<svg class="quality-trace" viewBox="0 0 ${width} 32" preserveAspectRatio="none" role="img" aria-label="${t.score.achieved} sur ${t.points.length} relevés à la cible">${t.points.map((x,i)=>{
+    const height=Math.max(1,x.quality/2);
+    return `<rect x="${i*5}" y="${31-height}" width="4" height="${height}" rx="0.8" fill="${x.quality>=quality?'#11967d':'#d99a37'}"><title>${when(x.at)} · ${number(x.quality,2)}/60</title></rect>`;
+  }).join('')}</svg>`;
+}
+function competitionTable(){
+  const {tab}=competitionView, list=filteredTeams();
+  const defs={
+    ranking:['Points / 100','Livré / 60','Suivi / 40','Qualité dans la nuit','Rang source'],
+    recovery:['SHA évalués','Protection','Rouges finaux','Reprises','Avant fusion','Dans le délai','Médiane'],
+    work:['Fusions','Fonctions','Correctifs','Entretien','Docs','À qualifier','Cycle médian'],
+    compare:['Andon','Rang par défaut','Source v2','Score v2','Rescan','Score rescan','Éligible v2']
+  };
+  const hints={
+    ranking:'Classement par points documentés. Un intervalle indique des données manquantes. Chaque barre représente un relevé de qualité publié, en vert si la cible est atteinte.',
+    work:'Types suggérés à partir des titres et étiquettes des PR fusionnées. Le cycle va de l’ouverture à la fusion. Aucun point de volume.',
+    recovery:'La protection porte sur le dernier SHA des PR fusionnées et évaluables. Les reprises incluent aussi les PR non fusionnées. Pas de bonus au nombre de rouges.',
+    compare:'Les rangs v2 et du rescannage reprennent chaque liste publiée, doublons compris. Le rang par défaut permet de comparer votre simulation à Andon.'
+  };
+  const body=list.map(t=>{
+    const {pr,published:v,score:s}=t, c=pr.counts;
+    const cols={
+      ranking:[`<strong>${scoreText(t)}</strong><div class="score-meter"><i style="width:${s.low}%"></i><b style="width:${round2(s.high-s.low)}%"></b></div>`,number(s.delivery,2),number(s.history,2),spark(t),'#'+v.rank],
+      recovery:[pr.evaluated+' / '+pr.merged,pct(pr.protection),pr.evaluated?pr.redAtMerge:'—',pr.restored.length+' / '+pr.incidents.length,pr.restored.filter(x=>x.merged).length,pr.restored.length?pr.onTime:'—',duration(pr.median)],
+      work:[pr.merged,c.feature,c.fix,c.maintenance,c.docs,c.unknown,duration(pr.cycle)],
+      compare:[scoreText(t),'#'+baseline.find(x=>x.id===t.id).rank,'#'+v.rank,number(v.score,2),v.replayRank?'#'+v.replayRank:'—',number(v.replayScore,2),yesNo(v.eligible)]
+    }[tab];
+    return `<tr><td class="position">${t.rank}</td><td class="team-name">${tiny(esc(t.team),'detail:'+t.id+':'+tab)}<small>${esc(t.repo)}</small></td>${cols.map(c=>`<td>${c}</td>`).join('')}</tr>`;
+  });
+  return `<div class="table-hint"><b aria-live="polite">${list.length} / ${competitionView.rows.length}</b> ${hints[tab]}</div>${list.length?table(['Rang','Équipe',...defs[tab]],body):empty('Aucun dépôt ne correspond aux filtres.')}`;
+}
+function showRules(){
+  const {goals}=competitionView;
+  dialog('Barème et simulation',`<p>Chaque dépôt compte une fois, par identifiant GitHub. Les alias et les rangs publiés restent consultables. La simulation s’applique aux 57 dépôts, sans modifier les sources.</p>
+    <form id="challengeForm">${[['coverage','Couverture visée (%)',100],['quality','Qualité v2 visée (sur 60)',60],['minutes','Délai de reprise sur PR (min)',1440]].map(([k,label,max])=>
+      `<label class="goal-field">${label}<input type="number" name="${k}" required min="1" max="${max}" step="1" value="${goals[k]}"></label>`).join('')}
+    <label class="goal-field">Poids de la protection sur PR (points)<input type="number" name="prWeight" min="0" max="100" step="1" value="${goals.prWeight}" required></label>
+    <div class="actions">${action('Réinitialiser','resetRules')}${action('Essayer 20 pts sur PR','tryPR')}<button class="button primary">Recalculer</button></div></form>
+    <h3>60 points à la livraison</h3>
+    <p>Gate final validé et couverture valent chacun 15 points. Maintenabilité et sécurité valent chacune 10 points (A, B, C, D ou E donnent 10, 6, 3, 0 ou 0). Trivy sans alerte haute ou critique et tests réussis valent chacun 5 points. La couverture progresse linéairement jusqu’à la cible.</p>
+    <h3>40 points dans le temps</h3>
+    <p>20 points multiplient la part des relevés v2 à la cible de qualité. Les 20 autres multiplient la moyenne des taux d’atteinte de la couverture, plafonnés à 100 % et calculés sur la médiane de chaque heure documentée. Il faut deux relevés ou deux heures pour chaque série respective.</p>
+    <h3>Lire un intervalle</h3><p>La borne basse additionne les points documentés. La borne haute inclut le maximum des composantes indisponibles. Un zéro du gate publié peut aussi provenir d’un appel Sonar indisponible. Le rang se fonde sur la borne basse, ex æquo au centième. Les rangs possibles reflètent uniquement les composantes manquantes.</p>
+    <h3>Protection avant fusion · indicateur distinct</h3>
+    <p>Un dernier SHA vert vaut 100 %, ou 50 % si une reprise observée dépasse le délai. Un dernier SHA rouge vaut 0 %. Seuls les contrôles du dernier SHA observés avant fusion et sans contrôle contradictoire plus récent entrent dans la moyenne. Les PR sans preuve restent dans le dénominateur de couverture des observations.</p>
+    <p>Par défaut, le poids des PR vaut zéro pour comparer aussi les projets sans PR. Avec un poids de 20 points, Andon retient 80 % du score de base et attribue 20 points proportionnellement à la protection sur toutes les fusions. Chaque fusion sans preuve élargit la fourchette. En l’absence de fusion, les 20 points restent indéterminés.</p>
+    <h3>Sources figées</h3><p>${['board','history','scan','replay'].map((key,i)=>link(fileProof(key),['Classement v2','Historique','Mesures par commit','Rescannage'][i])).join(' · ')}</p>`);
+}
+function applyThresholds(values) {
+  const view=competitionView;
+  view.goals=Object.fromEntries(Object.entries(values).map(([k,v])=>[k,Number(v)]));
+  view.rows=ranking(archive.edition,archive.github,view.goals);
+  modal.close();render();notify('Résultats recalculés pour tous les dépôts.');
+}
+function checkLabel(t,c) {
+  return link(checkProof(t,c),clock(c.at)+(Number.isFinite(c.coverage)?' · '+pct(c.coverage):''));
+}
+function recoveryDetails(t) {
+  const {pr}=t;
+  const rows=pr.incidents.map(i=>`<tr><td>${link(sourcePull(t,i),'#'+i.number)}</td><td>${checkLabel(t,i.red)}</td><td>${i.green?checkLabel(t,i.green):'Non observé'}</td>
+    <td>${duration(i.duration)}</td><td>${i.same?'Même SHA':yesNo(i.next)}</td><td>${i.merged?clock(i.merged):'—'}</td></tr>`);
+  return `<h3>Réaction avant fusion ou clôture</h3>
+    <p>${pr.restored.length} retour(s) au vert sur ${pr.incidents.length} épisode(s) observé(s), dont ${pr.onTime} dans le délai de ${competitionView.goals.minutes} min et ${pr.next} au commit suivant. Médiane des reprises · ${duration(pr.median)}.</p>
+    ${rows.length?table(['PR','Premier rouge','Vert','Délai','Parent direct','Fusion'],rows):empty('Aucun épisode rouge observé dans les contrôles collectés.')}
+    <p class="contest-foot">Horaires GitHub à Paris. Les pourcentages concernent le nouveau code. Ouvrir une heure pour retrouver le contrôle Sonar. Les rouges consécutifs sur une même PR forment un seul épisode.</p>
+    <p>Protection · ${pct(pr.protection)} sur ${pr.evaluated} / ${pr.merged} fusions. ${pr.redAtMerge} dernier(s) SHA au rouge. Couverture des observations · ${pct(pr.observed)}.</p>
+    ${t.repo==='amazing-source/nuit-de-l-info'&&data.projects.some(p=>p.repo===t.repo)?`<div class="actions">${action('Examiner les journaux du scanner','inspectLocal:'+t.id,'incidents')}</div>`:''}`;
+}
+function scoreDetails(t) {
+  const {score:s,final:f,points}=t;
+  const measures={gate:f.gate==='pass'?'Validé':'0 publié · verdict indéterminé',
+    maintainability:f.maintainability,security:f.security,coverage:pct(f.coverage),
+    supply:`${number(f.critical)} critique(s) · ${number(f.high)} élevée(s)`,
+    tests:({passed:'Réussis',failed:'En échec',not_found:'Non détectés',unavailable:'Indisponibles'})[f.tests],
+    quality:`${s.achieved} / ${points.length} relevés à la cible`,sustained:`${t.series.length} SHA · ${s.hours.length} heures`};
+  return `<h3>Décomposition du score · ${scoreText(t)} / 100</h3><p>Dernière publication le ${when(f.at)}. Rang possible de ${t.best} à ${t.worst} selon les données manquantes des dépôts.</p>
+    ${s.simulation?`<div class="result">${100-s.simulation.weight} % du barème de base (${number(s.simulation.baseLow,2)} à ${number(s.simulation.baseHigh,2)}) + ${number(s.simulation.low,2)} à ${number(s.simulation.high,2)} points de protection sur ${s.simulation.weight}. ${t.pr.merged-t.pr.evaluated} fusion(s) sans verdict exploitable.</div>`:''}
+    ${table(['Critère','Mesure','Points','Maximum'],s.components.map(m=>`<tr><td>${m.label}</td><td>${esc(measures[m.key]??'—')}</td><td>${m.value==null?tag('Indéterminé'):number(m.value,2)}</td><td>${m.max}</td></tr>`))}
+    <h3>Qualité publiée pendant la nuit</h3><div class="detail-trace">${spark(t)}</div>
+    <p>${number(points[0]?.quality,2)} → ${number(points.at(-1)?.quality,2)} sur 60. Une barre par relevé, sans interpolation. L’instantané final du jury peut être postérieur à la clôture.</p>
+    <details><summary>${points.length} relevés de qualité · ${link(fileProof('history'),'Historique v2')}</summary>
+      ${table(['Heure','Qualité / 60'],points.map(x=>`<tr><td>${when(x.at)}</td><td>${number(x.quality,2)}</td></tr>`))}</details>
+    <details><summary>${t.series.length} mesures de couverture pour ${t.slots} créneaux · ${link(fileProof('scan'),'Rescannage')}</summary>
+      <p>Les heures sont celles des commits. Une analyse recopiée peut décrire plusieurs commits. Le délai de reprise est mesuré séparément sur les contrôles GitHub.</p>
+      ${s.hours.length?table(['Heure de Paris','SHA distincts','Couverture médiane'],s.hours.map(x=>`<tr><td>${when(x.hour*3600000)}</td><td>${x.count}</td><td>${pct(x.median)}</td></tr>`)):''}
+      ${table(['Horodatage','Commit','Couverture','Ratio de dette'],t.series.map(x=>`<tr><td>${when(x.at)}</td><td>${link('https://github.com/'+t.repo+'/commit/'+x.sha,x.sha.slice(0,8))}</td><td>${pct(x.coverage)}</td><td>${pct(x.debt)}</td></tr>`))}</details>`;
+}
+function changeDetails(t,open) {
+  const {pr}=t;
+  return `<h3>Changements et contrôles Sonar</h3>
+    <p>${pr.merged} fusions · cycle médian ${duration(pr.cycle)}. ${Object.entries(pr.counts).map(([k,n])=>kinds[k]+' · '+n).join(' / ')}.</p>
+    <details ${open?'open':''}><summary>${pr.pulls.length} PR et ${pr.events} contrôles retenus</summary>
+    ${table(['PR','Type suggéré','Ouverture','Fusion','Contrôles avant clôture'],pr.pulls.map(p=>`<tr><td>${link(sourcePull(t,p),'#'+p.number)}</td><td>${kinds[p.type]}<small>${p.basis==='label'?'Étiquette':p.basis==='title'?'Titre':'À qualifier'}</small></td>
+    <td>${when(p.created)}</td><td>${p.merged?when(p.merged):'—'}</td>
+    <td>${p.checks.map(c=>`<div>${gateTag(c.gate)} ${checkLabel(t,c)}</div>`).join('')||'—'}</td></tr>`))}</details>`;
+}
+function showContestTeam(t,tab){
+  const sections=[scoreDetails(t),recoveryDetails(t),changeDetails(t,tab==='work')];
+  if(tab==='recovery')sections.unshift(sections.splice(1,1)[0]);
+  if(tab==='work')sections.unshift(sections.pop());
+  dialog(t.team,`<p>${link('https://github.com/'+t.repo,t.repo)} · #${t.rank} Andon · ${scoreText(t)} / 100 · #${t.published.rank} à la source</p>
+    <div class="result ${t.score.missing.length?'':'positive'}"><strong>À examiner</strong><p>${esc(priority(t,competitionView.goals))}</p></div>
+    ${sections.join('')}
+    <h3>Inscriptions et résultats source</h3>
+    <p>Identifiant GitHub ${t.id} · résilience publiée ${number(t.published.resilience,2)}/10 · ${link(fileProof('board'),'Classement v2')} · ${link(fileProof('replay'),'Rescannage')}</p>
+    ${table(['Inscription','Rang v2','Score','Éligible','Rang rescan','Score'],t.aliases.map(a=>`<tr><td>${link(fileProof(a.path),a.team)}</td><td>${number(a.rank)}</td><td>${number(a.score,2)}</td><td>${yesNo(a.eligible)}</td><td>${number(a.replayRank)}</td><td>${number(a.replayScore,2)}</td></tr>`))}`,true);
+}
+function contestAction(cmd,arg,tab) {
+  const v=competitionView;
+  switch(cmd){
+    case 'rules':showRules();return true;
+    case 'tryPR':element('challengeForm').elements.prWeight.value=20;element('challengeForm').requestSubmit();return true;
+    case 'resetRules':applyThresholds(challengeDefaults);return true;
+    case 'detail':showContestTeam(v.rows.find(x=>x.id===Number(arg)),tab);return true;
+    case 'inspectLocal':modal.close();handle('repo:'+v.rows.find(x=>x.id===Number(arg)).repo);navigate('incidents');return true;
+    case 'challengeCSV':{
+      const out=scoreRows(filteredTeams(),v.goals);
+      if(!out.length)notify('Aucun dépôt à exporter.');
+      else csv([Object.keys(out[0]),...out.map(r=>Object.values(r))],'andon-toyota-2026.csv');
+      return true;
+    }
+    case 'clearBoard':v.scope='all';v.query='';break;
+    case 'scope':v.scope=arg;v.query='';v.tab=['blind','recovered','red'].includes(arg)?'recovery':'ranking';break;
+    case 'ctab':v.tab=arg;break;
+    default:return false;
+  }
+  render();return true;
+}
+document.addEventListener('input',e=>{
+  if(e.target.id!=='teamSearch')return;
+  competitionView.query=e.target.value;
+  element('boardResults').innerHTML=competitionTable();
+});
+document.addEventListener('change',e=>{
+  if(e.target.id!=='scope')return;
+  competitionView.scope=e.target.value;
+  element('boardResults').innerHTML=competitionTable();
+});

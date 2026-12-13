@@ -1,0 +1,11 @@
+scrape_configs:
+  - job_name: andon
+    scrape_interval: 5m
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["127.0.0.1:4188"]
+  - job_name: andon-toyota-2026
+    scrape_interval: 1h
+    metrics_path: /metrics/challenge
+    static_configs:
+      - targets: ["127.0.0.1:4188"]

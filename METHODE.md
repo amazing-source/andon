@@ -1,0 +1,96 @@
+# Méthode de calcul et contrôle des preuves
+
+## Question posée
+
+Quelles équipes ont maintenu une qualité observable pendant la nuit, et comment réagissent-elles quand un écart apparaît avant fusion ? Le classement est une expérience de comparaison. Il ne distribue aucun prix. La valeur fonctionnelle, la satisfaction des utilisateurs, la difficulté du périmètre et les décisions du jury restent hors champ.
+
+## Provenance
+
+L’édition est figée sur [Haingue/nuitdelinfo2026 au commit e78164c](https://github.com/Haingue/nuitdelinfo2026/tree/e78164c444acbd69ed3d039aea1d6189e623584e). La fenêtre s’étend du **3 décembre 2026 à 12 h au 4 décembre à 8 h**, heure de Paris. Les horodatages des fichiers normalisés conservent leur décalage d’origine.
+
+| Fichier public épinglé | Usage dans Andon |
+|---|---|
+| [Inscriptions](https://github.com/Haingue/nuitdelinfo2026/tree/e78164c444acbd69ed3d039aea1d6189e623584e/teams) | 62 fichiers, nom, dépôt et chemin de preuve. |
+| [Classement publié](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/leaderboard.json) | 61 lignes, rangs et scores d’origine, éligibilité et dernière évaluation publiée. Certaines publications de clôture sont postérieures à 8 h. Cette photographie reste séparée des séries temporelles. |
+| [Historique v2](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/scores-history.json) | 1 253 relevés du sous-total qualité sur 60 retenus dans la fenêtre. Un zéro publié est un sous-total observé, sans conclusion sur le statut du gate. |
+| [Rescannage du 11 décembre](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json) | 1 423 relevés de couverture disponibles après filtrage, dédoublonnage et sélection des dossiers. |
+| [Classement du rescannage](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-leaderboard-20261211T143636Z.json) | Comparaison des versions, sans remplacer la photographie de clôture. |
+
+Le [registre](data/registrations.json) est rapproché du champ `details.identity.repo_id` du classement. L’identifiant stable regroupe les transferts, les anciennes adresses et les variantes typographiques. Les cinq regroupements concernent 1 of 1’s, 4bits, Friteuse à RAM, Le plus beau maçon de France… et Les Spectres d’Hadès. Le départage retient le dossier publié avec le plus de mesures finales renseignées, puis le plus de couvertures par SHA, puis le plus de relevés v2, puis le premier chemin d’inscription par ordre lexical. Le score n’intervient jamais. Les rangs de toutes les variantes sont consultables sur la fiche. 35 dépôts distincts restent marqués éligibles dans la source, sur 37 lignes éligibles.
+
+Les noms actuels des dépôts sont ceux de GitHub lors de l’extraction du 13 décembre 2026. Chaque inscription, même absente du tableau de clôture, reste rattachée au résultat de son dépôt. Le décompte des équipes repose sur l’hypothèse d’une équipe par dépôt.
+
+## Comparer deux systèmes de mesure
+
+Le [règlement](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/README.md) et le [script disponible](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/scoring/scoring.py) évoluent. La version du script au commit épinglé diffère de la version 2 identifiée dans l’historique. On ne peut pas attribuer rétrospectivement chaque point à cette version du code.
+
+- Un workflow GitHub peut se terminer avec succès malgré un gate rouge. Les statuts techniques des workflows Toyota ne suffisent donc pas à reconstruire les reprises sur PR.
+- Dans les 2 345 créneaux bruts du [rescannage](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/quality_factory/rescan.py), 169 portent un gate marqué connu et aucun ne donne les 20 points d’un vert. Aucun n’a de mesure de chaîne logicielle marquée connue. Andon exclut ces gates historiques de la reconstruction des épisodes.
+- Le bonus de cinq points repose sur la durée des rouges dans le règlement. L’absence de rouge détecté et l’absence de rouge de plus de trente minutes sont deux conditions différentes. Le bonus de trois points nécessite une relation de révision. La preuve de filiation est disponible pour certains cas. Ni les trous de collecte ni le périmètre de la règle ne permettent d’attribuer automatiquement des bonus officiels.
+- Une équipe déjà au niveau cible peut n’avoir aucune pente ascendante. Andon valorise le maintien du niveau. Le volume de commits, les lignes de code, les horaires de travail et le nombre de problèmes créés n'apportent aucun point.
+
+## Barème commun, version 1
+
+Les poids sont un choix d’analyse explicite, modifiable dans le code. Les cibles et le poids des PR sont modifiables dans l’interface. Aucun poids n’a été appris sur le classement.
+
+| Dimension | Maximum | Calcul |
+|---|---:|---|
+| Validation finale | 15 | Validation publiée à 20 points. Le code source peut aussi renvoyer faux lorsque l’API ne répond pas. Un zéro sans verdict explicite reste donc indéterminé. |
+| Maintenabilité | 10 | A → 10, B → 6, C → 3, D ou E → 0. |
+| Sécurité | 10 | Même règle. |
+| Couverture finale | 15 | 15 × min(1, couverture globale / cible). Cible initiale de 80 %. |
+| Dépendances | 5 | Trivy rapporte zéro critique et zéro alerte élevée. Une valeur négative reste inconnue. Une alerte positive suffit pour perdre les points. |
+| Tests | 5 | Réussite démontrée. Un échec vaut zéro, une suite non détectée ou indisponible reste inconnue. |
+| Qualité maintenue | 20 | Part des observations publiées dont la qualité atteint 54/60, multipliée par 20. Deux observations au minimum. |
+| Couverture au cours de la nuit | 20 | Pour chaque heure civile documentée, calculer la médiane des couvertures des SHA distincts, diviser par la cible et plafonner à 1. Multiplier la moyenne des heures par 20. Deux heures au minimum. |
+
+**Pourquoi ces trois dimensions ?** La livraison répond à la question de l’état final. Les relevés v2 montrent si la cible est atteinte assez tôt et tenue. La couverture horaire renseigne la mise en place progressive des tests, même lorsque le sous-total v2 est déjà plafonné. La couverture intervient donc à plusieurs endroits. Cette corrélation est assumée et mérite une analyse de sensibilité. La couverture ne prouve ni la qualité des assertions ni la pertinence des parcours testés.
+
+La série du rescannage est un échantillonnage rétrospectif. Seuls les points à couverture numérique dont `analysis_sha` égale `sha` sont retenus, une fois par SHA. Les dates de commit déterminent l’ordre, les créneaux de sélection pouvant être décalés. La correspondance stockée par la source ne garantit pas une nouvelle analyse indépendante pour chaque SHA. Aucun point manquant n’est interpolé. Chaque heure renseignée compte autant, quelle que soit la fréquence des commits. Ce choix réduit le poids des rafales et laisse une incertitude sur les heures non observées. Les taux décrivent les observations, pas la fraction exacte des vingt heures passée au vert.
+
+La borne basse additionne les points démontrés. La borne haute ajoute le maximum de chaque composante indisponible. Les composantes disponibles sont additionnées avant arrondi à deux décimales. Le rang de preuve vaut un plus le nombre de bornes basses strictement supérieures. Le meilleur rang compte les autres bornes basses au-dessus de la borne haute du dépôt. Le pire compte les autres bornes hautes au-dessus de sa borne basse. Les ex æquo restent ex æquo. Ces bornes couvrent les critères manquants, sans valeur d’intervalle de confiance statistique. Un classement par borne basse favorise la traçabilité. Les dépôts incomplets ne doivent pas être comparés au seul rang.
+
+## Réaction avant fusion
+
+Le [relevé GitHub](data/github.json) conserve les PR présentes pendant la fenêtre, toutes branches cibles confondues. Les fusions et clôtures ultérieures sont masquées. Les titres, étiquettes et révisions peuvent avoir changé entre la nuit et la lecture. Les types des 1 686 fusions sont des suggestions par étiquette puis par mots-clés du titre. Le détail brut des titres n’est pas nécessaire à cette projection. Les liens permettent de vérifier chaque proposition.
+
+Les contrôles ont été extraits des SHA de tête des PR et de SHA distincts de workflows `pull_request` de la fenêtre. Pour les PR avec un rouge antérieur retrouvé, l’historique des commits de la PR a complété les contrôles et les parents disponibles. Le relevé retient l’application `sonarqubecloud`, un titre de gate explicite, un identifiant de PR dans l’URL Sonar et un horodatage de fin. Les commentaires réécrits du robot sont exclus du calcul. Les identifiants de contrôle sont dédupliqués. Sur 1 557 contrôles archivés, 1 507 sont retenus entre l’ouverture et la première limite applicable parmi la fusion, la clôture et la fin du défi.
+
+Un épisode commence au premier rouge et se termine au vert suivant observé sur la même PR avant la limite. Des rouges consécutifs gardent la première heure. Une répétition du même SHA peut rétablir un signal sans prouver une correction. Le commit suivant exige un parent unique égal au premier SHA rouge. L’absence de filiation vérifiable reste indéterminée. Plusieurs commits ou un ordre de fin de tâches différent de l’ordre des push peuvent limiter l’interprétation. Les délais observés concernent des contrôles, pas le temps de travail des personnes.
+
+| Observation | Valeur |
+|---|---:|
+| PR inspectées / fusionnées | 1 897 / 1 686 |
+| Fusions avec verdict exploitable du dernier SHA | 1 062 |
+| Dont dernier verdict vert / rouge | 1 050 / 12 |
+| Épisodes sur PR | 113 |
+| Retours observés / sans retour observé | 93 / 20 |
+| Retours en 30 min ou moins | 85 sur 93 |
+| Retours avec parent direct vérifié | 41 sur 93 |
+| Retours suivis d’une fusion | 85 sur 93 |
+| Retours avant fusion chez les neuf équipes à zéro en résilience | 53 |
+
+Les deux résultats à 85 décrivent des sous-ensembles différents. Les 20 épisodes sans retour observé peuvent inclure des PR abandonnées. Un dernier verdict rouge invite à vérifier une fusion, sans établir à lui seul un défaut en production. Les réécritures Git, certains workflows absents, les contrôles expirés et les révisions sans Actions peuvent cacher des événements. Une équipe sans PR peut avoir appliqué d’autres contrôles.
+
+### Variante donnant un poids aux PR
+
+On exige un verdict du dernier SHA de la PR et que ce verdict soit le dernier observé avant fusion. Une validation verte rapporte une unité, ou une demi-unité si au moins une reprise dépasse la cible de délai. Un dernier verdict rouge rapporte zéro. La protection affichée est la moyenne des unités sur les seules fusions évaluables. Son taux d’observation est toujours indiqué. L’absence de rouge visible ne démontre pas un premier passage réussi.
+
+Le barème commun donne zéro poids à ce signal afin d’inclure les flux de travail sans PR. La variante remplace une part `w` des 100 points par ce signal. Pour `M` fusions dont `E` observées et un cumul de crédit `C`, la contribution est comprise entre `w × C / M` et `w × (C + M − E) / M`. Sans fusion, l’intervalle s’étend de 0 à `w`. On ajoute aux deux bornes la borne correspondante du barème de base au centième multipliée par `1 − w/100`. Le scénario fourni prend `w = 20`. Une cible plus stricte peut modifier cette variante sans modifier le barème commun.
+
+### Vérification manuelle sur 1 of 1’s
+
+- Au classement publié, l’équipe est septième avec 94,22 points et zéro en résilience. Le rescannage répertorie les deux graphies du nom. La ligne de référence passe au rang 12 avec 73,27 points.
+- Andon donne 60/60 à la livraison, 20 × 18/27 pour les relevés v2 et 14,58/20 pour les 13 heures de couverture documentées. Le total avant arrondi donne **87,92/100**. Le rang sur preuves est 27, avec une plage de 27 à 30 selon les données manquantes ailleurs.
+- Sur la [PR #89](https://github.com/amazing-source/nuit-de-l-info/pull/89), le [rouge](https://github.com/amazing-source/nuit-de-l-info/runs/144830486522) à 05 h 56 min 07 s et le [vert](https://github.com/amazing-source/nuit-de-l-info/runs/144833261003) à 06 h 03 min 13 s confirment 63,5 % puis 81,2 % de couverture du nouveau code. La fusion suit 29 secondes plus tard. Le journal du scanner mesure 425,175 secondes et les contrôles GitHub 426 secondes. Les horloges restent distinctes.
+- Deux des 72 fusions de la vue du dépôt précèdent midi. Dans la fenêtre du défi, les 26 fusions évaluables sur 70 donnent une protection observée de 100 %. Pour la variante à 20 points, les 44 fusions restantes laissent le score entre 77,76 et 90,34.
+
+## Reproduire et améliorer la collecte
+
+Depuis la racine du dépôt, `node src/report.mjs` reconstruit les quatre fichiers de résultats et la variante à partir des données locales. `node --test` vérifie entre autres le rapprochement des lignes, les deux horloges, les bornes, les seuils et la cohérence du rapport. Ces opérations n’utilisent pas le réseau.
+
+Avec Internet, `node src/audit.mjs` retélécharge les quatre fichiers épinglés et reconstruit la projection à partir du registre local. `node src/audit.mjs --checks` vérifie en plus chaque contrôle archivé par l’API GitHub. Prévoir un `GITHUB_TOKEN` en lecture pour ce volume de requêtes. Les vérifications s’arrêtent sur divergence, suppression ou limite d’API. L’audit porte sur les preuves conservées, sans garantie d’exhaustivité des événements disparus. Le collecteur courant des autres projets est décrit dans le [guide](README.md).
+
+Pour une prochaine édition, archiver dès l’émission un événement par tentative avec dépôt, numéro de PR, SHA, parents, branche, horodatage de verdict, origine, version de règle, statut technique et critères Sonar. Conserver séparément le SHA de fusion, les résultats des tests et les déploiements réellement confirmés. Un événement absent doit déclencher une alerte de collecte avant toute décision de classement.
+
+Le code de calcul est indépendant. Les données dérivées du défi sont attribuées au projet [Haingue/nuitdelinfo2026](https://github.com/Haingue/nuitdelinfo2026). La [licence amont](data/LICENSE.source.txt) est jointe avec les données. Les extraits normalisés retirent les identités de comptes, les empreintes d’inscription et les journaux bruts.
