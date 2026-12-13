@@ -12,6 +12,11 @@ nav .team{margin-bottom:10px}
 .fleet-row .tag{margin-top:5px}
 .fleet-header{padding-block:10px;background:#f8fafb;font-size:.8rem;color:var(--muted);font-weight:600}
 .fleet-mobile{display:none}
+.coverage-trace{display:block;margin:14px 0 20px}
+.coverage-trace svg{display:block;width:100%;height:118px;background:linear-gradient(to bottom,#eef8f5,transparent);border-bottom:1px solid var(--line)}
+.coverage-trace>div{display:flex;justify-content:space-between;gap:8px;font-size:.81rem;color:var(--muted);margin:7px 0}
+.coverage-trace.mini{margin:5px 0}
+.coverage-trace.mini svg{height:33px;max-width:145px;background:none;border:0}
 .fleet-entry:hover,.alert-item:hover{background:#f6fbf9}
 .fleet-entry:focus-visible,.alert-item:focus-visible{outline-offset:-3px}
 .fleet-entry>svg,.alert-item>svg{color:var(--sea)}

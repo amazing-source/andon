@@ -21,6 +21,7 @@ function labelRange(start,end) {
   return a+' – '+dateText(end,true);
 }
 const prUrl = p => 'https://github.com/'+p.repo+'/pull/'+p.number;
+const commitEvidence=(repo,m)=>/^[a-f0-9]{40,64}$/i.test(m.sha)?link('https://github.com/'+repo+'/commit/'+m.sha,m.sha.slice(0,8)):'—';
 const runUrl = (p,c) => 'https://github.com/'+p.repo+'/actions/runs/'+c.id+(c.job?'/job/'+c.job:'');
 function link(url,label) {
   if (!/^https:\/\/[^/]+/i.test(url||'')) return esc(label);
@@ -85,7 +86,7 @@ function shell(body) {
   </aside>
   <div class="frame"><header>
     <button class="icon-btn mobile" data-action="menu" aria-label="Menu">${icon('menu',22)}</button>
-    ${globalView?`<div class="repo">${icon('users',19)}<span>${new Set(data.projects.map(p=>p.team)).size} équipe(s) <span class="owner"> / ${data.projects.length} application(s)</span></span></div>
+    ${globalView?`<div class="repo">${icon('users',19)}<span>${counted(new Set(data.projects.map(p=>p.team)).size,'équipe')} <span class="owner"> / ${counted(data.projects.length,'application')}</span></span></div>
     <div class="toolbar">${action('Sources','go:sources','sources','button dates')}${action('CSV','fleetCSV','export','button primary export')}</div>`:competition?`<div class="repo">${icon('users',19)}<span>Nuit de l’Info <span class="owner"> / 3–4 décembre 2026</span></span></div>
     <div class="toolbar">${action('Barème','rules','settings','button dates')}${action('CSV','challengeCSV','export','button primary export')}</div>`:`
     <button class="repo" data-action="project" title="Changer de dépôt ou d’équipe">${icon('repo',19)}<span>${state.repo?`<span class="owner">${esc(state.repo.split('/')[0])} <em>/</em> </span>`:''}${esc(repoTitle)}</span>${icon('down',15)}</button>
@@ -240,9 +241,21 @@ function quality() {
   const changes=a.mainEpisodes.map(e=>`<p>${esc(e.red.repo)} · ${when(e.red.at)} · ${e.failures.length} verdicts rouges successifs · ${e.green?'Retour au vert en '+duration(e.duration):'Retour au vert non observé'}</p>`).join('');
   const misses=a.main.filter(m=>m.unresolvedPaths>0);
   const warnings=misses.length?`<div class="notice">${icon('info')}<div><strong>Import de couverture à vérifier</strong><p>Le scanner signale des chemins non résolus sur ${misses.length} analyses. Dernier relevé concerné · ${number(misses.at(-1).unresolvedPaths)} chemins. L’impact exact sur la couverture reste inconnu.</p>${link(runUrl(misses.at(-1),misses.at(-1)),'Journal du scanner')}</div></div>`:'';
-  const history=a.measures.length ? table(['Date','Dépôt',...Object.values(measureNames),'Source'],[...a.measures].reverse().map(m=>`<tr><td>${when(m.at)}</td><td>${esc(m.repo)}</td>${Object.keys(measureNames).map(k=>`<td>${formatMeasure(k,m[k])}</td>`).join('')}<td>${link(m.url,'Sonar')}</td></tr>`)) :
+  const readings=a.measures;
+  const api=a.branchLast.filter(x=>x.url).map(x=>`<p>${esc(x.repo)} · ${gateTag(x.gate)} · ${link(x.url,'SonarQube')} · ${when(x.at)}</p>`).join('');
+  const runs=new Map(a.main.map(m=>[m.repo+'@'+m.sha,m]));
+  const compared=readings.filter(m=>m.sha&&m.gate&&runs.get(m.repo+'@'+m.sha)?.gate);
+  const matches=compared.filter(m=>runs.get(m.repo+'@'+m.sha).gate===m.gate);
+  const proof=compared.length?`<p class="note">Sur ${compared.length} analyses rapprochées par commit, ${matches.length} donnent le même état dans l’API Sonar et le journal du scanner. Le statut du workflow GitHub est indiqué séparément.</p>`:'';
+  const history=readings.length ? proof+(selected.length===1?coverageTrace(readings,selected[0].policy?.coverage||policyDefaults.coverage):'')+
+    table(['Date','Dépôt','Commit','API Sonar','Journal','GitHub',...Object.values(measureNames),'Source'],[...readings].reverse().map(m=>{
+      const run=m.sha&&runs.get(m.repo+'@'+m.sha);
+      return `<tr><td>${when(m.at)}</td><td>${esc(m.repo)}</td><td>${commitEvidence(m.repo,m)}</td><td>${m.gate?gateTag(m.gate)+' '+link(m.gateUrl,'API'):'—'}</td>
+        <td>${run?gateTag(run.gate):'—'}</td><td>${run?link(runUrl(run,run),run.result||'Run'):'—'}</td>
+        ${Object.keys(measureNames).map(k=>`<td>${formatMeasure(k,m[k])}</td>`).join('')}<td>${link(m.url,'Sonar')}</td></tr>`;
+    })) :
     empty('Aucune série de mesures globales fournie. L’API SonarQube peut fournir la couverture, la duplication et les problèmes du projet.');
-  return (branchStrip() || panel('Branche principale',empty('Aucun relevé de branche sur ce périmètre.')))+
+  return (api?panel('Verdict SonarQube',api):'')+(branchStrip() || (api?'':panel('Branche principale',empty('Aucun relevé de branche sur ce périmètre.'))))+
     (changes||warnings?panel('Épisodes sur la branche principale',changes+warnings):'')+
     panel('Mesures du projet',history,tiny('Sources','go:sources'))+
     panel('Nouveau code des PR',coverageTable(a.coverage),tiny('Seuils','goals'),'Les valeurs à 0 % sont conservées telles que publiées. Le nombre de lignes à couvrir est inconnu.')+
@@ -300,6 +313,7 @@ function filterRows() {
     && (state.status==='all' || (state.status==='merged' && report.merged.includes(p)) || (state.status==='open' && !p.closed)
       || (state.status==='closed' && p.closed && !p.merged) || (state.status==='failed' && p.verdicts.some(v=>v.gate==='fail')))
     && (state.inspection==='all'||(state.inspection==='tests'&&p.tests?.length)||(state.inspection==='notests'&&p.tests?.length===0)
+      || (state.inspection==='missing'&&report.merged.includes(p)&&!p.verdicts.some(c=>c.sha===p.sha))
       || (state.inspection==='checked'&&p.verdicts.length)||(state.inspection==='unchecked'&&!p.verdicts.length)))
     .filter(p=>(p.title+' #'+p.number+' '+p.repo).toLowerCase().includes(state.search.toLowerCase()))
     .sort((a,b)=>stamp(b.created)-stamp(a.created));
@@ -314,7 +328,7 @@ function changes() {
     <div class="filters"><label class="search">${icon('search',17)}<input id="query" type="search" placeholder="Titre, dépôt, #PR" aria-label="Rechercher une PR" value="${esc(state.search)}"></label>
     ${selectFilter('kind',{all:'Tous les types',...kinds},'Type de changement')}
     ${selectFilter('status',{all:'Tous les états',merged:'Fusionnées',open:'Ouvertes',closed:'Fermées',failed:'Gate rouge observé'},'État de la PR')}
-    ${selectFilter('inspection',{all:'Tous les contrôles',checked:'Avec verdict',unchecked:'Sans verdict',tests:'Tests modifiés',notests:'Tests inchangés'},'Contrôle ou test')}</div>
+    ${selectFilter('inspection',{all:'Tous les contrôles',checked:'Avec verdict',unchecked:'Sans verdict',missing:'Fusion sans verdict final',tests:'Tests modifiés',notests:'Tests inchangés'},'Contrôle ou test')}</div>
     <div id="results">${changeTable()}</div></section>`;
 }
 function changeTable() {

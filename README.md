@@ -1,4 +1,14 @@
-# Andon · qualité logicielle et réaction aux régressions
+# Andon · qualité des applications et alertes de dépendances
+
+**[Ouvrir la démo](https://amazing-source.github.io/andon/)** · [Alertes CVE](https://amazing-source.github.io/andon/#alerts) · [Guide de déploiement et calcul du score](PARC.md) · [Défi Toyota](https://amazing-source.github.io/andon/#challenge)
+
+Andon aide à décider sur quelle application intervenir. Chaque fiche relie une note de qualité sur 100 à ses preuves, aux objectifs et aux contrôles manquants. Une alerte HIGH ou CRITICAL reste prioritaire quelle que soit la note. Les changements sont ventilés par type sans attribuer de points au volume.
+
+**Un exemple de problème de collecte** sur le dépôt Nuit de l’Info. Les 68 workflows de branche ont réussi. L’API SonarQube Cloud et les journaux du scanner, rapprochés sur 68 commits, donnent 38 verdicts rouges, 29 verts et une analyse sans verdict. Dans **Qualité du code**, chaque ligne permet de comparer les sources.
+
+**Pour les CVE**, le [workflow de l’application](examples/schedule.yml) peut relancer son scan périodiquement ou sur signal externe. L’[action Andon](action.yml) lit le rapport Trivy et déclenche l’alerte dans la CI. Le parc regroupe les applications touchées par un même bulletin et suit séparément le dépôt et la production. Aucune CMDB requise. [Mise en place](PARC.md#faire-remonter-les-alertes-depuis-la-ci)
+
+## Relecture indépendante du défi Toyota
 
 **53 retours au vert avant fusion chez neuf équipes à zéro en résilience.** C’est ce que montre la relecture du défi Toyota de la Nuit de l’Info 2026 quand on rapproche les contrôles Sonar des PR du [classement publié](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/leaderboard.json). Une analyse limitée à la branche principale laisse ces corrections hors champ.
 
@@ -164,11 +174,12 @@ docker compose up -d --wait
 docker compose exec -T andon node monitoring/verify.mjs
 ```
 
-Le raccourci `npm run monitoring` exécute les deux commandes. Le contrôle attend les deux collectes, lit les tableaux provisionnés et exécute les requêtes des panneaux dans Prometheus. Il compare ensuite cinq résultats à travers l’API de Grafana, dont le nombre de dépôts et le rang de 1 of 1’s.
+Le raccourci `npm run monitoring` exécute les deux commandes. Le contrôle vérifie les deux cibles, les trois règles et les requêtes des 40 panneaux provisionnés. Il compare aussi des valeurs reçues via Grafana avec les résultats Andon, dont le score, la couverture et le nombre de paquets du dernier rapport.
 
 | Accès local | Contenu |
 |---|---|
 | [Andon](http://127.0.0.1:4188/) | Données sources, calculs et liens vers les contrôles GitHub |
+| [Grafana · Parc](http://127.0.0.1:3000/d/andon-parc) | États, qualité observée, contrôles des fusions, rapports manquants et alertes ouvertes |
 | [Prometheus](http://127.0.0.1:9090/targets) | Les cibles `andon` et `andon-toyota-2026` doivent afficher `UP` |
 | [Grafana · Toyota](http://127.0.0.1:3000/d/andon-toyota) | Sélecteur de dépôt, points vérifiés et inconnus, trajectoire, fusions, reprises et rang parmi les éligibles |
 | [Grafana · Équipes](http://127.0.0.1:3000/d/andon-flow) | Objectifs, taille des échantillons, délais et volumes par type de changement, signaux Sonar et livraison |
@@ -177,13 +188,13 @@ La [configuration Docker](compose.yaml) expose uniquement les interfaces locales
 
 Les données sont réelles et figées. La démo fixe `ANDON_METRICS_REFERENCE=snapshot` pour analyser les 120 jours civils se terminant à la capture du 13 décembre 2026. La période couvre aussi les déploiements TestHunch de septembre. Les séries sont horodatées lors de la lecture par Prometheus. La répétition du même instantané ne reconstitue pas la chronologie de la nuit. Celle-ci est consultable dans Andon. L’archive Toyota porte exclusivement sur le défi. Ce périmètre plus court et les critères de qualification expliquent les différences de volumes entre les tableaux.
 
-Le panneau de couverture globale du suivi quotidien reste vide sans historique SonarQube. Le défi dispose de sa propre couverture finale. TestHunch seul fournit des événements de production. Les objectifs absents sont exclus du taux de réussite et un type sans fusion ne reçoit aucune durée médiane.
+La couverture globale provient de l’historique SonarQube, disponible uniquement pour la Nuit de l’Info dans la démonstration. TestHunch seul fournit des événements de production. Les objectifs absents sont exclus du taux de réussite et un type sans fusion ne reçoit aucune durée médiane.
 
 #### Dans une infrastructure existante
 
-Conserver le contrôle d’accès Grafana de l’organisation. Ajouter les deux jobs de [monitoring/prometheus.yml](monitoring/prometheus.yml) à la configuration de Prometheus. Adapter la cible si le serveur et le collecteur Prometheus tournent sur des machines distinctes. Dans Grafana, importer le [suivi des équipes](monitoring/grafana.json) et le [défi Toyota](monitoring/grafana-toyota.json) puis sélectionner sa propre source Prometheus. [Guide Grafana](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
+Conserver le contrôle d’accès Grafana de l’organisation. Ajouter les jobs de [monitoring/prometheus.yml](monitoring/prometheus.yml) et le fichier [rules.yml](monitoring/rules.yml) à la configuration de Prometheus. Adapter la cible si le serveur et le collecteur Prometheus tournent sur des machines distinctes. Dans Grafana, importer le [parc](monitoring/grafana-parc.json), le [suivi des équipes](monitoring/grafana.json) et si utile le [défi Toyota](monitoring/grafana-toyota.json), puis sélectionner sa source Prometheus. [Guide Grafana](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
 
-Hors démo Docker, `ANDON_METRICS_REFERENCE=now` est le comportement par défaut. Les jauges de `/metrics` décrivent les 30 derniers jours civils à la date du scrape. `ANDON_DAYS` ajuste la fenêtre. La démonstration HTML ouvre par défaut toute la plage d’événements du dépôt. Une sélection dans le navigateur n’affecte pas le scrape. Un instantané ancien finit donc par sortir de la fenêtre Prometheus. Les labels sont limités au dépôt, à l’équipe, au type de changement, à l’édition ou à l’objectif. Les PR et les SHA restent dans le journal de preuves. Le fichier autonome ne fournit pas d’endpoint HTTP.
+Le jeu public seul utilise la date de capture. Avec des données privées, `ANDON_METRICS_REFERENCE=now` est le comportement par défaut. `ANDON_DAYS` ajuste la fenêtre de suivi des flux, 30 jours par défaut. La note du parc conserve sa propre fenêtre `policy.windowDays`. Une sélection dans le navigateur n’affecte pas le scrape. Les séries de sécurité incluent le bulletin, la sévérité et le périmètre. Les PR, versions, contacts et SHA restent dans le journal de preuves. Le fichier autonome ne fournit pas d’endpoint HTTP.
 
 | Question | PromQL |
 | --- | --- |
@@ -211,6 +222,6 @@ Hors démo Docker, `ANDON_METRICS_REFERENCE=now` est le comportement par défaut
 
 ## Vérification de cette version
 
-Les 47 tests couvrent notamment le podium, les ex æquo, les quatre pondérations, les données manquantes, les seuils inclusifs, les épisodes encore dans le délai, les reprises au commit suivant, les relances, les SHA ambigus, les périmètres, les changements d’heure, la validation des instantanés, le rescannage des contrôles GitHub, les livraisons qualifiées et le serveur HTTP. Les tests du serveur contrôlent aussi les séries des deux tableaux Grafana. Le test d’intégration Docker se lance avec `npm run monitoring`.
+Les 55 tests couvrent notamment le score, les données manquantes, la concordance des verdicts, la déduplication des alertes, les clôtures distinctes en production, les reprises sur PR, le classement, les changements d’heure, les livraisons et le serveur HTTP. Le test d’intégration Docker se lance avec `npm run monitoring`. Le [workflow GitHub Actions](https://github.com/amazing-source/andon/actions/workflows/monitoring.yml) exécute aussi les tests des règles Prometheus et de l’action composite.
 
-L’interface générée a aussi été parcourue avec jsdom pour les deux dépôts, les 57 fiches, les six tableaux du défi, le comparateur, les quatre profils de priorité, la PR #89, les filtres et les objectifs. Le rendu visuel en navigateur et les installations distantes SonarQube, Prometheus et Grafana restent à vérifier dans leur environnement. Les données GitHub de démonstration sont réelles. Le collecteur REST autonome a été testé par rejeu, la session de développement limitant les connexions réseau directes.
+L’interface générée a été parcourue avec jsdom pour le parc, les alertes, les deux dépôts, les 57 fiches, le comparateur, la PR #89, les filtres et les objectifs. Le rapport Trivy et les analyses SonarQube Cloud du dépôt Nuit de l’Info ont été relus directement. L’installation sur l’infrastructure d’une organisation reste à configurer et à vérifier avec ses propres sources.

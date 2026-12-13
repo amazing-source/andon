@@ -1,0 +1,15 @@
+{
+  "output": "data/sonar.json",
+  "projects": [
+    {
+      "repo": "amazing-source/nuit-de-l-info",
+      "team": "1 of 1's",
+      "github": false,
+      "sonar": {
+        "host": "https://sonarcloud.io",
+        "key": "amazing-source_nuit-de-l-info",
+        "gateHistory": true
+      }
+    }
+  ]
+}

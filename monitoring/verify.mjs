@@ -66,7 +66,7 @@ for(const dashboard of boards){
     for(const target of panel.targets){
       const expr=target.expr.replaceAll('${repo}',sample);
       const values=await query(expr);
-      if(['andon_sonar_coverage','andon_dependency_alert'].includes(expr)){
+      if(expr==='andon_dependency_alert'){
         assert.equal(values.length,0,'Mesure absente de la démonstration · '+expr);
       }else{
         assert.ok(values.length&&values.every(Number.isFinite),'Série vide ou invalide · '+expr);
@@ -80,6 +80,7 @@ const row=api.rows.find(x=>x.depot===sample);
 const portfolio=await json('http://127.0.0.1:4188/api/portfolio');
 for(const [expr,expected] of [
   ['andon_portfolio_score{repo="'+sample+'"}',portfolio.rows.find(r=>r.repo===sample).score],
+  ['andon_sonar_coverage{repo="'+sample+'"}',90.9],
   ['andon_scan_packages{repo="'+sample+'",scope="repository"}',144],
   ['count(andon_production_scan_current == 0)',2],
   ['count(andon_challenge_decision_rank_all)',api.rows.length],

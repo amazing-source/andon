@@ -68,7 +68,7 @@ test('serveur local, page autonome et sources Prometheus des deux tableaux Grafa
       const names=target.expr.match(/andon_[a-z0-9_]+/g);
       assert.ok(names,p.title);
       for (const name of names) {
-        if(['andon_sonar_coverage','andon_dependency_alert'].includes(name)){
+        if(name==='andon_dependency_alert'){
           assert.ok(!body.includes('# TYPE '+name+' gauge'),p.title);
         }else assert.ok(body.includes('# TYPE '+name+' gauge'),p.title);
       }

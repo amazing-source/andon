@@ -145,7 +145,11 @@ export function analyze(projects, {from = -Infinity, to = Infinity, goals = defa
   const cycle = quantile(merged.map(p=>p.cycle));
   const recovery = quantile(recovered.map(e=>e.duration));
   const known = main.filter(m => ['pass','fail'].includes(m.gate));
-  const branchLast = projects.map(project => main.filter(m=>m.repo===project.repo).at(-1)).filter(Boolean);
+  const branchLast = projects.map(project => {
+    const last=main.filter(m=>m.repo===project.repo).at(-1);
+    const api=project.sonarGate;
+    return api && inRange(api.at) && (!last||stamp(api.at)>stamp(last.at))?{...api,repo:project.repo}:last;
+  }).filter(Boolean);
   const conflicts = main.filter(m=>m.gate==='fail' && m.result==='success');
   const coverage = pulls.filter(p=>inRange(p.sonar?.at) && Number.isFinite(p.sonar?.coverage)).sort((a,b)=>chronological(a.sonar,b.sonar));
   const breakdown = Object.keys(kinds).map(type => {
@@ -186,7 +190,6 @@ export function validData(data) {
     unique(x.issues,i=>i.scope+'|'+i.id);
   return data.projects.every(p=>p && /^[\w.-]+\/[\w.-]+$/.test(p.repo) && typeof p.team==='string' && p.team &&
     (!p.inventory || inventory(p.inventory)) && (!p.contact||typeof p.contact==='string') &&
-    (!p.qualityHistory || (Array.isArray(p.qualityHistory) && p.qualityHistory.every(m=>date(m.at)))) &&
     (!p.sonarGate || (date(p.sonarGate.at)&&['pass','fail','unknown'].includes(p.sonarGate.gate))) &&
     (!p.goals || Object.entries(p.goals).every(([k,v])=>Object.hasOwn(defaults,k) && Number.isFinite(v) && v>0 &&
       (!['first','coverage'].includes(k) || v<=100))) &&

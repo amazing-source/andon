@@ -5,6 +5,7 @@
       "repo": "amazing-source/nuit-de-l-info",
       "team": "1 of 1's",
       "policy": {"target":80,"coverage":80,"checks":80,"qualityDays":30,"inventoryDays":7,"windowDays":30},
+      "sonar": {"host":"https://sonarcloud.io","key":"amazing-source_nuit-de-l-info","gate":true},
       "branch": "main",
       "tokenEnv": "GITHUB_TOKEN",
       "prWorkflow": "Quality Gate SonarCloud",

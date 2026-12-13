@@ -21,6 +21,7 @@ export function bounds(projects, capturedAt) {
       dates.push(p.created,p.closed,p.merged,p.sonar?.at);
       for (const c of p.checks) dates.push(c.at);
     }
+    dates.push(project.sonarGate?.at);
     for (const a of [project.main,project.measures,project.deployments]) for (const d of a) dates.push(d.at,d.restoredAt);
   }
   const times = dates.filter(Boolean).map(Date.parse).filter(Number.isFinite).sort((a,b)=>a-b);

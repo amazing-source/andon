@@ -6,7 +6,7 @@
       "repo": "amazing-source/nuit-de-l-info",
       "team": "1 of 1's",
       "branch": "main",
-      "scope": "Pull requests, historique Git, contrôles sur PR, analyses Toyota et commentaires SonarQube Cloud.",
+      "scope": "Pull requests, historique Git, contr?les sur PR, analyses Toyota, API SonarQube Cloud et rapport Trivy du d?p?t.",
       "pulls": [
         {
           "number": 97,
@@ -4204,7 +4204,892 @@
           "gate": "unknown"
         }
       ],
-      "measures": [],
+      "measures": [
+        {
+          "at": "2026-12-03T18:29:05.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 2,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 18.4,
+          "code_smells": 0,
+          "analysis": "b2c67a43-a047-4482-a2bc-c97533b7ba5c",
+          "sha": "f23501895391d7a6e8f42d52099863f719966a3b",
+          "gate": "unknown",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=b2c67a43-a047-4482-a2bc-c97533b7ba5c"
+        },
+        {
+          "at": "2026-12-03T19:48:45.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 2,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 19.3,
+          "code_smells": 1,
+          "analysis": "535f2d5d-44d1-453f-8013-82c3d6a74078",
+          "sha": "33c2854f1ab610556492c968637e2b7143f99e93",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=535f2d5d-44d1-453f-8013-82c3d6a74078"
+        },
+        {
+          "at": "2026-12-03T20:23:05.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 2,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 19.1,
+          "code_smells": 1,
+          "analysis": "e38cb619-5c73-42ed-8759-9d421b30facb",
+          "sha": "c5533ee23d6ad347326d04ce5201d20583a33d4d",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=e38cb619-5c73-42ed-8759-9d421b30facb"
+        },
+        {
+          "at": "2026-12-03T20:31:15.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 2,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 18.8,
+          "code_smells": 1,
+          "analysis": "94220602-f79f-4577-a37d-062c2bdf2ae4",
+          "sha": "e11b682522818d47979a8649dbab85f9226fc36a",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=94220602-f79f-4577-a37d-062c2bdf2ae4"
+        },
+        {
+          "at": "2026-12-03T20:37:45.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 2,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 18.9,
+          "code_smells": 1,
+          "analysis": "2d2500ba-580c-4b14-8dfa-ea913e824e63",
+          "sha": "023f5306138653052d76dbfe3e178988ee63874a",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=2d2500ba-580c-4b14-8dfa-ea913e824e63"
+        },
+        {
+          "at": "2026-12-03T20:39:47.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 2,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 22.2,
+          "code_smells": 1,
+          "analysis": "6655b8eb-fd43-47ea-a494-7540207d992d",
+          "sha": "41976f072b85d6882616e266c50869c4d53a237d",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=6655b8eb-fd43-47ea-a494-7540207d992d"
+        },
+        {
+          "at": "2026-12-03T20:43:44.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 22.6,
+          "code_smells": 0,
+          "analysis": "d98d839e-9743-49f3-a09a-2b1de2aa4bcf",
+          "sha": "825a46954ccc206cbe57f6075e4a5af86b9e79b3",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=d98d839e-9743-49f3-a09a-2b1de2aa4bcf"
+        },
+        {
+          "at": "2026-12-03T20:45:51.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 22.4,
+          "code_smells": 0,
+          "analysis": "e349d283-7cf4-4321-8541-1636ac9f5090",
+          "sha": "ce041f8d20dd0b5fd75dbec407cbb32888ae5edb",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=e349d283-7cf4-4321-8541-1636ac9f5090"
+        },
+        {
+          "at": "2026-12-03T20:51:47.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 23.8,
+          "code_smells": 0,
+          "analysis": "173a516d-78ad-4031-baee-10740f27f012",
+          "sha": "32aa4f1931fee672606866fabfe4855f14fb359e",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=173a516d-78ad-4031-baee-10740f27f012"
+        },
+        {
+          "at": "2026-12-03T20:55:11.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 24.3,
+          "code_smells": 0,
+          "analysis": "ae09adad-7d24-4338-9ece-f399fc418576",
+          "sha": "ebce9e1282fad48cfb8e660d9c78163694893bdd",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=ae09adad-7d24-4338-9ece-f399fc418576"
+        },
+        {
+          "at": "2026-12-03T21:04:33.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 24.3,
+          "code_smells": 0,
+          "analysis": "46973744-85fc-4d77-a216-f019efeba3cb",
+          "sha": "4c3d57ed0e1a8c23135fec32856711dfe26d2406",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=46973744-85fc-4d77-a216-f019efeba3cb"
+        },
+        {
+          "at": "2026-12-03T21:07:23.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 36.3,
+          "code_smells": 0,
+          "analysis": "e5b72ec5-6b76-4081-a2b2-cd5df7bb3a9e",
+          "sha": "a08f7f0ec9b940c6778ba01f8afd3de66d100eb8",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=e5b72ec5-6b76-4081-a2b2-cd5df7bb3a9e"
+        },
+        {
+          "at": "2026-12-03T21:18:22.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 38.8,
+          "code_smells": 0,
+          "analysis": "3f24501f-138a-4f43-8407-367996dcb0f0",
+          "sha": "0582df65e81800147e90bc3e3337de0ee1370c10",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=3f24501f-138a-4f43-8407-367996dcb0f0"
+        },
+        {
+          "at": "2026-12-03T21:20:18.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 38.7,
+          "code_smells": 0,
+          "analysis": "91d74ee6-79d2-4718-8b9f-a66520cfafcd",
+          "sha": "ff70e45f1e50f37f35a82cf88a41b9ac2916f849",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=91d74ee6-79d2-4718-8b9f-a66520cfafcd"
+        },
+        {
+          "at": "2026-12-03T21:28:14.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 38.7,
+          "code_smells": 0,
+          "analysis": "c0d51d10-d3c3-4c2f-a8a8-5259dea6e3d2",
+          "sha": "d736338cff42bd07f087574e683217bb4f80b0dd",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=c0d51d10-d3c3-4c2f-a8a8-5259dea6e3d2"
+        },
+        {
+          "at": "2026-12-03T21:33:16.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 37.7,
+          "code_smells": 0,
+          "analysis": "42b724dd-6553-4cae-8943-5a4d96247ff8",
+          "sha": "f62afeaa3d642db3738ec1ad04cc297fa57b6229",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=42b724dd-6553-4cae-8943-5a4d96247ff8"
+        },
+        {
+          "at": "2026-12-03T21:40:27.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 39.9,
+          "code_smells": 0,
+          "analysis": "46431859-24da-45d5-8502-0766ec141332",
+          "sha": "4cef83d9b2bdd4ee3fef8936e32f1d25db3505bd",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=46431859-24da-45d5-8502-0766ec141332"
+        },
+        {
+          "at": "2026-12-03T21:44:54.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 39.9,
+          "code_smells": 0,
+          "analysis": "34e0d4ba-3bfb-4126-8afe-9d68e34c531f",
+          "sha": "643baee17e324b83bd1fd60c559b5318389e13b6",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=34e0d4ba-3bfb-4126-8afe-9d68e34c531f"
+        },
+        {
+          "at": "2026-12-03T21:53:28.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 39.7,
+          "code_smells": 0,
+          "analysis": "9a580483-f210-45b8-b8f8-a9398c917891",
+          "sha": "726801a4b46b18f7f3273da78dbbff0d6abf1285",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=9a580483-f210-45b8-b8f8-a9398c917891"
+        },
+        {
+          "at": "2026-12-03T21:59:46.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 40.2,
+          "code_smells": 0,
+          "analysis": "bfd5eac2-31bc-4753-b8a5-a9454225b58f",
+          "sha": "56409a9ed6455e468ee86b17f739610c4ceb036e",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=bfd5eac2-31bc-4753-b8a5-a9454225b58f"
+        },
+        {
+          "at": "2026-12-03T22:06:49.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 42.2,
+          "code_smells": 0,
+          "analysis": "96d349aa-b7c7-42c6-a554-fad30a25b6bb",
+          "sha": "68ba5cdd0d70e851c70604b128dbb8e3e967b71f",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=96d349aa-b7c7-42c6-a554-fad30a25b6bb"
+        },
+        {
+          "at": "2026-12-03T22:10:11.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 42.4,
+          "code_smells": 0,
+          "analysis": "ff1b25de-4be8-4b06-8179-22b7a42ba8b7",
+          "sha": "3d6390cca32da38657d24e7bf726dc652953f4a5",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=ff1b25de-4be8-4b06-8179-22b7a42ba8b7"
+        },
+        {
+          "at": "2026-12-03T22:13:39.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 42.4,
+          "code_smells": 0,
+          "analysis": "43559f0c-35f7-40e5-9fd7-c43b03be217b",
+          "sha": "f1eead87b9c9e15b5a37d08512a05c92b09f4762",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=43559f0c-35f7-40e5-9fd7-c43b03be217b"
+        },
+        {
+          "at": "2026-12-03T22:15:52.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 42.3,
+          "code_smells": 0,
+          "analysis": "b2d85231-3764-4a8f-9824-8f951ba75bb0",
+          "sha": "7110b23c1be342bbbf48626b9d8b8fe72b199ae6",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=b2d85231-3764-4a8f-9824-8f951ba75bb0"
+        },
+        {
+          "at": "2026-12-03T22:22:13.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 46.6,
+          "code_smells": 0,
+          "analysis": "98fa3600-5c8f-4566-b1b1-9da673d6c315",
+          "sha": "eba442c974ced43029d28e45e45bf78320c638d9",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=98fa3600-5c8f-4566-b1b1-9da673d6c315"
+        },
+        {
+          "at": "2026-12-03T22:25:14.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0,
+          "bugs": 0,
+          "coverage": 51.9,
+          "code_smells": 0,
+          "analysis": "948df531-8dd5-49de-858b-ab0a241582bf",
+          "sha": "1f67959e857d8365cb225902c3eff0ed47dcf46b",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=948df531-8dd5-49de-858b-ab0a241582bf"
+        },
+        {
+          "at": "2026-12-03T22:41:48.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 54.5,
+          "code_smells": 0,
+          "analysis": "23f2f73e-c186-4e59-a085-4e872a97368d",
+          "sha": "eec8d5bd34cd717e572ab3fef50885c3002d079a",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=23f2f73e-c186-4e59-a085-4e872a97368d"
+        },
+        {
+          "at": "2026-12-03T22:51:34.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 53.9,
+          "code_smells": 0,
+          "analysis": "592cf375-5508-4076-9310-ee0ed9170533",
+          "sha": "b83dbdc43a2fa26571d00c0e2d6f97e748d71fab",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=592cf375-5508-4076-9310-ee0ed9170533"
+        },
+        {
+          "at": "2026-12-03T22:55:16.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 54.2,
+          "code_smells": 0,
+          "analysis": "5a99d43a-1aaf-48f8-96fc-52e1a4868b13",
+          "sha": "d2bc4bc3211474d62500decabfae08022944d6c6",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=5a99d43a-1aaf-48f8-96fc-52e1a4868b13"
+        },
+        {
+          "at": "2026-12-03T22:57:50.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 53.5,
+          "code_smells": 0,
+          "analysis": "f82fefe8-ff17-4593-a7f1-a8c3bc5a6eed",
+          "sha": "d769abf109089898a1e70702d7d02d15f36d35f2",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=f82fefe8-ff17-4593-a7f1-a8c3bc5a6eed"
+        },
+        {
+          "at": "2026-12-03T23:13:09.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 1.1,
+          "bugs": 0,
+          "coverage": 53.4,
+          "code_smells": 0,
+          "analysis": "e51b68da-361e-496f-afeb-968619689735",
+          "sha": "7cea7c611a94b1565382e291e7d75b23559d73f0",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=e51b68da-361e-496f-afeb-968619689735"
+        },
+        {
+          "at": "2026-12-03T23:20:37.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 1,
+          "bugs": 0,
+          "coverage": 51.4,
+          "code_smells": 0,
+          "analysis": "2ff275f7-75f5-4e9c-bd22-bfd8e78c2551",
+          "sha": "ad97d577943ea8788f9e4f72bbe0685ed574517a",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=2ff275f7-75f5-4e9c-bd22-bfd8e78c2551"
+        },
+        {
+          "at": "2026-12-03T23:24:33.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 1.6,
+          "bugs": 0,
+          "coverage": 51.3,
+          "code_smells": 0,
+          "analysis": "82ef633b-483b-457a-a84b-2813d041b0dc",
+          "sha": "bfe20e7bca2c4d395c68b07f5224b6e7d1206888",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=82ef633b-483b-457a-a84b-2813d041b0dc"
+        },
+        {
+          "at": "2026-12-03T23:29:27.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 1,
+          "bugs": 0,
+          "coverage": 51.3,
+          "code_smells": 0,
+          "analysis": "36aaffa3-31d0-47f1-bfe3-c4ed723c5b73",
+          "sha": "e802f236569019eec6e4aed35a2db5ff048dd4e2",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=36aaffa3-31d0-47f1-bfe3-c4ed723c5b73"
+        },
+        {
+          "at": "2026-12-03T23:30:49.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 1.1,
+          "bugs": 0,
+          "coverage": 51.2,
+          "code_smells": 0,
+          "analysis": "b16593bd-f022-49b2-bc16-18ad6d607dd1",
+          "sha": "1eb3169f7545c74d365e8c5a420c53307f478ae9",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=b16593bd-f022-49b2-bc16-18ad6d607dd1"
+        },
+        {
+          "at": "2026-12-03T23:33:11.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 1.1,
+          "bugs": 0,
+          "coverage": 51.2,
+          "code_smells": 0,
+          "analysis": "87d45cba-15a0-477b-af62-9746416fa243",
+          "sha": "89b931f8ebff23e89b707ecd4ffee077b24e69dc",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=87d45cba-15a0-477b-af62-9746416fa243"
+        },
+        {
+          "at": "2026-12-03T23:41:27.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 1.1,
+          "bugs": 0,
+          "coverage": 51.2,
+          "code_smells": 0,
+          "analysis": "f6953f2d-9693-4702-b184-add26a9590b0",
+          "sha": "29c821765a0affa6163dc0a9068e4ce285c2be49",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=f6953f2d-9693-4702-b184-add26a9590b0"
+        },
+        {
+          "at": "2026-12-03T23:44:22.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 1,
+          "bugs": 0,
+          "coverage": 51.2,
+          "code_smells": 0,
+          "analysis": "91b8cff1-70e0-4de4-8f55-4ce39460f9a0",
+          "sha": "e26a3a65442fa42a365443c0da5e384af34cb81b",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=91b8cff1-70e0-4de4-8f55-4ce39460f9a0"
+        },
+        {
+          "at": "2026-12-04T00:22:28.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 0.9,
+          "bugs": 0,
+          "coverage": 49.6,
+          "code_smells": 0,
+          "analysis": "2ecf2c32-8451-4c3d-a770-e66c446cd57b",
+          "sha": "5944fe08bb7a7441398bf2a49b3cc6eeb25b5bd7",
+          "gate": "fail",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=2ecf2c32-8451-4c3d-a770-e66c446cd57b"
+        },
+        {
+          "at": "2026-12-04T00:26:29.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 1.2,
+          "bugs": 0,
+          "coverage": 78.6,
+          "code_smells": 0,
+          "analysis": "2e129607-b9de-4cdc-bc4c-3eb7f8afc5d5",
+          "sha": "b6f5e2ad57cf83112cc67326a5ff765a69f25cf9",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=2e129607-b9de-4cdc-bc4c-3eb7f8afc5d5"
+        },
+        {
+          "at": "2026-12-04T00:56:52.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 1,
+          "duplicated_lines_density": 1.1,
+          "bugs": 0,
+          "coverage": 77.9,
+          "code_smells": 0,
+          "analysis": "ca5a6eb6-b0f3-4d50-b4ea-7a2c2340ce55",
+          "sha": "a0514149f8a768b039b90f4ec6251b8dad5b7015",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=ca5a6eb6-b0f3-4d50-b4ea-7a2c2340ce55"
+        },
+        {
+          "at": "2026-12-04T01:10:26.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 1.1,
+          "bugs": 0,
+          "coverage": 77.9,
+          "code_smells": 0,
+          "analysis": "b2050ec9-e480-41f1-ab65-0aca879eb5be",
+          "sha": "aec84cdb56ac7132ff9d1ccae68a6391505a94d0",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=b2050ec9-e480-41f1-ab65-0aca879eb5be"
+        },
+        {
+          "at": "2026-12-04T01:24:44.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 1.1,
+          "bugs": 0,
+          "coverage": 77.9,
+          "code_smells": 0,
+          "analysis": "da57b00e-c5a0-4c47-9a94-d2c2a7a136d8",
+          "sha": "70a8bf6fb4879149b149ae6011c6b24c0763b182",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=da57b00e-c5a0-4c47-9a94-d2c2a7a136d8"
+        },
+        {
+          "at": "2026-12-04T01:27:43.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 1.1,
+          "bugs": 0,
+          "coverage": 79.2,
+          "code_smells": 1,
+          "analysis": "089ca166-bb46-4236-b202-21bcfec1ac3a",
+          "sha": "7e8fe850a80543286d422f458ab3e10e495a7c07",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=089ca166-bb46-4236-b202-21bcfec1ac3a"
+        },
+        {
+          "at": "2026-12-04T01:33:31.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 1,
+          "bugs": 0,
+          "coverage": 80.6,
+          "code_smells": 1,
+          "analysis": "ccd82666-ccf9-4674-800a-910c9f9044a8",
+          "sha": "ffc18ef5d0fa52ef1984335de033ce71f517190d",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=ccd82666-ccf9-4674-800a-910c9f9044a8"
+        },
+        {
+          "at": "2026-12-04T02:11:25.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.9,
+          "bugs": 0,
+          "coverage": 82.6,
+          "code_smells": 1,
+          "analysis": "9340ee2a-a9b9-4a09-a93b-c27dd91fbdbc",
+          "sha": "8b781fd30f91fff923c01c5e23d49b8dcbdd0743",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=9340ee2a-a9b9-4a09-a93b-c27dd91fbdbc"
+        },
+        {
+          "at": "2026-12-04T02:57:39.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.9,
+          "bugs": 0,
+          "coverage": 83.1,
+          "code_smells": 1,
+          "analysis": "5e68b451-40d5-4545-b00b-a90666e48449",
+          "sha": "98f6bd4963bca69353242af3a72df43d5e651c9f",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=5e68b451-40d5-4545-b00b-a90666e48449"
+        },
+        {
+          "at": "2026-12-04T02:58:38.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.8,
+          "bugs": 0,
+          "coverage": 83.7,
+          "code_smells": 1,
+          "analysis": "5e6ce7cb-afd0-4f32-8a52-70d18cbd4b89",
+          "sha": "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=5e6ce7cb-afd0-4f32-8a52-70d18cbd4b89"
+        },
+        {
+          "at": "2026-12-04T03:32:27.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.8,
+          "bugs": 0,
+          "coverage": 83.7,
+          "code_smells": 1,
+          "analysis": "3e4dff91-3b5d-4468-846d-15ec4250705f",
+          "sha": "55e1eb979e24f51a272979ab04edf23bb259985a",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=3e4dff91-3b5d-4468-846d-15ec4250705f"
+        },
+        {
+          "at": "2026-12-04T03:36:15.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.8,
+          "bugs": 0,
+          "coverage": 86.6,
+          "code_smells": 3,
+          "analysis": "f455e5b9-3949-4eae-93bd-1fd47dde71d5",
+          "sha": "e1e1bcf47f88fe7c96d7fefe7149275d354cfdfd",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=f455e5b9-3949-4eae-93bd-1fd47dde71d5"
+        },
+        {
+          "at": "2026-12-04T03:41:47.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.8,
+          "bugs": 0,
+          "coverage": 86.7,
+          "code_smells": 3,
+          "analysis": "15d98be4-4c5e-4a04-b450-d4d4ad3d4d6b",
+          "sha": "62f7cd20e26da2122c21518ce20c062f16094b49",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=15d98be4-4c5e-4a04-b450-d4d4ad3d4d6b"
+        },
+        {
+          "at": "2026-12-04T03:50:11.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 88.4,
+          "code_smells": 4,
+          "analysis": "935e63aa-7772-4d51-b5c8-a62a1ebe9bed",
+          "sha": "defdc234d4e96c021a2420c2aedfde1bdd00e664",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=935e63aa-7772-4d51-b5c8-a62a1ebe9bed"
+        },
+        {
+          "at": "2026-12-04T03:50:52.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 88.4,
+          "code_smells": 4,
+          "analysis": "54d4d27b-ca97-4bd5-83ed-38df5c828e2a",
+          "sha": "91a26418c8b16a3f09fc1064da61c7550157c254",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=54d4d27b-ca97-4bd5-83ed-38df5c828e2a"
+        },
+        {
+          "at": "2026-12-04T03:55:38.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 88.4,
+          "code_smells": 4,
+          "analysis": "730cca14-0f5c-4fb8-9b4b-d8b48ebdd15c",
+          "sha": "1f256bfdb762144322fc044710d8ca1ae769ab6e",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=730cca14-0f5c-4fb8-9b4b-d8b48ebdd15c"
+        },
+        {
+          "at": "2026-12-04T04:00:17.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 88.4,
+          "code_smells": 4,
+          "analysis": "f332da8e-e59d-417c-a159-c7de6d0eb220",
+          "sha": "8d11687e94e55e567b0d8be8bc75af3e62687d76",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=f332da8e-e59d-417c-a159-c7de6d0eb220"
+        },
+        {
+          "at": "2026-12-04T04:05:41.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 88.4,
+          "code_smells": 4,
+          "analysis": "79c54d7c-05b6-4e84-b153-159935e1fb15",
+          "sha": "94317a41a2f29fefef06904ed44d8827ca195d4a",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=79c54d7c-05b6-4e84-b153-159935e1fb15"
+        },
+        {
+          "at": "2026-12-04T04:09:23.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 88.4,
+          "code_smells": 4,
+          "analysis": "fd0a9d01-f128-40c1-9c7a-657ae580bc3f",
+          "sha": "8d4372e54259199144efa2029b9969bdd90252d0",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=fd0a9d01-f128-40c1-9c7a-657ae580bc3f"
+        },
+        {
+          "at": "2026-12-04T04:10:04.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 88.4,
+          "code_smells": 4,
+          "analysis": "d693ff2d-c488-4c0b-88f1-d78d6179dbee",
+          "sha": "a49332c568f59ecf1d89fb91084a05c5a032b224",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=d693ff2d-c488-4c0b-88f1-d78d6179dbee"
+        },
+        {
+          "at": "2026-12-04T04:29:20.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 88.4,
+          "code_smells": 4,
+          "analysis": "27857401-b509-4f2c-9bbe-9d09f18b51eb",
+          "sha": "86bdb33fe13a6cb362c612398b0a6d833a36bacf",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=27857401-b509-4f2c-9bbe-9d09f18b51eb"
+        },
+        {
+          "at": "2026-12-04T05:00:08.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 89.3,
+          "code_smells": 4,
+          "analysis": "a349a9a0-aff5-4b51-a12e-7306c6c9a28c",
+          "sha": "a15593218c644da25444d005fef7b9d075b1f1f5",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=a349a9a0-aff5-4b51-a12e-7306c6c9a28c"
+        },
+        {
+          "at": "2026-12-04T05:05:50.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 90.1,
+          "code_smells": 4,
+          "analysis": "a4569673-adb9-4613-89bb-b42f4b67674d",
+          "sha": "707130b3a11a4936ff0bc35592899088216a2b5c",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=a4569673-adb9-4613-89bb-b42f4b67674d"
+        },
+        {
+          "at": "2026-12-04T05:11:28.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 90.3,
+          "code_smells": 4,
+          "analysis": "9a872cf2-7c94-46d6-a318-898e7183ae2f",
+          "sha": "ea33fb3f1b1a5e03224b079e2deb62ee0a9358da",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=9a872cf2-7c94-46d6-a318-898e7183ae2f"
+        },
+        {
+          "at": "2026-12-04T05:19:17.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 90.3,
+          "code_smells": 4,
+          "analysis": "09266c9f-d866-4b33-99d2-502576804616",
+          "sha": "ece173837ea890f6e7cadbf592559d94825a3346",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=09266c9f-d866-4b33-99d2-502576804616"
+        },
+        {
+          "at": "2026-12-04T05:51:09.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.5,
+          "bugs": 0,
+          "coverage": 90.6,
+          "code_smells": 4,
+          "analysis": "2bdc708d-c110-4e54-af6c-f6ca34d44850",
+          "sha": "9646a5c44fb4363f4ba5bae0bf1f10d3f6ba8bc5",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=2bdc708d-c110-4e54-af6c-f6ca34d44850"
+        },
+        {
+          "at": "2026-12-04T06:02:15.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 90.9,
+          "code_smells": 4,
+          "analysis": "0b97fca0-7d54-4dd1-8be1-3985e58a8280",
+          "sha": "43c1b604434c9a9178b3f3eb41177509c88efb63",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=0b97fca0-7d54-4dd1-8be1-3985e58a8280"
+        },
+        {
+          "at": "2026-12-04T06:12:49.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 90.9,
+          "code_smells": 4,
+          "analysis": "a95d8aca-2e06-4df4-98dd-c1bd8fe8dde3",
+          "sha": "415d47806d95f789b09bbfaf5b5a7aae308ce1bb",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=a95d8aca-2e06-4df4-98dd-c1bd8fe8dde3"
+        },
+        {
+          "at": "2026-12-04T06:14:23.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 90.9,
+          "code_smells": 4,
+          "analysis": "2648c3d2-ea85-44af-a843-1e3ae9de75c1",
+          "sha": "55544892b69477dd37fb6a075673961731d9e6d8",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=2648c3d2-ea85-44af-a843-1e3ae9de75c1"
+        },
+        {
+          "at": "2026-12-04T06:18:34.000Z",
+          "url": "https://sonarcloud.io/project/activity?id=amazing-source_nuit-de-l-info",
+          "vulnerabilities": 0,
+          "duplicated_lines_density": 0.6,
+          "bugs": 0,
+          "coverage": 90.9,
+          "code_smells": 4,
+          "analysis": "487b4bc9-9a74-4cf5-9201-67a76e6d8bff",
+          "sha": "2f8b1f757835c2373dfec06097367a8a8913bd30",
+          "gate": "pass",
+          "gateUrl": "https://sonarcloud.io/api/qualitygates/project_status?analysisId=487b4bc9-9a74-4cf5-9201-67a76e6d8bff"
+        }
+      ],
       "deployments": [],
       "mainWorkflow": "TPS Challenge — Appel de l'usine qualité",
       "inventory": {
@@ -4221,289 +5106,14 @@
         ],
         "issues": []
       },
-      "qualityHistory": [
-        {
-          "at": "2026-12-03T18:30:00+00:00",
-          "coverage": 18.4,
-          "sha": "f23501895391d7a6e8f42d52099863f719966a3b",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T19:45:00+00:00",
-          "coverage": 18.4,
-          "sha": "33c2854f1ab610556492c968637e2b7143f99e93",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T20:15:00+00:00",
-          "coverage": 19.3,
-          "sha": "c5533ee23d6ad347326d04ce5201d20583a33d4d",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T20:30:00+00:00",
-          "coverage": 19.1,
-          "sha": "e11b682522818d47979a8649dbab85f9226fc36a",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T20:45:00+00:00",
-          "coverage": 22.6,
-          "sha": "ce041f8d20dd0b5fd75dbec407cbb32888ae5edb",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T21:00:00+00:00",
-          "coverage": 24.3,
-          "sha": "4c3d57ed0e1a8c23135fec32856711dfe26d2406",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T21:15:00+00:00",
-          "coverage": 36.3,
-          "sha": "0582df65e81800147e90bc3e3337de0ee1370c10",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T21:30:00+00:00",
-          "coverage": 38.7,
-          "sha": "f62afeaa3d642db3738ec1ad04cc297fa57b6229",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T21:45:00+00:00",
-          "coverage": 39.9,
-          "sha": "643baee17e324b83bd1fd60c559b5318389e13b6",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T22:00:00+00:00",
-          "coverage": 40.2,
-          "sha": "56409a9ed6455e468ee86b17f739610c4ceb036e",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T22:15:00+00:00",
-          "coverage": 42.4,
-          "sha": "7110b23c1be342bbbf48626b9d8b8fe72b199ae6",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T22:30:00+00:00",
-          "coverage": 51.9,
-          "sha": "1f67959e857d8365cb225902c3eff0ed47dcf46b",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T22:45:00+00:00",
-          "coverage": 54.5,
-          "sha": "b83dbdc43a2fa26571d00c0e2d6f97e748d71fab",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T23:00:00+00:00",
-          "coverage": 53.5,
-          "sha": "d769abf109089898a1e70702d7d02d15f36d35f2",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T23:15:00+00:00",
-          "coverage": 53.4,
-          "sha": "7cea7c611a94b1565382e291e7d75b23559d73f0",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T23:30:00+00:00",
-          "coverage": 51.3,
-          "sha": "1eb3169f7545c74d365e8c5a420c53307f478ae9",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-03T23:45:00+00:00",
-          "coverage": 51.2,
-          "sha": "e26a3a65442fa42a365443c0da5e384af34cb81b",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T00:00:00+00:00",
-          "coverage": 51.2,
-          "sha": "29c821765a0affa6163dc0a9068e4ce285c2be49",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T00:15:00+00:00",
-          "coverage": 51.2,
-          "sha": "5944fe08bb7a7441398bf2a49b3cc6eeb25b5bd7",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T00:30:00+00:00",
-          "coverage": 78.6,
-          "sha": "b6f5e2ad57cf83112cc67326a5ff765a69f25cf9",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T00:45:00+00:00",
-          "coverage": 78.6,
-          "sha": "a0514149f8a768b039b90f4ec6251b8dad5b7015",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T01:00:00+00:00",
-          "coverage": 77.9,
-          "sha": "70a8bf6fb4879149b149ae6011c6b24c0763b182",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T01:15:00+00:00",
-          "coverage": 77.9,
-          "sha": "aec84cdb56ac7132ff9d1ccae68a6391505a94d0",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T01:30:00+00:00",
-          "coverage": 79.2,
-          "sha": "ffc18ef5d0fa52ef1984335de033ce71f517190d",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T01:45:00+00:00",
-          "coverage": 80.6,
-          "sha": "7e8fe850a80543286d422f458ab3e10e495a7c07",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T02:00:00+00:00",
-          "coverage": 80.6,
-          "sha": "89b931f8ebff23e89b707ecd4ffee077b24e69dc",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T02:15:00+00:00",
-          "coverage": 82.6,
-          "sha": "8b781fd30f91fff923c01c5e23d49b8dcbdd0743",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T02:30:00+00:00",
-          "coverage": 82.6,
-          "sha": "e802f236569019eec6e4aed35a2db5ff048dd4e2",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T02:45:00+00:00",
-          "coverage": 82.6,
-          "sha": "bfe20e7bca2c4d395c68b07f5224b6e7d1206888",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T03:00:00+00:00",
-          "coverage": 83.7,
-          "sha": "bacb394c5c3ac04df09c19a79810f4e22b2fb0cf",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T03:15:00+00:00",
-          "coverage": 83.7,
-          "sha": "98f6bd4963bca69353242af3a72df43d5e651c9f",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T03:30:00+00:00",
-          "coverage": 83.7,
-          "sha": "55e1eb979e24f51a272979ab04edf23bb259985a",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T03:45:00+00:00",
-          "coverage": 86.7,
-          "sha": "defdc234d4e96c021a2420c2aedfde1bdd00e664",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T04:00:00+00:00",
-          "coverage": 88.4,
-          "sha": "8d11687e94e55e567b0d8be8bc75af3e62687d76",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T04:15:00+00:00",
-          "coverage": 88.4,
-          "sha": "a49332c568f59ecf1d89fb91084a05c5a032b224",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T04:30:00+00:00",
-          "coverage": 88.4,
-          "sha": "86bdb33fe13a6cb362c612398b0a6d833a36bacf",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T04:45:00+00:00",
-          "coverage": 88.4,
-          "sha": "8d4372e54259199144efa2029b9969bdd90252d0",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T05:00:00+00:00",
-          "coverage": 88.4,
-          "sha": "a15593218c644da25444d005fef7b9d075b1f1f5",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T05:15:00+00:00",
-          "coverage": 90.3,
-          "sha": "ece173837ea890f6e7cadbf592559d94825a3346",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T05:30:00+00:00",
-          "coverage": 90.3,
-          "sha": "ea33fb3f1b1a5e03224b079e2deb62ee0a9358da",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T05:45:00+00:00",
-          "coverage": 90.3,
-          "sha": "9646a5c44fb4363f4ba5bae0bf1f10d3f6ba8bc5",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T06:00:00+00:00",
-          "coverage": 90.6,
-          "sha": "43c1b604434c9a9178b3f3eb41177509c88efb63",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T06:15:00+00:00",
-          "coverage": 90.9,
-          "sha": "2f8b1f757835c2373dfec06097367a8a8913bd30",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T06:30:00+00:00",
-          "coverage": 90.9,
-          "sha": "55544892b69477dd37fb6a075673961731d9e6d8",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T06:45:00+00:00",
-          "coverage": 90.9,
-          "sha": "415d47806d95f789b09bbfaf5b5a7aae308ce1bb",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T07:00:00+00:00",
-          "coverage": 90.9,
-          "sha": "707130b3a11a4936ff0bc35592899088216a2b5c",
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/rescan-20261211T143636Z.json"
-        },
-        {
-          "at": "2026-12-04T07:05:26.676154+00:00",
-          "coverage": 90.9,
-          "url": "https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/leaderboard.json"
-        }
-      ]
+      "sonarGate": {
+        "at": "2026-12-04T06:18:34.000Z",
+        "url": "https://sonarcloud.io/dashboard?id=amazing-source_nuit-de-l-info",
+        "analysis": "487b4bc9-9a74-4cf5-9201-67a76e6d8bff",
+        "sha": "2f8b1f757835c2373dfec06097367a8a8913bd30",
+        "gate": "pass"
+      },
+      "sonarCollectedAt": "2026-12-13T22:54:57.755Z"
     },
     {
       "repo": "amazing-source/testhunch",

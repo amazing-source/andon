@@ -1,0 +1,13 @@
+{
+  "output": "data/security.json",
+  "reports": [
+    {
+      "repo": "amazing-source/nuit-de-l-info",
+      "scope": "repository",
+      "workflow": "appeler-tps-challenge.yml",
+      "branch": "main",
+      "artifact": "trivy-report",
+      "complete": true
+    }
+  ]
+}

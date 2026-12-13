@@ -18,6 +18,7 @@
     "rescan": "node src/rescan.mjs",
     "test": "node --test",
     "collect": "node src/collect.mjs",
-    "inventory": "node src/inventory.mjs"
+    "reports:sync": "node src/inventory.mjs",
+    "reports:watch": "node src/inventory.mjs --watch"
   }
 }

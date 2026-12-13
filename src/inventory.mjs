@@ -3,6 +3,7 @@ import {readFile,mkdir,mkdtemp,open,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
+import {setTimeout as pause} from 'node:timers/promises';
 import {dirname,resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {atomicJSON} from './collect.mjs';
@@ -41,8 +42,9 @@ export function trivyReport(report,options) {
   if(!production && report.Metadata?.Commit && version!==report.Metadata.Commit)throw Error('Commit du rapport différent de la version déclarée');
   if(report.Metadata?.RepoURL?.startsWith('https://github.com/')&&
      report.Metadata.RepoURL.toLowerCase().replace(/\.git$/,'')!=='https://github.com/'+repo.toLowerCase())throw Error('Dépôt différent du rapport');
+  const digests=report.Metadata?.RepoDigests;
   if(production && (!/(?:^|@)sha256:[a-f0-9]{64}$/.test(version) ||
-      !(report.Metadata?.RepoDigests?.includes(version)||report.Metadata?.ImageID===version)))throw Error('Digest de production différent ou absent du rapport');
+      !((Array.isArray(digests)&&digests.includes(version))||report.Metadata?.ImageID===version)))throw Error('Digest de production différent ou absent du rapport');
   const packages=new Set(),findings=new Map();
   let missing=0;
   for(const result of report.Results){
@@ -147,7 +149,13 @@ export async function ingest(path) {
   }finally{await lock.close();await rm(output+'.lock',{force:true});}
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
-  ingest(process.argv[2]||'data/inventory.json').then(state=>{
-    console.log(state.scans.length+' rapports · '+new Set(state.issues.filter(i=>!i.closed).map(i=>i.id)).size+' alertes distinctes ouvertes');
-  }).catch(e=>{console.error(e.message);process.exitCode=1;});
+  const watch=process.argv[2]==='--watch';
+  const path=process.argv[watch?3:2]||'data/reports.json';
+  do{
+    try{
+      const state=await ingest(path);
+      console.log(new Date().toISOString(),state.scans.length+' rapports · '+new Set(state.issues.filter(i=>!i.closed).map(i=>i.id)).size+' alertes distinctes ouvertes');
+    }catch(e){console.error(e.message);if(!watch)process.exitCode=1;}
+    if(watch)await pause(15*60000);
+  }while(watch);
 }

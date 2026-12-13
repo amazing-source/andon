@@ -30,6 +30,13 @@ const snapshot=(projects,day=2)=>({schema:1,capturedAt:at(day),projects});
 
 test('parc réel, borne de traçabilité, seuils et absence de note sans Sonar',()=>{
   const [a,b]=fleet(demo).rows;
+  const source=demo.projects[0];
+  assert.equal(source.measures.length,68);
+  assert.equal(new Set(source.measures.map(x=>x.sha)).size,68);
+  assert.ok(source.measures.every(m=>m.analysis&&m.gateUrl&&source.main.some(x=>x.sha===m.sha&&x.gate===m.gate)));
+  assert.deepEqual(['fail','pass','unknown'].map(g=>source.measures.filter(x=>x.gate===g).length),[38,29,1]);
+  assert.equal(source.sonarGate.sha,source.measures.at(-1).sha);
+  assert.equal(source.sonarGate.gate,a.gate.result);
   assert.equal(a.score,96.7);
   assert.deepEqual(a.interval,[83.9,96.7]);
   assert.deepEqual([a.delta,a.checked,a.merged,a.sla.eligible,a.sla.timely],[72.5,26,72,3,2]);
@@ -153,4 +160,20 @@ test('mode Sonar seul et gate lié à une analyse datée, sans inventer un run G
   assert.equal(view.rows[0].priority,'action');
   assert.equal(view.rows[0].checked,0);
   assert.equal(view.rows[0].weight,70);
+});
+
+test('historique Sonar · réutilisation des analyses connues et relecture de la plus récente',async()=>{
+  const queries=[];
+  const options={host:'https://example.invalid/',key:'test',gateHistory:true};
+  const client=async (path,params)=>{
+    if(path.endsWith('search_history'))return {measures:[{metric:'coverage',history:[1,2].map(n=>({date:at(n),value:55}))}]};
+    if(path.endsWith('search'))return {paging:{total:2,pageSize:1},analyses:[{date:at(3-params.p),key:'A'+params.p,revision:'a'.repeat(40)}]};
+    queries.push(params.analysisId);
+    return {projectStatus:{status:params.analysisId==='A1'?'OK':'ERROR'}};
+  };
+  const first=await collectSonar(options,client);
+  assert.deepEqual(first.measures.map(x=>x.gate),['fail','pass']);
+  const second=await collectSonar(options,client,first);
+  assert.deepEqual(second,first);
+  assert.deepEqual(queries,['A1','A2','A1']);
 });

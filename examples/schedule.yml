@@ -1,0 +1,25 @@
+# À ajouter au workflow qui produit déjà l'artefact trivy-report.
+# Conserver son job de scan et ses permissions. Remplacer tps-challenge par son identifiant.
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [security-advisory]
+jobs:
+  # Le job existant tps-challenge est conservé ici dans le workflow de l'application.
+  alerte-andon:
+    if: ${{ !cancelled() }}
+    needs: tps-challenge
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Lire le rapport du même run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name trivy-report
+      - uses: amazing-source/andon@614443e19924a4cd96e709804d23adcfa9c6eb91
+        with:
+          report: trivy-report.json

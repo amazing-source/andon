@@ -78,7 +78,7 @@ export async function pages(request, path, query={}, key) {
   }
 }
 
-export async function collectSonar(options,client) {
+export async function collectSonar(options,client,previous) {
   if (!options) return {measures:[]};
   const request = client||api(options.host,process.env[options.tokenEnv || 'SONAR_TOKEN']);
   const grouped = new Map();
@@ -97,15 +97,42 @@ export async function collectSonar(options,client) {
     if (!body.paging || page*body.paging.pageSize>=body.paging.total) break;
   }
   const result={measures:[...grouped.values()]};
-  if(options.gate===true){
-    const list=await request('api/project_analyses/search',{project:options.key,ps:1});
-    const analysis=list.analyses?.[0];
+  if(options.gate===true || options.gateHistory===true){
+    let analysis;
+    for(let page=1; ;page++){
+      const list=await request('api/project_analyses/search',{project:options.key,p:page,ps:100});
+      if(!Array.isArray(list.analyses))throw Error('Réponse des analyses Sonar incomplète');
+      if(page===1)analysis=list.analyses[0];
+      for(const row of list.analyses){
+        if(!Number.isFinite(stamp(row.date)))continue;
+        const point=grouped.get(new Date(row.date).toISOString());
+        if(point && row.key){
+          point.analysis=row.key;
+          if(/^[a-f0-9]{40,64}$/i.test(row.revision))point.sha=row.revision;
+        }
+      }
+      if(!list.paging || !list.analyses.length || page*list.paging.pageSize>=list.paging.total)break;
+    }
+    const known=new Map((previous?.measures||[]).filter(m=>m.analysis&&m.gate).map(m=>[m.analysis,m.gate]));
+    async function verdict(key){
+      const {projectStatus}=await request('api/qualitygates/project_status',{analysisId:key});
+      return ({OK:'pass',ERROR:'fail'})[projectStatus?.status]||'unknown';
+    }
     if(analysis?.key && Number.isFinite(stamp(analysis.date))){
-      const {projectStatus}=await request('api/qualitygates/project_status',{analysisId:analysis.key});
       const url=new URL('dashboard',options.host.replace(/\/?$/,'/'));
       url.searchParams.set('id',options.key);
-      result.sonarGate={at:new Date(analysis.date).toISOString(),url:url.href,analysis:analysis.key,
-        gate:({OK:'pass',ERROR:'fail'})[projectStatus?.status]||'unknown'};
+      result.sonarGate={at:new Date(analysis.date).toISOString(),url:url.href,analysis:analysis.key,sha:analysis.revision,
+        gate:await verdict(analysis.key)};
+      known.set(analysis.key,result.sonarGate.gate);
+    }
+    if(options.gateHistory===true){
+      for(const m of result.measures){
+        if(!m.analysis)continue;
+        m.gate=known.get(m.analysis)||await verdict(m.analysis);
+        const url=new URL('api/qualitygates/project_status',options.host.replace(/\/?$/,'/'));
+        url.searchParams.set('analysisId',m.analysis);
+        m.gateUrl=url.href;
+      }
     }
   }
   return result;
@@ -158,7 +185,7 @@ export async function collectProject(options, previous, request) {
   if(!validPolicy(options.policy))throw Error('Seuils de pilotage invalides · '+repo);
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !team) throw Error('Dépôt ou équipe invalide');
   if(options.github===false){
-    const sonar=await collectSonar(options.sonar);
+    const sonar=await collectSonar(options.sonar,undefined,previous);
     return {repo,team,branch,goals:options.goals,policy:options.policy,contact:options.contact,
       pulls:[],deployments:[],main:[],...sonar,scope:options.sonar?'SonarQube':'Suivi des scans CI'};
   }
@@ -244,7 +271,7 @@ export async function collectProject(options, previous, request) {
   }
   for (const p of pulls) retain(p.checks,old.get(p.number)?.checks,c=>c.workflow===options.prWorkflow);
   if (options.mainWorkflow) retain(main,previous?.main,c=>(c.workflow||previous.mainWorkflow)===options.mainWorkflow);
-  const sonar=await collectSonar(options.sonar);
+  const sonar=await collectSonar(options.sonar,undefined,previous);
   return {repo,team,branch,contact:options.contact,policy:options.policy,goals:options.goals,mainWorkflow:options.mainWorkflow,stats,pulls,main,...sonar,deployments,
     productionWindow:options.productionWindow,
     productionNote:options.productionWorkflow ? 'Jobs de production réussis sur la branche configurée. Le délai relie le commit de tête à la fin de son premier déploiement observé. Les interventions en production restent à qualifier.' : undefined,

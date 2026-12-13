@@ -16,10 +16,10 @@ function qualityStatus(project,end,policy) {
   const goals={...defaults,...project.goals};
   const analysis=analyze([project],{...window,to:end,goals});
   const ordered=list=>list.filter(x=>stamp(x.at)<=end).sort((a,b)=>stamp(a.at)-stamp(b.at));
-  const last=ordered([...(project.main||[]),...(project.sonarGate?[project.sonarGate]:[])]).at(-1);
+  const last=ordered([...(project.sonarGate?[project.sonarGate]:[]),...(project.main||[])]).at(-1);
   const gate=last?{at:last.at,result:last.gate||'unknown',unresolved:last.unresolvedPaths||0,
     url:last.url||'https://github.com/'+project.repo+'/actions/runs/'+last.id+(last.job?'/job/'+last.job:'')}:null;
-  const measures=ordered([...(project.qualityHistory||[]),...(project.measures||[])]
+  const measures=ordered([...(project.measures||[])]
     .filter(x=>Number.isFinite(x.coverage)&&x.coverage>=0&&x.coverage<=100));
   const latest=measures.at(-1),start=measures.find(x=>stamp(x.at)>=window.from);
   const delta=start && start!==latest?shortNumber(latest.coverage-start.coverage):null;
@@ -48,11 +48,12 @@ function qualityStatus(project,end,policy) {
     interval=[passed,passed+final.length-checked.length].map(n=>shortNumber(100*(rest+20*n/final.length)/base));
   }
   const reasons=[];
+  if(gate && latest?.sha && last.sha && latest.sha!==last.sha)reasons.push('Rapprocher le verdict et la couverture du même commit');
   if(!current)reasons.push('Vérifier le dernier verdict Sonar de la branche');
   if(!measured)reasons.push('Actualiser la couverture globale');
   if(gate?.unresolved)reasons.push('Vérifier les '+gate.unresolved+' chemins non résolus du rapport de couverture');
   if(checks!==null&&checks<policy.checks)reasons.push('Retrouver les contrôles de '+(final.length-checked.length)+' fusions sans verdict sur le dernier SHA');
-  return {score,interval,weight,parts,gate,coverage:latest||null,start,delta,
+  return {score,interval,weight,parts,gate,coverage:latest||null,start,delta,from:window.from,
     passed,checked:checked.length,merged:final.length,failures,checks,reasons,
     sla:{timely:sla.timely.length,eligible:sla.eligible,pending:sla.pending.length,seconds:goals.recovery},
     byType:Object.fromEntries(analysis.breakdown.map(b=>[b.type,b.items.length]))};
@@ -79,7 +80,7 @@ export function fleet(data,reference=data.capturedAt) {
     }
     const actions=[];
     if(q.gate?.result==='fail')actions.push('Corriger le Quality Gate de la branche');
-    if(q.failures.length)actions.push('Revoir '+q.failures.length+' fusion(s) avec un dernier verdict rouge');
+    if(q.failures.length)actions.push('Revoir les fusions avec un dernier verdict rouge ('+q.failures.length+')');
     if(q.score!==null && q.score<policy.target)actions.push('Revoir '+q.parts.filter(x=>x.ratio!==null&&x.ratio<1).sort((a,b)=>
       b.weight*(1-b.ratio)-a.weight*(1-a.ratio))[0].label.toLowerCase());
     const verify=[...q.reasons];
