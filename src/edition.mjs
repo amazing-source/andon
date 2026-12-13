@@ -28,11 +28,12 @@ export function projectEdition({board,history,scan,replay},registrations) {
       const samples=scan.teams.find(b=>same(b,a)).snapshots;
       const seen=new Set(), series=[];
       for (const s of samples) {
-        const q=s.quality_breakdown, time=Date.parse(s.commit_date);
+        const q=s.quality_breakdown, time=Date.parse(s.slot);
         if (!s.sha || s.sha!==s.analysis_sha || seen.has(s.sha) || !(time>=start && time<=end)
           || !q || !Number.isFinite(q.coverage_percent)) continue;
         seen.add(s.sha);
-        series.push({at:s.commit_date,sha:s.sha,coverage:q.coverage_percent,debt:q.technical_debt_ratio_percent});
+        // Le créneau date la mesure historique. Le SHA désigne le commit retenu pour la grille.
+        series.push({at:s.slot,commitAt:s.commit_date,sha:s.sha,coverage:q.coverage_percent,debt:q.technical_debt_ratio_percent});
       }
       series.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)||a.sha.localeCompare(b.sha));
       const points=history[a.team].filter(h=>h.scoring_version===2 && Number.isFinite(h.qualite)

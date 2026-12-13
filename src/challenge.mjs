@@ -5,12 +5,15 @@ export const round2=n=>Math.round(n*100)/100;
 const average=a=>a.length?a.reduce((n,x)=>n+x,0)/a.length:null;
 const rating=x=>({A:1,B:0.6,C:0.3,D:0,E:0})[x]??null;
 const fraction=(value,goal)=>Number.isFinite(value)?Math.min(1,Math.max(0,value/goal)):null;
-export function scoreEvidence(project,goals=challengeDefaults) {
+export function scoreEvidence(project,goals=challengeDefaults,end=Infinity) {
   const {final:f,series,points}=project;
   const buckets=new Map();
   for (const x of series) {
     if (!Number.isFinite(x.coverage)) continue;
-    const h=Math.floor(stamp(x.at)/3600000);
+    // Fenêtre fermée à droite. Le dernier relevé à 08:00 appartient à 07:00–08:00.
+    const time=stamp(x.at);
+    if (!Number.isFinite(time)||time>end) continue;
+    const h=Math.floor((time===end?time-1:time)/3600000);
     if (!buckets.has(h)) buckets.set(h,[]);
     buckets.get(h).push(x.coverage);
   }
@@ -99,9 +102,14 @@ export function ranking(edition,github,goals=challengeDefaults) {
     const activity=byId.get(t.id);
     if (!activity) throw Error('Dépôt absent du relevé GitHub · '+t.id);
     const pr=inspectPractice(activity,stamp(edition.to),goals);
-    const score=includeProtection(scoreEvidence(t,goals),pr,goals.prWeight??0);
+    const score=includeProtection(scoreEvidence(t,goals,stamp(edition.to)),pr,goals.prWeight??0);
     return {...t,repo:activity.repo,score,pr};
-  }).sort((a,b)=>b.score.low-a.score.low||a.id-b.id);
+  });
+  return rankScores(ranked);
+}
+
+function rankScores(ranked) {
+  ranked.sort((a,b)=>b.score.low-a.score.low||a.id-b.id);
   for (const row of ranked) {
     const rest=ranked.filter(t=>t!==row);
     row.rank=1+rest.filter(t=>t.score.low>row.score.low).length;
@@ -109,6 +117,40 @@ export function ranking(edition,github,goals=challengeDefaults) {
     row.worst=1+rest.filter(t=>t.score.high>row.score.low).length;
   }
   return ranked;
+}
+
+// Le périmètre des PR et la photographie de livraison restent fixes.
+// Seule la durée d'observation des deux composantes historiques varie.
+export function compareHorizons(edition,ranked,goals=challengeDefaults) {
+  const end=stamp(edition.to), duration=(end-stamp(edition.from))/3600000;
+  const horizons=[duration,...[8,6,4].filter(h=>h<duration)];
+  const byId=new Map(ranked.map(t=>{
+    const h=t.score.hours;
+    const growth=h.length>=2?round2(h.at(-1).median-h[0].median):null;
+    return [t.id,{growth,windows:[]}];
+  }));
+  for (const hours of horizons) {
+    const inside=x=>stamp(x.at)>=end-hours*3600000&&stamp(x.at)<=end;
+    const results=hours===duration?ranked:rankScores(ranked.map(t=>{
+      const points=t.points.filter(inside),series=t.series.filter(inside);
+      const base=scoreEvidence({final:t.final,points,series},goals,end);
+      return {id:t.id,points,score:includeProtection(base,t.pr,goals.prWeight??0)};
+    }));
+    for (const t of results) {
+      const {low,high}=t.score;
+      const ties=results.filter(x=>x.rank===t.rank).length;
+      byId.get(t.id).windows.push({hours,low,high,rank:t.rank,best:t.best,worst:t.worst,ties,
+        hoursObserved:t.score.hours.length,readings:t.points.length});
+    }
+  }
+  return byId;
+}
+
+// Reconstitution de la version initiale pour mesurer l'effet de la correction d'horloge.
+export function originalTiming(edition) {
+  return rankScores(edition.projects.map(t=>({
+    id:t.id,score:scoreEvidence({...t,series:t.series.map(x=>({...x,at:x.commitAt}))})
+  })));
 }
 
 export function priority(row,goals) {

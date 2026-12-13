@@ -11,18 +11,24 @@
 | Question | Réponse sur l’édition 2026 |
 |---|---|
 | Qui a été couvert ? | 62 inscriptions, 61 lignes publiées et 57 dépôts GitHub distincts. Chaque alias reste consultable. |
-| Peut-on départager tout le monde ? | 32 résultats complets et 25 fourchettes. Itherys, X-Mind et La nuit du VibeCode atteignent ensemble le plafond de 100. Le barème ne peut pas les départager. |
+| Peut-on départager tout le monde ? | 33 résultats complets et 24 fourchettes. Itherys, X-Mind et La nuit du VibeCode atteignent ensemble le plafond de 100. Le barème ne peut pas les départager. |
 | Les PR sont-elles observables ? | 1 897 PR, dont 1 686 fusionnées. Sur 1 062 fusions avec contrôle du dernier SHA, 12 ont pour dernier verdict observé un rouge. |
 | Le vert revient-il avant la fusion ? | 113 épisodes rouges, 93 retours observés, dont 85 suivis d’une fusion. Les autres PR peuvent avoir été fermées ou laissées ouvertes. |
 | Quel travail est livré ? | Suggestions sur les fusions selon leurs titres et étiquettes. 549 fonctionnalités, 190 correctifs, 168 changements de maintenance, 123 de documentation et 656 à qualifier. Aucun point au volume. |
 
 Le barème indépendant accorde 60 points à la livraison et 40 au maintien de la qualité. La simulation permet de réserver une part du total à la protection avant fusion. Les décisions du jury, la valeur fonctionnelle et la performance individuelle restent hors du calcul. Les résultats décrivent les preuves disponibles.
 
+## Quelle confiance accorder au rang ?
+
+Le [rapport de sensibilité](reports/sensibilite.md) compare les 57 dépôts sur quatre périodes. À la livraison, 30 dépôts atteignent le plafond de 60 points. Le suivi dans le temps les départage. L’équipe 1 of 1’s est 27ᵉ sur la nuit complète et 15ᵉ sur les six dernières heures. Elle partage la première place avec 15 autres équipes si le suivi se limite aux quatre dernières heures. Un rang ne suffit donc pas pour juger la progression ou la réaction aux régressions.
+
+La première version du calcul regroupait les couvertures par heure de commit. L’utilisation des créneaux de mesure corrige le rang de 13 dépôts. Les deux résultats figurent dans le rapport.
+
 ## Démonstration du défi en deux minutes
 
 1. Dans **Défi Toyota 2026**, cliquer sur **Examiner ces équipes** puis sur un nom. Chaque heure de contrôle conduit à la preuve GitHub. Les fiches donnent aussi les inscriptions d’origine et la priorité de vérification.
-2. Ouvrir la [PR #89](https://github.com/amazing-source/nuit-de-l-info/pull/89) de **1 of 1’s**. Le [contrôle rouge](https://github.com/amazing-source/nuit-de-l-info/runs/144830486522) mesure 63,5 % de couverture du nouveau code, le [vert](https://github.com/amazing-source/nuit-de-l-info/runs/144833261003) 81,2 % au commit suivant, 7 min 06 s plus tard. Le nouveau barème donne 87,92 points et le rang 27 à l’équipe, contre 94,22 points et le rang 7 à la source. La fiche explique le poids des premières heures sous la cible.
-3. Dans **Barème**, essayer **20 pts sur PR**. Pour cette équipe, 26 fusions sur 70 sont évaluables. Les 44 autres expliquent les bornes de 77,76 à 90,34 points. Réduire le délai à six minutes, puis observer **Comparaison des barèmes**. Les réglages du défi restent locaux à la page.
+2. Ouvrir la [PR #89](https://github.com/amazing-source/nuit-de-l-info/pull/89) de **1 of 1’s**. Le [contrôle rouge](https://github.com/amazing-source/nuit-de-l-info/runs/144830486522) mesure 63,5 % de couverture du nouveau code, le [vert](https://github.com/amazing-source/nuit-de-l-info/runs/144833261003) 81,2 % au commit suivant, 7 min 06 s plus tard. Le nouveau barème donne 87,50 points et le rang 27 à l’équipe, contre 94,22 points et le rang 7 à la source. La fiche explique le poids des premières heures sous la cible.
+3. Dans **Barème**, essayer **20 pts sur PR**. Pour cette équipe, 26 fusions sur 70 sont évaluables. Les 44 autres expliquent les bornes de 77,43 à 90 points. Réduire le délai à six minutes, puis observer **Comparaison des barèmes**. Les réglages du défi restent locaux à la page.
 4. Réinitialiser le barème et consulter **Changements**. Le classement récompense la qualité maintenue. Les durées, types de changements et échantillons servent à choisir une action à examiner collectivement.
 
 ## Approfondir les deux dépôts de démonstration
@@ -150,6 +156,6 @@ Les jauges décrivent les 30 derniers jours civils à la date du scrape. `ANDON_
 
 ## Vérification de cette version
 
-Les 30 tests couvrent notamment les seuils inclusifs, les épisodes encore dans le délai, les reprises au commit suivant, les relances, les SHA ambigus, les périmètres, les changements d’heure, la validation des instantanés, le rescannage des contrôles GitHub, les livraisons qualifiées et le serveur HTTP. Le test du serveur rapproche les huit requêtes du modèle Grafana des séries effectivement exposées.
+Les 32 tests couvrent notamment les seuils inclusifs, les épisodes encore dans le délai, les reprises au commit suivant, les relances, les SHA ambigus, les périmètres, les changements d’heure, la validation des instantanés, le rescannage des contrôles GitHub, les livraisons qualifiées et le serveur HTTP. Le test du serveur rapproche les huit requêtes du modèle Grafana des séries effectivement exposées.
 
 L’interface générée a aussi été parcourue avec jsdom pour les deux dépôts, les 57 fiches, les quatre tableaux du défi, les deux variantes de calcul, la PR #89, les filtres et les objectifs. Le rendu visuel en navigateur et les installations distantes SonarQube, Prometheus et Grafana restent à vérifier dans leur environnement. Les données GitHub de démonstration sont réelles. Le collecteur REST autonome a été testé par rejeu, la session de développement limitant les connexions réseau directes.

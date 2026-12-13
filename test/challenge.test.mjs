@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ranking,scoreEvidence,challengeDefaults,inspectPractice} from '../src/challenge.mjs';
+import {ranking,scoreEvidence,challengeDefaults,inspectPractice,compareHorizons,originalTiming} from '../src/challenge.mjs';
 import {scoreRows,competitionMetrics} from '../src/results.mjs';
 import edition from '../data/edition.json' with {type:'json'};
 import github from '../data/github.json' with {type:'json'};
@@ -26,7 +26,7 @@ test('toutes les inscriptions, tous les alias et toutes les lignes v2 ont une de
   assert.equal(nuit.published.replayRank,12);
   assert.equal(total(t=>t.points.length),1253);
   assert.equal(total(t=>t.series.length),1423);
-  assert.equal(rows.filter(t=>!t.score.missing.length).length,32);
+  assert.equal(rows.filter(t=>!t.score.missing.length).length,33);
 });
 
 test('classement scellé, ex æquo et intervalles pour les données manquantes',()=>{
@@ -38,7 +38,7 @@ test('classement scellé, ex æquo et intervalles pour les données manquantes',
     assert.equal(new Set(t.series.map(x=>x.sha)).size,t.series.length);
     assert.ok(t.points.every(x=>Date.parse(x.at)<=Date.parse(edition.to)));
   }
-  assert.deepEqual([nuit.rank,nuit.worst,nuit.score.low,nuit.score.delivery,nuit.score.achieved],[27,30,87.92,60,18]);
+  assert.deepEqual([nuit.rank,nuit.worst,nuit.score.low,nuit.score.delivery,nuit.score.achieved],[27,31,87.5,60,18]);
   assert.deepEqual(scoreRows(rows),report.rows);
   const none=scoreEvidence({final:{},series:[],points:[]});
   assert.deepEqual([none.low,none.high],[0,100]);
@@ -54,7 +54,7 @@ test('les objectifs modifient les bons indicateurs, sans point par commit ou par
   assert.equal(strict.pr.onTime,1);
   assert.ok(strict.pr.protection<nuit.pr.protection);
   assert.throws(()=>ranking(edition,github,{...challengeDefaults,coverage:0}));
-  const hourly=scoreEvidence({final:{},points:[],series:[...nuit.series,...nuit.series]});
+  const hourly=scoreEvidence({final:{},points:[],series:[...nuit.series,...nuit.series]},challengeDefaults,Date.parse(edition.to));
   assert.equal(hourly.components.at(-1).value,nuit.score.components.at(-1).value);
 });
 
@@ -109,9 +109,38 @@ test('les métriques de l’édition sont agrégées par dépôt et omettent les
 test('variante PR · les fusions non observées élargissent les bornes, même sans PR',()=>{
   const variant=ranking(edition,github,{...challengeDefaults,prWeight:20});
   const t=variant.find(t=>t.id===nuit.id);
-  assert.deepEqual([t.score.low,t.score.high],[77.76,90.34]);
+  assert.deepEqual([t.score.low,t.score.high],[77.43,90]);
   assert.equal(t.score.simulation.low,7.43);
   const only=ranking(edition,github,{...challengeDefaults,prWeight:100});
   assert.ok(only.filter(t=>!t.pr.merged).every(t=>t.score.low===0&&t.score.high===100));
   assert.throws(()=>ranking(edition,github,{...challengeDefaults,prWeight:101}));
+});
+
+test('créneaux de mesure et commits restent distincts, sans heure supplémentaire à la clôture',()=>{
+  const old=originalTiming(edition);
+  assert.equal(old.find(t=>t.id===nuit.id).score.low,87.92);
+  assert.equal(rows.filter(t=>old.find(x=>x.id===t.id).rank!==t.rank).length,13);
+  assert.equal(nuit.score.hours.length,13);
+  assert.equal(nuit.score.hours.at(-1).count,5);
+  assert.equal(Date.parse(nuit.series.at(-1).at),Date.parse(edition.to));
+  assert.equal(nuit.series.at(-1).commitAt,'2026-12-04T05:03:41+00:00');
+  assert.equal(nuit.score.hours.at(-1).hour*3600000,Date.parse(edition.to)-3600000);
+  const changes=nuit.series.map(s=>({...s,commitAt:edition.from}));
+  const value=scoreEvidence({...nuit,series:changes},challengeDefaults,Date.parse(edition.to));
+  assert.deepEqual(value,nuit.score);
+});
+
+test('sensibilité · les mêmes fenêtres sont appliquées aux 57 dépôts, les plafonds restent ex æquo',()=>{
+  const summary=compareHorizons(edition,rows);
+  assert.equal(summary.size,57);
+  assert.equal(rows.filter(t=>t.score.delivery===60).length,30);
+  assert.equal([...summary.values()].filter(t=>t.growth!=null).length,48);
+  assert.equal(summary.get(nuit.id).growth,72.5);
+  assert.deepEqual(summary.get(nuit.id).windows.map(x=>[x.hours,x.low,x.rank,x.ties]),
+    [[20,87.5,27,1],[8,94.98,22,1],[6,99.94,15,1],[4,100,1,16]]);
+  for(const t of rows) {
+    const windows=summary.get(t.id).windows;
+    assert.equal(windows[0].rank,t.rank);
+    for (const w of windows) assert.ok(w.hoursObserved<=w.hours&&w.low<=w.high&&w.best<=w.rank&&w.rank<=w.worst);
+  }
 });

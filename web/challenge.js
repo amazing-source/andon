@@ -1,5 +1,6 @@
 const archive=JSON.parse(document.getElementById('contest').textContent);
 const baseline=ranking(archive.edition,archive.github);
+let horizons=compareHorizons(archive.edition,baseline);
 const competitionView={rows:baseline,goals:{...challengeDefaults},query:'',scope:'all',tab:'ranking'};
 const fileProof=key=>'https://github.com/'+archive.source.repository+'/blob/'+archive.source.ref+'/'+(archive.source.files[key]||key);
 const checkProof=(t,c)=>'https://github.com/'+t.repo+'/runs/'+c.id;
@@ -58,7 +59,7 @@ function competitionTable(){
     compare:['Andon','Rang par défaut','Source v2','Score v2','Rescan','Score rescan','Éligible v2']
   };
   const hints={
-    ranking:'Classement par points documentés. Un intervalle indique des données manquantes. Chaque barre représente un relevé de qualité publié, en vert si la cible est atteinte.',
+    ranking:'Rang par points documentés. Un intervalle indique des données manquantes. Les barres vertes indiquent les relevés à la cible. Ouvrir une équipe pour comparer son rang sur plusieurs durées.',
     work:'Types suggérés à partir des titres et étiquettes des PR fusionnées. Le cycle va de l’ouverture à la fusion. Aucun point de volume.',
     recovery:'La protection porte sur le dernier SHA des PR fusionnées et évaluables. Les reprises incluent aussi les PR non fusionnées. Pas de bonus au nombre de rouges.',
     compare:'Les rangs v2 et du rescannage reprennent chaque liste publiée, doublons compris. Le rang par défaut permet de comparer votre simulation à Andon.'
@@ -96,6 +97,7 @@ function applyThresholds(values) {
   const view=competitionView;
   view.goals=Object.fromEntries(Object.entries(values).map(([k,v])=>[k,Number(v)]));
   view.rows=ranking(archive.edition,archive.github,view.goals);
+  horizons=compareHorizons(archive.edition,view.rows,view.goals);
   modal.close();render();notify('Résultats recalculés pour tous les dépôts.');
 }
 function checkLabel(t,c) {
@@ -112,6 +114,21 @@ function recoveryDetails(t) {
     <p>Protection · ${pct(pr.protection)} sur ${pr.evaluated} / ${pr.merged} fusions. ${pr.redAtMerge} dernier(s) SHA au rouge. Couverture des observations · ${pct(pr.observed)}.</p>
     ${t.repo==='amazing-source/nuit-de-l-info'&&data.projects.some(p=>p.repo===t.repo)?`<div class="actions">${action('Examiner les journaux du scanner','inspectLocal:'+t.id,'incidents')}</div>`:''}`;
 }
+function horizonDetails(t) {
+  const {growth,windows}=horizons.get(t.id);
+  const {rows}=competitionView;
+  const full=rows.filter(x=>x.score.delivery===60);
+  const peers=full.filter(x=>x.rank<t.rank).length;
+  const samples=t.score.hours;
+  const progress=growth==null?'Deux heures documentées sont nécessaires pour comparer les couvertures.':
+    `La couverture médiane passe de ${pct(samples[0].median)} à ${pct(samples.at(-1).median)} entre la première et la dernière heure renseignée (${growth>0?'+':''}${number(growth,2)} points).`;
+  return `<h3>Pourquoi ce rang ?</h3>
+    <p>${full.length} dépôts sur ${rows.length} obtiennent 60/60 à la livraison. ${t.score.delivery===60?`Parmi eux, ${peers} vous précèdent au classement. `:''}${progress}</p>
+    <p>Seule la période étudiée pour les 40 points de suivi change. Toutes les équipes gardent les mêmes cibles, la même livraison et les mêmes contrôles de PR.</p>
+    ${table(['Période de suivi','Score / 100','Rang','Dépôts à ce rang','Heures observées','Relevés v2'],
+      windows.map((x,i)=>`<tr><td>${i?'Dernières '+x.hours+' h':'Défi entier'}</td><td>${number(x.low,2)}${x.low===x.high?'':' – '+number(x.high,2)}</td><td>#${x.rank}</td><td>${x.ties}</td><td>${x.hoursObserved}</td><td>${x.readings}</td></tr>`))}
+    <p class="contest-foot">Pour chaque période, le rang utilise la borne basse du score. Les équipes qui atteignent le plafond sont à égalité. La progression brute peut favoriser un départ très bas et ne donne aucun bonus.</p>`;
+}
 function scoreDetails(t) {
   const {score:s,final:f,points}=t;
   const measures={gate:f.gate==='pass'?'Validé':'0 publié · verdict indéterminé',
@@ -122,14 +139,15 @@ function scoreDetails(t) {
   return `<h3>Décomposition du score · ${scoreText(t)} / 100</h3><p>Dernière publication le ${when(f.at)}. Rang possible de ${t.best} à ${t.worst} selon les données manquantes des dépôts.</p>
     ${s.simulation?`<div class="result">${100-s.simulation.weight} % du barème de base (${number(s.simulation.baseLow,2)} à ${number(s.simulation.baseHigh,2)}) + ${number(s.simulation.low,2)} à ${number(s.simulation.high,2)} points de protection sur ${s.simulation.weight}. ${t.pr.merged-t.pr.evaluated} fusion(s) sans verdict exploitable.</div>`:''}
     ${table(['Critère','Mesure','Points','Maximum'],s.components.map(m=>`<tr><td>${m.label}</td><td>${esc(measures[m.key]??'—')}</td><td>${m.value==null?tag('Indéterminé'):number(m.value,2)}</td><td>${m.max}</td></tr>`))}
+    ${horizonDetails(t)}
     <h3>Qualité publiée pendant la nuit</h3><div class="detail-trace">${spark(t)}</div>
     <p>${number(points[0]?.quality,2)} → ${number(points.at(-1)?.quality,2)} sur 60. Une barre par relevé, sans interpolation. L’instantané final du jury peut être postérieur à la clôture.</p>
     <details><summary>${points.length} relevés de qualité · ${link(fileProof('history'),'Historique v2')}</summary>
       ${table(['Heure','Qualité / 60'],points.map(x=>`<tr><td>${when(x.at)}</td><td>${number(x.quality,2)}</td></tr>`))}</details>
     <details><summary>${t.series.length} mesures de couverture pour ${t.slots} créneaux · ${link(fileProof('scan'),'Rescannage')}</summary>
-      <p>Les heures sont celles des commits. Une analyse recopiée peut décrire plusieurs commits. Le délai de reprise est mesuré séparément sur les contrôles GitHub.</p>
+      <p>Les heures de suivi sont celles des créneaux de rescannage. Le commit associé peut avoir une heure différente. Une mesure peut être reprise sur plusieurs créneaux. Le relevé de clôture est inclus dans la dernière heure.</p>
       ${s.hours.length?table(['Heure de Paris','SHA distincts','Couverture médiane'],s.hours.map(x=>`<tr><td>${when(x.hour*3600000)}</td><td>${x.count}</td><td>${pct(x.median)}</td></tr>`)):''}
-      ${table(['Horodatage','Commit','Couverture','Ratio de dette'],t.series.map(x=>`<tr><td>${when(x.at)}</td><td>${link('https://github.com/'+t.repo+'/commit/'+x.sha,x.sha.slice(0,8))}</td><td>${pct(x.coverage)}</td><td>${pct(x.debt)}</td></tr>`))}</details>`;
+      ${table(['Créneau','Heure du commit','Commit associé','Couverture','Ratio de dette'],t.series.map(x=>`<tr><td>${when(x.at)}</td><td>${when(x.commitAt)}</td><td>${link('https://github.com/'+t.repo+'/commit/'+x.sha,x.sha.slice(0,8))}</td><td>${pct(x.coverage)}</td><td>${pct(x.debt)}</td></tr>`))}</details>`;
 }
 function changeDetails(t,open) {
   const {pr}=t;

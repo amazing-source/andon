@@ -29,7 +29,7 @@ Le [règlement](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69
 - Le bonus de cinq points repose sur la durée des rouges dans le règlement. L’absence de rouge détecté et l’absence de rouge de plus de trente minutes sont deux conditions différentes. Le bonus de trois points nécessite une relation de révision. La preuve de filiation est disponible pour certains cas. Ni les trous de collecte ni le périmètre de la règle ne permettent d’attribuer automatiquement des bonus officiels.
 - Une équipe déjà au niveau cible peut n’avoir aucune pente ascendante. Andon valorise le maintien du niveau. Le volume de commits, les lignes de code, les horaires de travail et le nombre de problèmes créés n'apportent aucun point.
 
-## Barème commun, version 1
+## Barème commun, version 1.1
 
 Les poids sont un choix d’analyse explicite, modifiable dans le code. Les cibles et le poids des PR sont modifiables dans l’interface. Aucun poids n’a été appris sur le classement.
 
@@ -46,9 +46,17 @@ Les poids sont un choix d’analyse explicite, modifiable dans le code. Les cibl
 
 **Pourquoi ces trois dimensions ?** La livraison répond à la question de l’état final. Les relevés v2 montrent si la cible est atteinte assez tôt et tenue. La couverture horaire renseigne la mise en place progressive des tests, même lorsque le sous-total v2 est déjà plafonné. La couverture intervient donc à plusieurs endroits. Cette corrélation est assumée et mérite une analyse de sensibilité. La couverture ne prouve ni la qualité des assertions ni la pertinence des parcours testés.
 
-La série du rescannage est un échantillonnage rétrospectif. Seuls les points à couverture numérique dont `analysis_sha` égale `sha` sont retenus, une fois par SHA. Les dates de commit déterminent l’ordre, les créneaux de sélection pouvant être décalés. La correspondance stockée par la source ne garantit pas une nouvelle analyse indépendante pour chaque SHA. Aucun point manquant n’est interpolé. Chaque heure renseignée compte autant, quelle que soit la fréquence des commits. Ce choix réduit le poids des rafales et laisse une incertitude sur les heures non observées. Les taux décrivent les observations, pas la fraction exacte des vingt heures passée au vert.
+La série du rescannage est un échantillonnage rétrospectif. Seuls les points à couverture numérique dont `analysis_sha` égale `sha` sont retenus, une fois par SHA. Les [horodatages utilisés pour consulter l’historique](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/quality_factory/rescan.py#L543-L545) sont les créneaux `slot`. Le code amont [reporte le SHA sélectionné](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/quality_factory/rescan.py#L427-L453) même quand la mesure disponible est antérieure. Le champ `at` de la série est donc l’heure du créneau et `commitAt` indique l’heure du commit associé. Les créneaux sont regroupés par heure civile, en incluant le point de clôture à 8 h dans la dernière heure. La correspondance stockée par la source ne garantit pas une nouvelle analyse pour chaque SHA. Aucun point manquant n’est interpolé. Chaque heure renseignée compte autant, quelle que soit la fréquence des commits. Ce choix réduit le poids des rafales et laisse une incertitude sur les heures non observées. Les taux décrivent les observations, pas la fraction exacte des vingt heures passée au vert.
 
 La borne basse additionne les points démontrés. La borne haute ajoute le maximum de chaque composante indisponible. Les composantes disponibles sont additionnées avant arrondi à deux décimales. Le rang de preuve vaut un plus le nombre de bornes basses strictement supérieures. Le meilleur rang compte les autres bornes basses au-dessus de la borne haute du dépôt. Le pire compte les autres bornes hautes au-dessus de sa borne basse. Les ex æquo restent ex æquo. Ces bornes couvrent les critères manquants, sans valeur d’intervalle de confiance statistique. Un classement par borne basse favorise la traçabilité. Les dépôts incomplets ne doivent pas être comparés au seul rang.
+
+## Sensibilité du résultat
+
+La version initiale utilisait l’heure du commit pour regrouper les mesures. Sur les 1 423 points conservés, 222 présentent au moins une heure de décalage entre le créneau et le commit. Avec les mêmes poids, passer à l’heure du créneau modifie 13 rangs. Le [rapport de sensibilité](reports/sensibilite.md) reconstitue la première version pour garder la trace de cette correction.
+
+La comparaison conserve les 57 dépôts, la livraison et les contrôles de PR de la nuit. Elle restreint uniquement les deux composantes historiques aux 20, 8, 6 ou 4 dernières heures avant 8 h. Les intervalles restent visibles sur les fiches. Ce sont des tests de sensibilité. Retenir la période la plus favorable après avoir vu les résultats fausserait la comparaison.
+
+Une qualité élevée dès le premier relevé et une progression rapide sont deux comportements différents. Pour les distinguer, le rapport donne également la différence entre les médianes de couverture de la dernière et de la première heure documentées. Cet écart dépend du point de départ et de l’étendue des observations. Il n’ajoute aucun point au classement.
 
 ## Réaction avant fusion
 
@@ -81,13 +89,13 @@ Le barème commun donne zéro poids à ce signal afin d’inclure les flux de tr
 ### Vérification manuelle sur 1 of 1’s
 
 - Au classement publié, l’équipe est septième avec 94,22 points et zéro en résilience. Le rescannage répertorie les deux graphies du nom. La ligne de référence passe au rang 12 avec 73,27 points.
-- Andon donne 60/60 à la livraison, 20 × 18/27 pour les relevés v2 et 14,58/20 pour les 13 heures de couverture documentées. Le total avant arrondi donne **87,92/100**. Le rang sur preuves est 27, avec une plage de 27 à 30 selon les données manquantes ailleurs.
+- Andon donne 60/60 à la livraison, 20 × 18/27 pour les relevés v2 et 14,16/20 pour les 13 heures de couverture documentées. Le total avant arrondi donne **87,50/100**. Le rang sur preuves est 27, avec une plage de 27 à 31 selon les données manquantes ailleurs.
 - Sur la [PR #89](https://github.com/amazing-source/nuit-de-l-info/pull/89), le [rouge](https://github.com/amazing-source/nuit-de-l-info/runs/144830486522) à 05 h 56 min 07 s et le [vert](https://github.com/amazing-source/nuit-de-l-info/runs/144833261003) à 06 h 03 min 13 s confirment 63,5 % puis 81,2 % de couverture du nouveau code. La fusion suit 29 secondes plus tard. Le journal du scanner mesure 425,175 secondes et les contrôles GitHub 426 secondes. Les horloges restent distinctes.
-- Deux des 72 fusions de la vue du dépôt précèdent midi. Dans la fenêtre du défi, les 26 fusions évaluables sur 70 donnent une protection observée de 100 %. Pour la variante à 20 points, les 44 fusions restantes laissent le score entre 77,76 et 90,34.
+- Deux des 72 fusions de la vue du dépôt précèdent midi. Dans la fenêtre du défi, les 26 fusions évaluables sur 70 donnent une protection observée de 100 %. Pour la variante à 20 points, les 44 fusions restantes laissent le score entre 77,43 et 90.
 
 ## Reproduire et améliorer la collecte
 
-Depuis la racine du dépôt, `node src/report.mjs` reconstruit les quatre fichiers de résultats et la variante à partir des données locales. `node --test` vérifie entre autres le rapprochement des lignes, les deux horloges, les bornes, les seuils et la cohérence du rapport. Ces opérations n’utilisent pas le réseau.
+Depuis la racine du dépôt, `node src/report.mjs` reconstruit les fichiers de résultats, le rapport de sensibilité et la variante à partir des données locales. `node --test` vérifie entre autres le rapprochement des lignes, les deux horloges, les bornes, les seuils et la cohérence du rapport. Ces opérations n’utilisent pas le réseau.
 
 Avec Internet, `node src/audit.mjs` retélécharge les quatre fichiers épinglés et reconstruit la projection à partir du registre local. `node src/audit.mjs --checks` vérifie en plus chaque contrôle archivé par l’API GitHub. Prévoir un `GITHUB_TOKEN` en lecture pour ce volume de requêtes. Les vérifications s’arrêtent sur divergence, suppression ou limite d’API. L’audit porte sur les preuves conservées, sans garantie d’exhaustivité des événements disparus. Le collecteur courant des autres projets est décrit dans le [guide](README.md).
 

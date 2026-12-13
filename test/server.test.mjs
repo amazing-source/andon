@@ -28,7 +28,7 @@ test('serveur local, page autonome et sources des huit panneaux Grafana', {timeo
   const competition=await (await fetch(base+'/api/challenge')).json();
   assert.equal(competition.rows.length,57);
   const snapshotMetrics=await (await fetch(base+'/metrics/challenge')).text();
-  assert.match(snapshotMetrics,/andon_challenge_points_min\{repo="amazing-source\/nuit-de-l-info",edition="2026"\} 87\.92/);
+  assert.match(snapshotMetrics,/andon_challenge_points_min\{repo="amazing-source\/nuit-de-l-info",edition="2026"\} 87\.5\n/);
   const scrape=await fetch(base+'/metrics');
   assert.match(scrape.headers.get('content-type'),/^text\/plain; version=0.0.4/);
   const metrics=await scrape.text();

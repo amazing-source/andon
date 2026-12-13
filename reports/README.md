@@ -4,6 +4,8 @@ Les 62 inscriptions représentent **57 dépôts**. Les lignes ci-dessous sont or
 
 [Lire le barème](../METHODE.md) · [Détail CSV](classement.csv) · [Tous les épisodes](episodes.csv) · [Classement publié](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/leaderboard.json)
 
+[Comparer les rangs selon la période de suivi et vérifier la correction des horodatages](sensibilite.md).
+
 La [simulation avec 20 points de protection sur PR](variante-pr.csv) garde un intervalle pour les fusions non observées. Les colonnes de livraison et de suivi de ce fichier restent sur leur échelle initiale, avant pondération.
 
 | Rang | Équipe et dépôt | Andon /100 | Rang possible | Livré /60 | Suivi /40 | Rang v2 | Score v2 | Éligible v2 | PR évaluées / fusions | Reprises / épisodes |
@@ -20,45 +22,45 @@ La [simulation avec 20 points de protection sur PR](variante-pr.csv) garde un in
 | 10 | [LUCIA CAMINOS](https://github.com/nuit-lucide/nuitlucide) | 98,62 | 10 | 60 | 38,62 | 6 | 94,73 | Oui | 338 / 361 | 17 / 21 |
 | 11 | [NightShift](https://github.com/23043-web/toyota) | 98,52 | 11 | 60 | 38,52 | 38 | 60 | Oui | 0 / 15 | 0 / 0 |
 | 12 | [(CLUBBIZARRE × AWAVE × AKIIRRAN.MP3)²](https://github.com/AbderahmaneYOUSFI/nuit-info-2026) | 98,33 | 12 | 60 | 38,33 | 14 | 91,85 | Oui | 0 / 0 | 0 / 0 |
-| 13 | [Les Cafards du Net](https://github.com/Rajirahoui/Nuit-de-l-info-2026) | 98,27 | 13 | 60 | 38,27 | 10 | 92,36 | Oui | 86 / 122 | 11 / 12 |
+| 13 | [Les Cafards du Net](https://github.com/Rajirahoui/Nuit-de-l-info-2026) | 98,28 | 13 | 60 | 38,28 | 10 | 92,36 | Oui | 86 / 122 | 11 / 12 |
 | 14 | [Capybariste X Carre VIP](https://github.com/CapyNDI2025/NDI2026) | 97,78 | 14 | 60 | 37,78 | 27 | 77,54 | Oui | 167 / 186 | 5 / 7 |
 | 15 | [Andiamo](https://github.com/Oussema-Chatti/andon-99) | 97,5 | 15 | 60 | 37,5 | 19 | 91,07 | Oui | 0 / 2 | 0 / 0 |
-| 16 | [Clawdies](https://github.com/StebanSchrader/NDI2026-Clawdies) | 97,29 | 16 | 60 | 37,29 | 26 | 77,81 | Oui | 65 / 67 | 3 / 3 |
-| 17 | [Ctrl + C](https://github.com/JUC0AG0G0/CTRL-C-nuit-de-linfo-2026) | 96,29 | 17 | 60 | 36,29 | 12 | 92,02 | Oui | 52 / 58 | 9 / 9 |
-| 18 | [Kernel Zombies](https://github.com/OEOEOEDZ/archives-de-demain) | 95,94 | 18 | 59,81 | 36,13 | 3 | 99,32 | Oui | 6 / 9 | 1 / 1 |
-| 19 | [kurkkumopo](https://github.com/Kurkkumopo-NDI-2026/ndi-2026-kurkkumopo-namib) | 95,7 | 19 | 60 | 35,7 | 25 | 80,53 | Oui | 0 / 79 | 0 / 0 |
-| 20 | [Claude خليها على](https://github.com/ndi-2026-khaliha-ala-claude/ndi-2026) | 95,22 | 20 | 60 | 35,22 | 2 | 99,74 | Oui | 34 / 49 | 10 / 10 |
+| 16 | [Clawdies](https://github.com/StebanSchrader/NDI2026-Clawdies) | 97,39 | 16 | 60 | 37,39 | 26 | 77,81 | Oui | 65 / 67 | 3 / 3 |
+| 17 | [kurkkumopo](https://github.com/Kurkkumopo-NDI-2026/ndi-2026-kurkkumopo-namib) | 97,04 | 17 | 60 | 37,04 | 25 | 80,53 | Oui | 0 / 79 | 0 / 0 |
+| 18 | [Ctrl + C](https://github.com/JUC0AG0G0/CTRL-C-nuit-de-linfo-2026) | 96,72 | 18 | 60 | 36,72 | 12 | 92,02 | Oui | 52 / 58 | 9 / 9 |
+| 19 | [Kernel Zombies](https://github.com/OEOEOEDZ/archives-de-demain) | 95,53 | 19 | 59,81 | 35,72 | 3 | 99,32 | Oui | 6 / 9 | 1 / 1 |
+| 20 | [Claude خليها على](https://github.com/ndi-2026-khaliha-ala-claude/ndi-2026) | 95,37 | 20 | 60 | 35,37 | 2 | 99,74 | Oui | 34 / 49 | 10 / 10 |
 | 21 | [Amadeus](https://github.com/amadeus-squad/defi-principal) | 94,48 | 21 | 60 | 34,48 | 36 | 70,96 | Oui | 27 / 27 | 1 / 1 |
-| 22 | [Root Access](https://github.com/youssef-ayari/NI2018) | 91,75 | 22–23 | 57,98 | 33,77 | 4 | 97,95 | Oui | 3 / 5 | 2 / 2 |
-| 23 | [Ca marchait en local](https://github.com/RomanMrls/Nuit-Info-2026-Surfrider) | 90,72 | 23–25 | 60 | 30,72 | 24 | 80,88 | Oui | 4 / 8 | 1 / 2 |
-| 24 | [Chuck Norris forever](https://github.com/hugorouff/nuit-info-2026) | 90,69 | 24–26 | 60 | 30,69 | 9 | 92,66 | Oui | 2 / 8 | 0 / 0 |
-| 25 | [Le plus beau maçon de France... et les autres](https://github.com/inspflof/nuit-de-l-info-2026) | 89,63 | 25–27 | 60 | 29,63 | 17 | 91,3 | Oui | 0 / 0 | 0 / 0 |
+| 22 | [Le plus beau maçon de France... et les autres](https://github.com/inspflof/nuit-de-l-info-2026) | 89,63 | 22–24 | 60 | 29,63 | 17 | 91,3 | Oui | 0 / 0 | 0 / 0 |
+| 23 | [Ca marchait en local](https://github.com/RomanMrls/Nuit-Info-2026-Surfrider) | 89,24 | 23–26 | 60 | 29,24 | 24 | 80,88 | Oui | 4 / 8 | 1 / 2 |
+| 24 | [Chuck Norris forever](https://github.com/hugorouff/nuit-info-2026) | 89,01 | 24–27 | 60 | 29,01 | 9 | 92,66 | Oui | 2 / 8 | 0 / 0 |
+| 25 | [Root Access](https://github.com/youssef-ayari/NI2018) | 88,97 | 25–28 | 57,98 | 31 | 4 | 97,95 | Oui | 3 / 5 | 2 / 2 |
 | 26 | [erreur⁸](https://github.com/NVTeyKozZ/Nuit_Info) | 88,21 | 26–29 | 60 | 28,21 | 21 | 90,49 | Oui | 6 / 6 | 2 / 3 |
-| 27 | [1 of 1's](https://github.com/amazing-source/nuit-de-l-info) | 87,92 | 27–30 | 60 | 27,92 | 7 | 94,22 | Oui | 26 / 70 | 2 / 3 |
-| 28 | [RedRum](https://github.com/NDI2026/machine-a-souvenirs) | 87,01 | 28–32 | 60 | 27,01 | 22 | 89,21 | Oui | 7 / 32 | 5 / 6 |
-| 29 | [lablabi lab](https://github.com/lost4onin/4D-Museum) | 86,01 | 29–33 | 60 | 26,01 | 11 | 92,1 | Oui | 0 / 5 | 0 / 0 |
-| 30 | [Les barbares](https://github.com/valentinloyal/la-nuit-au-muse-aka-Les-barbares-aka-la-nuit-de-l-info) | 85,63 | 30–34 | 60 | 25,63 | 29 | 76,25 | Oui | 20 / 22 | 4 / 7 |
-| 31 | [PROS](https://github.com/Ccestmoi/NuitInfo2026) | 84 à 89 | 26–34 | 55 | 29 | 13 | 91,98 | Oui | 24 / 34 | 3 / 3 |
+| 27 | [1 of 1's](https://github.com/amazing-source/nuit-de-l-info) | 87,5 | 27–31 | 60 | 27,5 | 7 | 94,22 | Oui | 26 / 70 | 2 / 3 |
+| 28 | [RedRum](https://github.com/NDI2026/machine-a-souvenirs) | 86,32 | 28–32 | 60 | 26,32 | 22 | 89,21 | Oui | 7 / 32 | 5 / 6 |
+| 29 | [lablabi lab](https://github.com/lost4onin/4D-Museum) | 86,03 | 29–33 | 60 | 26,03 | 11 | 92,1 | Oui | 0 / 5 | 0 / 0 |
+| 30 | [Les barbares](https://github.com/valentinloyal/la-nuit-au-muse-aka-Les-barbares-aka-la-nuit-de-l-info) | 85,43 | 30–34 | 60 | 25,43 | 29 | 76,25 | Oui | 20 / 22 | 4 / 7 |
+| 31 | [PROS](https://github.com/Ccestmoi/NuitInfo2026) | 84,6 à 89,6 | 23–34 | 55 | 29,6 | 13 | 91,98 | Oui | 24 / 34 | 3 / 3 |
 | 32 | [Claude is geminiing](https://github.com/MaxenceLAURENCE/nuit_info_2026) | 82,73 | 32–35 | 60 | 22,73 | 18 | 91,2 | Oui | 2 / 22 | 1 / 1 |
-| 33 | [SUNNY](https://github.com/namib-guard-team/namib-guard) | 76,67 à 91,67 | 23–38 | 45 | 31,67 | 42 | 55 | Non | 0 / 38 | 0 / 1 |
+| 33 | [SUNNY](https://github.com/namib-guard-team/namib-guard) | 76,67 à 91,67 | 22–38 | 45 | 31,67 | 42 | 55 | Non | 0 / 38 | 0 / 1 |
 | 34 | [esione](https://github.com/Estcool9/nuit-de-l-info-2026) | 74,17 à 94,17 | 22–39 | 60 | 14,17 | 8 | 93 | Oui | 45 / 55 | 1 / 1 |
-| 35 | [QuantiteQualite](https://github.com/AzizMejbri/adventure-time) | 72,45 à 87,45 | 28–45 | 43,78 | 28,67 | 39 | 58,17 | Non | 0 / 21 | 0 / 0 |
-| 36 | [Git Push n Pray](https://github.com/GIT-PUSH-n-PRAY/nuit-de-linfo-2026) | 62,97 | 36–51 | 58,58 | 4,4 | 20 | 90,53 | Oui | 0 / 24 | 0 / 0 |
-| 37 | [VNStack](https://github.com/hkhanh28/vnstack-n2i) | 57,73 à 72,73 | 35–52 | 38 | 19,73 | 45 | 41,41 | Non | 0 / 5 | 0 / 1 |
-| 38 | [Carrousel2](https://github.com/CarrouselNight/nuitinfo-2026) | 57,29 à 72,29 | 36–52 | 37,29 | 20 | 43 | 49,29 | Non | 0 / 6 | 0 / 0 |
-| 39 | [da builders](https://github.com/achour2003/nuitdelinfo2026) | 54,64 à 69,64 | 36–52 | 39 | 15,64 | 41 | 55,47 | Non | 24 / 44 | 9 / 11 |
-| 40 | [Bringjensenback(update he is back)](https://github.com/Boj4ckk/projet_nuit_info) | 53,86 à 68,86 | 36–52 | 36,29 | 17,57 | 48 | 34,03 | Non | 0 / 0 | 0 / 0 |
-| 41 | [Les Spectres d'Hadès](https://github.com/Ulrichjack/ndi-2026-3il) | 51,21 à 66,21 | 36–52 | 35,6 | 15,61 | 44 | 46,87 | Non | 0 / 23 | 0 / 0 |
-| 42 | [les pageyeurs d'or du code](https://github.com/raphaelgery2505-blip/Les-pageyeurs-d-or-du-code) | 48 à 73 | 35–53 | 48 | 0 | 28 | 77,18 | Non | 0 / 0 | 0 / 0 |
-| 43 | [Cherche Alternance/Stage](https://github.com/Ninqo/Musee-de-etrange) | 46,71 à 61,71 | 37–53 | 31,16 | 15,55 | 47 | 34,76 | Non | 0 / 6 | 0 / 0 |
-| 44 | [Equipe 7](https://github.com/Erwan-7/musee-2046) | 46,63 à 66,63 | 36–53 | 46,63 | 0 | 40 | 57,68 | Oui | 0 / 0 | 0 / 0 |
-| 45 | [Kaizen Warriors](https://github.com/touziachref08-dev/kaizen-museum) | 38 à 73 | 35–55 | 38 | 0 | 32 | 72,54 | Non | 2 / 2 | 0 / 0 |
-| 45 | [CAPELLO](https://github.com/zo9lifa/fieldready) | 38 à 73 | 35–55 | 38 | 0 | 49 | 33,54 | Non | 1 / 1 | 0 / 0 |
-| 47 | [portail de cookies](https://github.com/Amaxi76/nuitdelinfo) | 35,7 à 50,7 | 42–55 | 18 | 17,7 | 52 | 23,6 | Non | 0 / 1 | 0 / 0 |
+| 35 | [QuantiteQualite](https://github.com/AzizMejbri/adventure-time) | 73,11 à 88,11 | 27–39 | 43,78 | 29,33 | 39 | 58,17 | Non | 0 / 21 | 0 / 0 |
+| 36 | [les pageyeurs d'or du code](https://github.com/raphaelgery2505-blip/Les-pageyeurs-d-or-du-code) | 68 à 73 | 36–48 | 48 | 20 | 28 | 77,18 | Non | 0 / 0 | 0 / 0 |
+| 37 | [Git Push n Pray](https://github.com/GIT-PUSH-n-PRAY/nuit-de-linfo-2026) | 62,97 | 37–50 | 58,58 | 4,4 | 20 | 90,53 | Oui | 0 / 24 | 0 / 0 |
+| 38 | [Equipe 7](https://github.com/Erwan-7/musee-2046) | 58,13 | 38–52 | 46,63 | 11,5 | 40 | 57,68 | Oui | 0 / 0 | 0 / 0 |
+| 39 | [da builders](https://github.com/achour2003/nuitdelinfo2026) | 57,81 à 72,81 | 36–52 | 39 | 18,81 | 41 | 55,47 | Non | 24 / 44 | 9 / 11 |
+| 40 | [VNStack](https://github.com/hkhanh28/vnstack-n2i) | 57,8 à 72,8 | 36–52 | 38 | 19,8 | 45 | 41,41 | Non | 0 / 5 | 0 / 1 |
+| 41 | [Carrousel2](https://github.com/CarrouselNight/nuitinfo-2026) | 57,29 à 72,29 | 36–52 | 37,29 | 20 | 43 | 49,29 | Non | 0 / 6 | 0 / 0 |
+| 42 | [Bringjensenback(update he is back)](https://github.com/Boj4ckk/projet_nuit_info) | 54,18 à 69,18 | 36–52 | 36,29 | 17,89 | 48 | 34,03 | Non | 0 / 0 | 0 / 0 |
+| 43 | [Les Spectres d'Hadès](https://github.com/Ulrichjack/ndi-2026-3il) | 51,62 à 66,62 | 37–52 | 35,6 | 16,02 | 44 | 46,87 | Non | 0 / 23 | 0 / 0 |
+| 44 | [Cherche Alternance/Stage](https://github.com/Ninqo/Musee-de-etrange) | 46,98 à 61,98 | 38–53 | 31,16 | 15,82 | 47 | 34,76 | Non | 0 / 6 | 0 / 0 |
+| 45 | [Kaizen Warriors](https://github.com/touziachref08-dev/kaizen-museum) | 38 à 73 | 36–55 | 38 | 0 | 32 | 72,54 | Non | 2 / 2 | 0 / 0 |
+| 45 | [CAPELLO](https://github.com/zo9lifa/fieldready) | 38 à 73 | 36–55 | 38 | 0 | 49 | 33,54 | Non | 1 / 1 | 0 / 0 |
+| 47 | [portail de cookies](https://github.com/Amaxi76/nuitdelinfo) | 35,62 à 50,62 | 44–55 | 18 | 17,62 | 52 | 23,6 | Non | 0 / 1 | 0 / 0 |
 | 48 | [La Team en Mobilité](https://github.com/LePetit45/NDI-2026) | 26,62 à 41,62 | 45–57 | 26,62 | 0 | 50 | 30,09 | Non | 27 / 36 | 4 / 5 |
-| 49 | [ANTRE](https://github.com/Nathan-Goebel-Reddacted/NuitDeLInfomnie) | 25,85 à 40,85 | 45–57 | 20,91 | 4,94 | 51 | 27,8 | Non | 0 / 15 | 0 / 0 |
-| 50 | [Monster Hunter](https://github.com/Compote2Fraises/Monster-Hunter) | 18 à 73 | 35–57 | 18 | 0 | 54 | 22,38 | Non | 4 / 13 | 0 / 1 |
-| 51 | [hardCoded](https://github.com/hamdi-glissa/TOYOTA-project) | 13 à 73 | 35–57 | 13 | 0 | 58 | 8 | Non | 0 / 0 | 0 / 0 |
+| 49 | [ANTRE](https://github.com/Nathan-Goebel-Reddacted/NuitDeLInfomnie) | 26,23 à 41,23 | 45–57 | 20,91 | 5,33 | 51 | 27,8 | Non | 0 / 15 | 0 / 0 |
+| 50 | [Monster Hunter](https://github.com/Compote2Fraises/Monster-Hunter) | 18 à 73 | 36–57 | 18 | 0 | 54 | 22,38 | Non | 4 / 13 | 0 / 1 |
+| 51 | [hardCoded](https://github.com/hamdi-glissa/TOYOTA-project) | 13 à 73 | 36–57 | 13 | 0 | 58 | 8 | Non | 0 / 0 | 0 / 0 |
 | 51 | [4bits-castres](https://github.com/4bits-castres/nuit-de-info-2026) | 13 à 33 | 48–57 | 13 | 0 | 55 | 20,36 | Non | 0 / 4 | 0 / 0 |
 | 53 | [ENI4C 1202](https://github.com/lynalamloum/Nuit-de-l-informatique-03-12-26-) | 10 à 80 | 33–57 | 10 | 0 | 56 | 9,25 | Non | 11 / 14 | 0 / 0 |
 | 53 | [EPI&CoAuthoredByClodeOpus5.5](https://github.com/LeClownBozo-set/Nuit-de-l-info-2026) | 10 à 80 | 33–57 | 10 | 0 | 57 | 8,62 | Non | 0 / 13 | 0 / 0 |
