@@ -18,13 +18,19 @@ export const scoreRows=(ranking,goals=challengeDefaults)=>ranking.map(t=>({
   priorite:priority(t,goals),lien:'https://github.com/'+t.repo
 }));
 
-export function competitionMetrics(rows) {
+export function competitionMetrics(rows,diagnosis) {
+  const proofs=new Map(diagnosis?.profiles.map(p=>[p.id,p]));
   const values={
     points_min:t=>t.score.low,points_max:t=>t.score.high,coverage_percent:t=>t.final.coverage,
     merged_pull_requests:t=>t.pr.merged,observed_pull_requests:t=>t.pr.evaluated,
     protection_percent:t=>t.pr.protection,red_episodes:t=>t.pr.incidents.length,
     recoveries:t=>t.pr.restored.length,recovery_median_seconds:t=>t.pr.median,
-    timely_recoveries:t=>t.pr.onTime
+    timely_recoveries:t=>t.pr.onTime,
+    coverage_slots_met:t=>proofs.get(t.id)?.history.pass,
+    coverage_slots_below:t=>proofs.get(t.id)?.history.fail,
+    coverage_slots_unknown:t=>proofs.get(t.id)?.history.unknown,
+    release_criteria_unmet:t=>proofs.get(t.id)?.delivery.fail,
+    merge_validation_complete:t=>proofs.get(t.id)?.mergeState==null?null:Number(proofs.get(t.id).mergeState)
   };
   const lines=[];
   for(const [metric,get] of Object.entries(values)){

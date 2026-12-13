@@ -5,6 +5,7 @@ import {exposition} from './prometheus.mjs';
 import {source} from './edition.mjs';
 import {ranking} from './challenge.mjs';
 import {scoreRows,competitionMetrics} from './results.mjs';
+import {evaluateProof,proofRows} from './proof.mjs';
 
 const demo=process.argv[2]==='demo';
 const file=demo?'data/snapshot.json':process.env.ANDON_DATA || 'data/snapshot.json';
@@ -13,14 +14,16 @@ const read = path => readFile(path,'utf8');
 const edition=JSON.parse(await read('data/edition.json'));
 const github=JSON.parse(await read('data/github.json'));
 const contest=ranking(edition,github);
-const bundle=JSON.stringify({edition,github,source}).replaceAll('<','\\u003c');
+const diagnosis=evaluateProof(edition,contest);
+const experiment=JSON.parse(await read('experiments/resultat.json'));
+const bundle=JSON.stringify({edition,github,source,experiment}).replaceAll('<','\\u003c');
 async function snapshot() {
   const data=JSON.parse(await read(file));
   if (!validData(data)) throw Error('Format d’instantané invalide');
   return data;
 }
 async function html(data) {
-  const [shell,css,extra,...modules]=await Promise.all(['web/index.html','web/style.css','web/challenge.css','src/engine.mjs','src/period.mjs','src/challenge.mjs','src/results.mjs','web/icons.js','web/challenge.js','web/app.js'].map(read));
+  const [shell,css,extra,...modules]=await Promise.all(['web/index.html','web/style.css','web/challenge.css','src/engine.mjs','src/period.mjs','src/challenge.mjs','src/proof.mjs','src/results.mjs','web/icons.js','web/challenge.js','web/proof.js','web/app.js'].map(read));
   const script=modules.map(m=>m.replace(/^import .* from '\.\/\w+\.mjs';$/gm,'').replace(/^export /gm,'')).join('\n');
   const payload=JSON.stringify(data).replaceAll('<','\\u003c');
   return shell.replace('/*CSS*/',()=>css+'\n'+extra).replace('/*CONTEST*/',()=>bundle).replace('/*DATA*/',()=>payload).replace('/*JS*/',()=>script);
@@ -50,7 +53,9 @@ if (demo || process.argv[2]==='build') {
       const path=req.url.split('?')[0];
       if (path==='/health') return send(200,'application/json',JSON.stringify({capturedAt:(await snapshot()).capturedAt}));
       if (path==='/metrics') return send(200,'text/plain; version=0.0.4',exposition(await snapshot(),days));
-      if (path==='/metrics/challenge') return send(200,'text/plain; version=0.0.4',competitionMetrics(contest));
+      if (path==='/metrics/challenge') return send(200,'text/plain; version=0.0.4',competitionMetrics(contest,diagnosis));
+      if (path==='/api/proof') return send(200,'application/json',JSON.stringify({source,from:edition.from,to:edition.to,
+        comparisons:diagnosis.comparisons,experiments:diagnosis.experiments,rows:proofRows(diagnosis.profiles)}));
       if (path==='/api/challenge') return send(200,'application/json',JSON.stringify({source,from:edition.from,to:edition.to,rows:scoreRows(contest)}));
       if (path==='/api/snapshot') return send(200,'application/json',JSON.stringify(await snapshot()));
       if (['/','/index.html'].includes(path)) return send(200,'text/html',await html(await snapshot()));

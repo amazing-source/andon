@@ -1,21 +1,22 @@
 const archive=JSON.parse(document.getElementById('contest').textContent);
 const baseline=ranking(archive.edition,archive.github);
 let horizons=compareHorizons(archive.edition,baseline);
-const competitionView={rows:baseline,goals:{...challengeDefaults},query:'',scope:'all',tab:'ranking'};
+let proofStudy=evaluateProof(archive.edition,baseline);
+const competitionView={rows:baseline,goals:{...challengeDefaults},query:'',scope:'all',tab:'proof'};
 const fileProof=key=>'https://github.com/'+archive.source.repository+'/blob/'+archive.source.ref+'/'+(archive.source.files[key]||key);
 const checkProof=(t,c)=>'https://github.com/'+t.repo+'/runs/'+c.id;
 const sourcePull=(t,p)=>'https://github.com/'+t.repo+'/pull/'+p.number;
 const scoreText=t=>number(t.score.low,2)+(t.score.missing.length?' – '+number(t.score.high,2):'');
 const scopeNames={all:'Tous les dépôts',eligible:'Éligibles à la source',complete:'Résultats complets',partial:'Preuves manquantes',recovered:'Avec reprise sur PR',blind:'Reprises et résilience nulle',red:'Dernier SHA rouge'};
 const uncounted=t=>t.published.resilience===0?t.pr.restored.filter(x=>x.merged).length:0;
-const boardTabs={ranking:'Classement',recovery:'Fusions et reprises',work:'Changements',compare:'Comparaison des barèmes'};
+const boardTabs={proof:'Diagnostic',ranking:'Classement simulé',recovery:'Fusions et reprises',work:'Changements',compare:'Barèmes'};
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').toLowerCase();
 function challenge() {
   const {rows,goals,tab,query,scope}=competitionView;
   const sum=f=>rows.reduce((n,t)=>n+f(t),0);
   const completed=rows.filter(t=>!t.score.missing.length).length;
   const hero=rows.find(t=>t.repo==='amazing-source/nuit-de-l-info');
-  return `<div class="kpis">
+  const top=`<div class="kpis">
     ${card('Dépôts étudiés',rows.length,`${sum(t=>t.aliases.length)} inscriptions · ${sum(t=>t.aliases.filter(x=>x.rank).length)} lignes publiées`,'users','rules','blue')}
     ${card('Barèmes complets',completed+' / '+rows.length,`${rows.length-completed} fourchettes à vérifier`,'quality','scope:partial')}
     ${card('Fusions observées',number(sum(t=>t.pr.evaluated),0),`sur ${number(sum(t=>t.pr.merged),0)} PR fusionnées · SHA vérifié`,'changes','ctab:recovery','purple')}
@@ -23,14 +24,15 @@ function challenge() {
   </div>
   <div class="case-note">${icon('incidents',22)}<div><strong>${sum(uncounted)} retours au vert avant fusion chez ${rows.filter(uncounted).length} équipes à zéro en résilience</strong>
     <p>La ${tiny('PR #89','detail:'+hero.id+':recovery')} en est un exemple. Sa couverture du nouveau code passe de 63,5 % à 81,2 % au commit suivant.</p></div>
-    ${action('Examiner ces équipes','scope:blind','right')}</div>
+    ${action('Examiner ces équipes','scope:blind','right')}</div>`;
+  return `${tab==='proof'?proofHeader():top}
   <section class="panel board">
     <div class="board-tabs">${Object.entries(boardTabs).map(([k,label])=>`<button data-action="ctab:${k}" aria-pressed="${tab===k}">${label}</button>`).join('')}</div>
     <div class="filters"><label class="search">${icon('search',16)}<input type="search" id="teamSearch" placeholder="Rechercher une équipe ou un dépôt" aria-label="Équipe ou dépôt" value="${esc(query)}"></label>
       <label class="select"><select id="scope" aria-label="Filtrer les résultats">${Object.entries(scopeNames).map(([v,label])=>`<option value="${v}" ${scope===v?'selected':''}>${label}</option>`).join('')}</select>${icon('down',14)}</label>
       ${tiny(`Cibles · ${goals.coverage} % · ${goals.quality}/60 · ${goals.minutes} min · PR ${goals.prWeight} pts`,'rules')}
       ${tiny('Effacer les filtres','clearBoard')}</div>
-    ${goals.prWeight?`<div class="table-hint">Simulation en cours · ${100-goals.prWeight} % du barème de base + ${goals.prWeight} points de protection sur PR. Les colonnes Livré et Suivi sont affichées avant pondération. ${tiny('Réinitialiser','resetRules')}</div>`:''}
+    ${goals.prWeight&&tab!=='proof'?`<div class="table-hint">Simulation en cours · ${100-goals.prWeight} % du barème de base + ${goals.prWeight} points de protection sur PR. Les colonnes Livré et Suivi sont affichées avant pondération. ${tiny('Réinitialiser','resetRules')}</div>`:''}
     <div id="boardResults">${competitionTable()}</div>
   </section>
   <p class="contest-foot">Fenêtre du 3 décembre à 12 h au 4 décembre à 8 h, heure de Paris. Les résultats techniques sont indépendants du jury.
@@ -52,6 +54,7 @@ function spark(t) {
 }
 function competitionTable(){
   const {tab}=competitionView, list=filteredTeams();
+  if(tab==='proof')return proofTable(list);
   const defs={
     ranking:['Points / 100','Livré / 60','Suivi / 40','Qualité dans la nuit','Rang source'],
     recovery:['SHA évalués','Protection','Rouges finaux','Reprises','Avant fusion','Dans le délai','Médiane'],
@@ -83,6 +86,8 @@ function showRules(){
       `<label class="goal-field">${label}<input type="number" name="${k}" required min="1" max="${max}" step="1" value="${goals[k]}"></label>`).join('')}
     <label class="goal-field">Poids de la protection sur PR (points)<input type="number" name="prWeight" min="0" max="100" step="1" value="${goals.prWeight}" required></label>
     <div class="actions">${action('Réinitialiser','resetRules')}${action('Essayer 20 pts sur PR','tryPR')}<button class="button primary">Recalculer</button></div></form>
+    <h3>Diagnostic et simulation</h3>
+    <p>Le diagnostic applique la cible de couverture et le délai des reprises. Le sous-total v2 et le poids des PR servent uniquement au classement simulé. Le diagnostic examine séparément les six exigences de livraison.</p>
     <h3>60 points à la livraison</h3>
     <p>Gate final validé et couverture valent chacun 15 points. Maintenabilité et sécurité valent chacune 10 points (A, B, C, D ou E donnent 10, 6, 3, 0 ou 0). Trivy sans alerte haute ou critique et tests réussis valent chacun 5 points. La couverture progresse linéairement jusqu’à la cible.</p>
     <h3>40 points dans le temps</h3>
@@ -98,6 +103,7 @@ function applyThresholds(values) {
   view.goals=Object.fromEntries(Object.entries(values).map(([k,v])=>[k,Number(v)]));
   view.rows=ranking(archive.edition,archive.github,view.goals);
   horizons=compareHorizons(archive.edition,view.rows,view.goals);
+  proofStudy=evaluateProof(archive.edition,view.rows,view.goals);
   modal.close();render();notify('Résultats recalculés pour tous les dépôts.');
 }
 function checkLabel(t,c) {
@@ -160,9 +166,10 @@ function changeDetails(t,open) {
 }
 function showContestTeam(t,tab){
   const sections=[scoreDetails(t),recoveryDetails(t),changeDetails(t,tab==='work')];
+  if(tab==='proof')sections.unshift(proofDetails(proofById(t.id)));
   if(tab==='recovery')sections.unshift(sections.splice(1,1)[0]);
   if(tab==='work')sections.unshift(sections.pop());
-  dialog(t.team,`<p>${link('https://github.com/'+t.repo,t.repo)} · #${t.rank} Andon · ${scoreText(t)} / 100 · #${t.published.rank} à la source</p>
+  dialog(t.team,`<p>${link('https://github.com/'+t.repo,t.repo)} · ${tab==='proof'?'Diagnostic sans classement':'Simulation #'+t.rank+' · '+scoreText(t)+' / 100 · #'+t.published.rank+' à la source'}</p>
     <div class="result ${t.score.missing.length?'':'positive'}"><strong>À examiner</strong><p>${esc(priority(t,competitionView.goals))}</p></div>
     ${sections.join('')}
     <h3>Inscriptions et résultats source</h3>
@@ -172,13 +179,17 @@ function showContestTeam(t,tab){
 function contestAction(cmd,arg,tab) {
   const v=competitionView;
   switch(cmd){
+    case 'proofPair':showPair(Number(arg),Number(tab));return true;
+    case 'proofTrials':showTrials();return true;
+    case 'proofFaults':showFaults();return true;
+    case 'proofRules':showProofRules();return true;
     case 'rules':showRules();return true;
     case 'tryPR':element('challengeForm').elements.prWeight.value=20;element('challengeForm').requestSubmit();return true;
     case 'resetRules':applyThresholds(challengeDefaults);return true;
     case 'detail':showContestTeam(v.rows.find(x=>x.id===Number(arg)),tab);return true;
     case 'inspectLocal':modal.close();handle('repo:'+v.rows.find(x=>x.id===Number(arg)).repo);navigate('incidents');return true;
     case 'challengeCSV':{
-      const out=scoreRows(filteredTeams(),v.goals);
+      const out=v.tab==='proof'?proofRows(filteredProfiles(filteredTeams()),v.goals):scoreRows(filteredTeams(),v.goals);
       if(!out.length)notify('Aucun dépôt à exporter.');
       else csv([Object.keys(out[0]),...out.map(r=>Object.values(r))],'andon-toyota-2026.csv');
       return true;

@@ -29,6 +29,44 @@ Le [règlement](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69
 - Le bonus de cinq points repose sur la durée des rouges dans le règlement. L’absence de rouge détecté et l’absence de rouge de plus de trente minutes sont deux conditions différentes. Le bonus de trois points nécessite une relation de révision. La preuve de filiation est disponible pour certains cas. Ni les trous de collecte ni le périmètre de la règle ne permettent d’attribuer automatiquement des bonus officiels.
 - Une équipe déjà au niveau cible peut n’avoir aucune pente ascendante. Andon valorise le maintien du niveau. Le volume de commits, les lignes de code, les horaires de travail et le nombre de problèmes créés n'apportent aucun point.
 
+## Diagnostic par preuves
+
+Le [rapport de diagnostic](reports/diagnostic.md) commence par les objectifs de l’équipe. Le classement à points reste disponible pour la discussion des pondérations. Le diagnostic utilise les mêmes événements et sépare ce que l’on peut conclure des préférences du jury.
+
+### Des conditions que le volume ne compense pas
+
+- **Livraison**. Examiner séparément le gate final, la maintenabilité A, la sécurité A, la cible de couverture globale, Trivy sans alerte haute ou critique et les tests réussis. Chaque condition est vraie, fausse ou indéterminée. Un succès sur un autre critère ne retire aucun écart.
+- **Suivi**. Fixer la fenêtre et la cadence indépendamment des envois. Ici, 80 quarts d’heure terminés entre 12 h 15 et 8 h incluses. Un relevé de couverture à la cible valide son créneau une seule fois. Une répétition identique ne change rien, des valeurs contradictoires pour le même créneau bloquent le calcul. Un créneau vide demeure inconnu, y compris au début de la nuit. L’archive contient 1 423 relevés pour 4 560 créneaux possibles. Un manque peut venir de la collecte, du calendrier réel de travail ou de l’absence de commit sélectionné.
+- **Progression**. Comparer les deux derniers blocs complets de quatre heures sur la même grille. La part de relevés conformes décrit le maintien de la cible. Son évolution ne représente pas une augmentation de la couverture du code du même nombre de points. On ne donne aucun bonus pour partir bas. Les quatre heures sont un choix d’analyse explicite.
+- **Fusions**. Le critère « toutes les fusions au vert » exige un verdict positif vérifiable sur chacun des derniers SHA. Un rouge final observé suffit pour constater un écart. Ajouter des fusions faciles ne peut l’effacer. En l’absence de rouge, si au moins un verdict manque, le résultat reste indéterminé. Un dépôt sans fusion sort des comparaisons incluant ce critère. Un résultat sur une seule fusion et un résultat sur 100 fusions ne donnent pas la même information prédictive. Les effectifs restent visibles.
+- **Réaction**. Distinguer les retours sur une autre révision dans le délai, les retours tardifs, les relances du même SHA et les épisodes sans reprise observée. Le délai cible reste inclusif. Aucun point au nombre de rouge-vert. Une équipe sans incident n’a aucune occasion de démontrer son délai de reprise.
+
+### Bornes et comparaison
+
+Si `g` créneaux passent le seuil, `r` sont sous le seuil et `u` manquent, la proportion compatible avec les faits se situe entre `g / N` et `(g + u) / N` avec `N = g + r + u`. Le minimum n’augmente jamais si une observation disparaît. Retirer un écart augmente l’incertitude. Pour deux blocs A et B, la variation est comprise entre `min(B) − max(A)` et `max(B) − min(A)`. Ce sont des bornes logiques conditionnées aux archives, sans hypothèse sur le mécanisme de collecte.
+
+Pour les huit critères comparés, l’équipe A a un avantage documenté sur B si, sur chaque axe, le minimum de A atteint au moins le maximum de B, avec au moins une inégalité stricte. Pour un critère binaire, une preuve positive donne [1,1], un écart [0,0] et une inconnue [0,1]. Le septième axe est la part de créneaux à la cible, le huitième la validation de toutes les fusions. La progression et la réaction alimentent la revue sans créer d’incitation à dégrader le départ ou à provoquer un échec.
+
+La règle est une forme conservatrice de dominance de Pareto. Elle ne postule aucune équivalence entre une seconde gagnée en CI et un point de couverture. Elle peut refuser des comparaisons que d’autres choix de risque autoriseraient. Sur les 47 dépôts avec fusions, elle donne deux avantages stricts parmi 1 081 paires. Les paires restantes incluent les profils opposés, les égalités et les lacunes de preuve. Cela ne démontre ni l’égalité de toutes les équipes ni l’impossibilité de construire un autre classement. Cela mesure le peu d’ordres que l’on peut défendre avec ces règles et ces traces.
+
+### Vérifier qu’un score résiste aux manipulations
+
+`src/proof.mjs` rejoue trois modifications hypothétiques sur les séries normalisées. Les scénarios gardent seulement les quatre dernières heures, suppriment les relevés sous les cibles respectives de couverture et de qualité v2, ou répètent une fois les relevés favorables. Ils ne modifient ni les PR ni la livraison. L’ancien score est calculé avec un poids de PR nul. Les 29, 33 et 35 hausses mesurées portent sur les points de cette simulation. Les trois zéros du diagnostic portent sur le minimum de créneaux de couverture démontrés, pas sur un nouveau score global. La duplication est simulée après ingestion et ne prouve pas qu’un doublon puisse traverser la collecte d’origine.
+
+Le test automatisé retire aussi chaque relevé séparément, soit 1 423 essais. Aucun retrait ne crée d’avantage strict pour le dépôt concerné. Une suppression peut encore empêcher de conclure à son désavantage. Cette limite justifie de conserver les événements originaux dans un registre sous contrôle de l’organisateur. La grille ne protège pas contre un faux rapport attesté à tort, une modification du périmètre analysé, la disparition d’une PR entière avant archivage ou le contournement des PR par des envois directs.
+
+### Contrôle indépendant sur l’intro
+
+Le [script expérimental](src/experiment.mjs) vérifie les empreintes des six fichiers sources du [commit de clôture](https://github.com/amazing-source/nuit-de-l-info/tree/2f8b1f757835c2373dfec06097367a8a8913bd30/src/features/musee), lit les deux suites Vitest et prépare un témoin et huit copies modifiées dans un dossier temporaire. Aucune modification du dépôt étudié. Une mutation n’est retenue que si le témoin passe et qu’un contrôle indépendant constate la différence attendue. Les suites du dépôt restent identiques. Les tests ajoutés fixent par exemple le délai attendu de secours à 25 s, indépendamment de la constante utilisée par la production.
+
+Les huit modifications ont été choisies à la main. Le doublement de deux délais, la mise en minuscules d’une requête et la confusion d’un mot de la requête avec une option de l’URL laissent passer les 40 tests de ces deux fichiers. Les quatre autres modifications font échouer au moins un test du projet. Les huit contrôles supplémentaires ont été conçus pour ces cas. Ces résultats ne sont ni un taux de détection représentatif ni un score de l’équipe. Il s’agit d’une expérience sur deux suites, sans navigateur et sans mesure de couverture additionnelle.
+
+Pour reproduire, utiliser Node 24, une copie de confiance de Nuit de l’Info au commit indiqué avec ses dépendances et Vitest 5.1.2 installés. Depuis Andon, exécuter `node src/experiment.mjs ../nuit-de-l-info`. La sortie `data/replay/intro.json` peut être comparée au [résultat archivé](experiments/resultat.json). Les [huit contrôles](experiments/intro.contrat.ts) sont utilisables sous le nom `intro.contrat.test.ts` à côté des deux modules dans une branche de test.
+
+### Décision recommandée pour une prochaine édition
+
+Fixer les critères et les heures avant le départ. Archiver les verdicts et la configuration de couverture côté organisateur, même quand aucun nouveau commit n’arrive. Distinguer explicitement une mesure reconduite d’une exécution nouvelle. Sur des scénarios fonctionnels convenus avec les équipes, faire vérifier séparément les résultats attendus et les délais. Examiner les cas indécidables avec des preuves complémentaires de fonctionnement, ou laisser les équipes à égalité sur le volet technique. Ne pas traiter une absence de données comme une faute de l’équipe.
+
 ## Barème commun, version 1.1
 
 Les poids sont un choix d’analyse explicite, modifiable dans le code. Les cibles et le poids des PR sont modifiables dans l’interface. Aucun poids n’a été appris sur le classement.

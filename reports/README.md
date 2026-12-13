@@ -1,5 +1,7 @@
 # Défi Toyota 2026 · relecture indépendante
 
+[Ouvrir le diagnostic sans points, les simulations de données manquantes et l’expérience sur les tests](diagnostic.md).
+
 Les 62 inscriptions représentent **57 dépôts**. Les lignes ci-dessous sont ordonnées par points documentés, ex æquo au centième. Une fourchette signale les composantes dont la valeur reste inconnue. Le rang possible tient compte des fourchettes de tous les dépôts. Les projets non éligibles dans la publication restent visibles.
 
 [Lire le barème](../METHODE.md) · [Détail CSV](classement.csv) · [Tous les épisodes](episodes.csv) · [Classement publié](https://github.com/Haingue/nuitdelinfo2026/blob/e78164c444acbd69ed3d039aea1d6189e623584e/data/leaderboard.json)

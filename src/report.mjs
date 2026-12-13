@@ -2,6 +2,7 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {ranking,challengeDefaults,compareHorizons,originalTiming} from './challenge.mjs';
 import {scoreRows} from './results.mjs';
 import {source} from './edition.mjs';
+import {evaluateProof,proofRows} from './proof.mjs';
 
 const read=async n=>JSON.parse(await readFile('data/'+n+'.json','utf8'));
 const live=process.argv.includes('--rescan');
@@ -11,6 +12,8 @@ const ranked=ranking(edition,github);
 const rows=scoreRows(ranked);
 const horizons=compareHorizons(edition,ranked);
 const earlier=new Map(originalTiming(edition).map(t=>[t.id,t]));
+const proof=evaluateProof(edition,ranked);
+const tests=JSON.parse(await readFile('experiments/resultat.json','utf8'));
 const variant={...challengeDefaults,prWeight:20};
 const alternative=scoreRows(ranking(edition,github,variant),variant);
 const evidence=ranked.flatMap(t=>t.pr.incidents.map(i=>{
@@ -28,6 +31,56 @@ const q=s=>String(s??'').replaceAll('|','\\|').replace(/[\r\n]/g,' ');
 const fmt=n=>n==null?'—':String(n).replace('.',',');
 const duration=n=>Math.floor(n/60)+' min '+String(n%60).padStart(2,'0')+' s';
 const score=t=>fmt(t.score.low)+(t.score.missing.length?' à '+fmt(t.score.high):'');
+const diagnostic=[
+  '# Comment interpréter les écarts entre équipes ?',
+  '',
+  `Le classement de simulation départage les équipes selon des poids choisis. Le diagnostic examine séparément la livraison, le maintien de la couverture, les fusions et les reprises. Les ${proof.profiles.length} dépôts sont présentés par ordre alphabétique.`,
+  '',
+  '[Méthode](../METHODE.md) · [Données CSV](diagnostic.csv) · [Preuves des reprises](episodes.csv) · [Classement simulé](README.md)',
+  '',
+  '## Robustesse face à des données incomplètes',
+  '',
+  'Chaque scénario est simulé indépendamment sur les relevés déjà normalisés. La livraison et le code restent identiques. Les colonnes indiquent combien de dépôts améliorent respectivement le score historique et le nombre de créneaux prouvés à la cible. Ces simulations ne disent rien sur les intentions des équipes.',
+  '',
+  '| Scénario | Hausse des points historiques | Hausse du minimum de créneaux conformes |',
+  '|:---|---:|---:|',
+  ...proof.experiments.map(x=>`| ${x.label} | ${x.raised} | ${x.raisedMinimum} |`),
+  '',
+  '## Peut-on réellement départager les équipes ?',
+  '',
+  'Une équipe doit faire au moins aussi bien sur chaque critère, même dans le cas le plus défavorable pour elle et le plus favorable pour l’autre. Il faut au moins un avantage strict. Une comparaison indécidable peut venir des données absentes ou de priorités différentes.',
+  '',
+  '| Critères cumulés | Paires départagées | Paires concernées |',
+  '|:---|---:|---:|',
+  ...proof.comparisons.map((x,i)=>`| ${['Six exigences de livraison','Avec le maintien de la couverture','Avec la validation de toutes les fusions'][i]} | ${x.ordered} | ${x.comparable} |`),
+  '',
+  'Le dernier niveau exclut les paires dont un dépôt n’a aucune fusion. Un avantage selon ce test ne suffit pas pour conclure à une meilleure performance globale.',
+  '',
+  ...proof.relations.map(([a,b])=>`- ${q(proof.profiles.find(t=>t.id===a).team)} a un avantage documenté sur ${q(proof.profiles.find(t=>t.id===b).team)} selon les huit critères.`),
+  '',
+  '## Les tests détectent-ils un défaut ?',
+  '',
+  `Sur les [sources de l’intro](https://github.com/${tests.repo}/tree/${tests.revision}/${tests.folder}), les ${tests.control.assertions} tests des deux suites et les ${tests.control.witnesses} contrôles indépendants passent sur le témoin. Les défauts ci-dessous sont injectés un par un dans des copies temporaires. Ils ne décrivent pas des défauts présents dans le projet livré.`,
+  '',
+  '| Modification volontaire | Tests du dépôt en échec | Contrôle indépendant en échec |',
+  '|:---|---:|---:|',
+  ...tests.faults.map(f=>`| ${q(f.description)} | ${f.failed} | ${f.witnessFailures.includes(f.id)?'Oui':'Non'} |`),
+  '',
+  'Les contrôles indépendants sont écrits pour éprouver ces huit comportements. Aucun taux de qualité global ne peut en être déduit. [Résultats de l’expérience](../experiments/resultat.json) · [Contrôles réutilisables](../experiments/intro.contrat.ts)',
+  '',
+  '## Profils des dépôts',
+  '',
+  'Livraison et suivi donnent les comptes validés / en écart / inconnus. Le suivi porte sur 80 quarts d’heure. Les fusions donnent les comptes verts / rouges / sans preuve. Les reprises comptent les retours sur une autre révision en 30 minutes ou moins, parmi tous les épisodes. Un tiret signifie que l’événement ne se présente pas.',
+  '',
+  '| Équipe | Livraison | Suivi | Fusions | Reprises |',
+  '|:---|---:|---:|---:|---:|',
+  ...proof.profiles.map(p=>{
+    const show=x=>x.total?[x.pass,x.fail,x.unknown].join(' / '):'—';
+    const r=p.reaction;
+    return `| [${q(p.team)}](https://github.com/${p.repo}) | ${show(p.delivery)} | ${show(p.history)} | ${show(p.merges)} | ${r.total?r.fast+' / '+r.total:'—'} |`;
+  }),
+  ''
+].join('\n');
 const audit=[
   '# Sensibilité du classement à la période de suivi',
   '',
@@ -61,6 +114,8 @@ const audit=[
 ].join('\n');
 const doc=[
   '# Défi Toyota 2026 · relecture indépendante',
+  '',
+  '[Ouvrir le diagnostic sans points, les simulations de données manquantes et l’expérience sur les tests](diagnostic.md).',
   '',
   `Les ${ranked.reduce((n,t)=>n+t.aliases.length,0)} inscriptions représentent **${ranked.length} dépôts**. Les lignes ci-dessous sont ordonnées par points documentés, ex æquo au centième. Une fourchette signale les composantes dont la valeur reste inconnue. Le rang possible tient compte des fourchettes de tous les dépôts. Les projets non éligibles dans la publication restent visibles.`,
   '',
@@ -97,6 +152,7 @@ function csv(records) {
 }
 await mkdir(output,{recursive:true});
 await Promise.all([['README.md',doc],['sensibilite.md',audit],['classement.csv',csv(rows)],['episodes.csv',csv(evidence)],['variante-pr.csv',csv(alternative)],
+  ['diagnostic.md',diagnostic],['diagnostic.csv',csv(proofRows(proof.profiles))],
   ['classement.json',JSON.stringify({source,from:edition.from,to:edition.to,goals:challengeDefaults,rows},null,2)+'\n']]
-  .map(([file,body])=>writeFile(output+'/'+file,live&&file.endsWith('.md')?body.replace('../METHODE.md','../../../METHODE.md'):body)));
+  .map(([file,body])=>writeFile(output+'/'+file,live&&file.endsWith('.md')?body.replaceAll('](../','](../../../'):body)));
 console.log(`${ranked.length} dépôts · ${evidence.length} épisodes · ${missed.length} reprises avant fusion avec résilience nulle`);
