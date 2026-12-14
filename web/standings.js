@@ -46,6 +46,7 @@ function standingsPage(){
   ${focus?`<div class="case-note team-focus">${icon('repo',21)}<div><strong>${esc(focus.team)} · ${positionLabel(currentPlace(focus))} sur ${pool.length} · ${pts(currentResult(focus).low)} points</strong><p>${focus.green} derniers SHA au vert, ${focus.red.length} au rouge et ${focus.merged-focus.evaluated} sans verdict exploitable. ${pts(currentResult(focus).unverified)} points restent indéterminés sur l’ensemble du barème.</p></div>${action('Expliquer ce rang','detail:'+focus.id+':standings','right')}</div>`:''}
   <section class="panel board">${renderTabs()}
     <div class="filters"><label class="search">${icon('search',16)}<input type="search" id="rankSearch" placeholder="Rechercher une équipe ou un dépôt" aria-label="Équipe ou dépôt" value="${esc(rankSearch)}"></label>
+    ${tiny('Parc des '+decisionList.length+' dépôts','fleetScope:toyota')}
     ${tiny('Cibles · '+goals.coverage+' % · '+goals.minutes+' min','rules')}${tiny('Effacer la recherche','rankReset')}</div>
     <div id="boardResults">${standingsTable()}</div>
   </section>
@@ -84,7 +85,7 @@ function showRankingRules(){
 }
 function showStanding(t){
   const entry=decisionList.find(x=>x.id===t.id);
-  const scope=competitionView.rankScope,s=currentResult(entry),place=currentPlace(entry);
+  const scope=challengeFleetActive()?'all':competitionView.rankScope,s=currentResult(entry),place=s[scope]||s.all;
   const [delivery,track,flow]=policies[competitionView.policy].weights;
   const byType=entry.mix.map(m=>`<tr><td>${esc(m.label)}</td><td>${m.merged}</td><td>${duration(m.medianSeconds)}</td><td>${m.green}</td><td>${m.red}</td><td>${m.unknown}</td></tr>`);
   const cases=Object.entries(policies).map(([k,v])=>{
@@ -98,12 +99,13 @@ function showStanding(t){
     `${pts(entry.credit)} crédits / ${entry.merged} fusions · ${entry.merged-entry.evaluated} inconnue(s)`
   ];
   const breakdown=s.parts.map((part,i)=>`<tr><td>${['Livraison','Trajectoire','Fusions'][i]}</td><td>${evidence[i]}</td><td>${pts(part.low)} / ${[delivery,track,flow][i]}</td><td>${pts(part.high-part.low)}</td></tr>`);
-  dialog(entry.team,`<p>${link('https://github.com/'+t.repo,t.repo)} · ${positionLabel(place)} sur ${place.size} · ${policies[competitionView.policy].name} · rang source #${entry.sourceRank}</p>
-    <div class="result ${entry.red.length?'':'positive'}"><strong>${pts(s.low)} points documentés · ${pts(s.unverified)} à vérifier · ${pts(s.shortfall)} d’écart confirmé</strong>
+  dialog(entry.team,`<p>${link('https://github.com/'+t.repo,t.repo)} · ${positionLabel(place)} sur ${place.size} · ${policies[competitionView.policy].name} · rang source #${entry.sourceRank}${entry.eligible?'':' · Hors éligibilité à la source'}</p>
+    ${challengeFleetActive()?archivedReview(entry):''}
+    <div class="result ${entry.priority==='urgent'||entry.priority==='action'?'':'positive'}"><strong>${pts(s.low)} points documentés · ${pts(s.unverified)} à vérifier · ${pts(s.shortfall)} d’écart confirmé</strong>
     <p>Plafond possible de ${pts(s.high)} points. Selon les données manquantes de toutes les équipes, le rang compatible avec l’archive va de ${place.best} à ${place.worst}.</p></div>
     <h3>Ce qui détermine le rang</h3>
     ${table(['Dimension','Observation','Points','À vérifier'],breakdown)}
-    <p><strong>Priorité proposée</strong> · ${esc(entry.action)}</p>
+    ${challengeFleetActive()?'':`<p><strong>Priorité proposée</strong> · ${esc(entry.action)}</p>`}
     ${entry.merged?`<p>${tiny('Avant / après fusion','detail:'+t.id+':merges')} · ${t.fusions.counts.after} avec verdict uniquement après fusion · ${t.fusions.counts.neither} sans verdict connu.</p>`:''}
     ${entry.red.length?`<div class="review-rank"><div><strong>Contrôles à examiner avant attribution</strong><p>Dernier verdict observé au rouge avant fusion. Cela ne permet pas de trancher seul la conformité au règlement.</p>
     ${entry.red.map(c=>`${link(sourcePull(t,c),'#'+c.number)} · ${link('https://github.com/'+t.repo+'/runs/'+c.check,'Contrôle du '+when(c.at))} · fusion ${when(c.merged)}`).join('<br>')}</div></div>`:''}

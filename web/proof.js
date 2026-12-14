@@ -25,12 +25,12 @@ function proofHeader(){
     <p>Consulter la ${tiny('PR #89','detail:'+hero.id+':recovery')} ou ${tiny('tester les limites du score','proofTrials')}. Les profils ci-dessous sont présentés par ordre alphabétique.</p></div>
     ${action('Examiner ces équipes','scope:blind','right')}</div>`;
 }
-function coverageStrip(h,large=false) {
+function coverageStrip(h,large=false,compact=false) {
   const title=`${h.pass} créneaux à la cible, ${h.fail} en dessous, ${h.unknown} inconnus`;
-  return `<div class="proof-strip ${large?'proof-large':''}" role="img" aria-label="${title}" title="${title}">${h.ticks.map((x,i)=>{
-    const label=when(x.at)+' · '+(x.sample?pct(x.sample.coverage):'Inconnu');
-    return `<i title="${esc(label)}" class="${x.state==null?'void':x.state?'hit':'miss'}"></i>`;
-  }).join('')}</div>`;
+  return `<span class="proof-strip ${large?'proof-large':''}" role="img" aria-label="${title}" title="${title}">${h.ticks.map(x=>{
+    const label=compact?'':` title="${esc(when(x.at)+' · '+(x.sample?pct(x.sample.coverage):'Inconnu'))}"`;
+    return `<i${label} class="${x.state==null?'void':x.state?'hit':'miss'}"></i>`;
+  }).join('')}</span>`;
 }
 function proofTable(list) {
   const rows=filteredProfiles(list);

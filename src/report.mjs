@@ -3,7 +3,7 @@ import {ranking,challengeDefaults,compareHorizons,originalTiming} from './challe
 import {scoreRows,fusionRows} from './results.mjs';
 import {source} from './edition.mjs';
 import {evaluateProof,proofRows} from './proof.mjs';
-import {buildStandings,orderStandings,policies,standingRows,changeRows} from './standings.mjs';
+import {buildStandings,orderStandings,policies,standingRows,changeRows,challengePortfolioRows} from './standings.mjs';
 
 const read=async n=>JSON.parse(await readFile('data/'+n+'.json','utf8'));
 const live=process.argv.includes('--rescan');
@@ -208,6 +208,7 @@ await mkdir(output,{recursive:true});
 await Promise.all([['README.md',doc],['sensibilite.md',audit],['classement.csv',csv(rows)],['episodes.csv',csv(evidence)],['variante-pr.csv',csv(alternative)],
   ['diagnostic.md',diagnostic],['diagnostic.csv',csv(proofRows(proof.profiles))],['fusions.csv',csv(fusionRows(ranked))],
   ['palmares.md',palmares],['palmares.csv',csv(standingRows(standings))],['changements.csv',csv(changeRows(standings))],
+  ['parc-toyota.csv',csv(challengePortfolioRows(standings))],
   ['classement.json',JSON.stringify({source,from:edition.from,to:edition.to,goals:challengeDefaults,rows},null,2)+'\n']]
   .map(([file,body])=>writeFile(output+'/'+file,live&&file.endsWith('.md')?body.replaceAll('](../','](../../../'):body)));
 console.log(`${ranked.length} dépôts · ${evidence.length} épisodes · ${missed.length} reprises avant fusion avec résilience nulle`);

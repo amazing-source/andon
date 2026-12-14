@@ -9,6 +9,26 @@ export function validPolicy(policy={}) {
 const shortNumber=n=>Math.round(n*10)/10;
 const fresh=(at,time,days)=>stamp(at)<=time&&time-stamp(at)<=days*86400000;
 export const priorityLabels={urgent:'Alerte',action:'À corriger',verify:'À vérifier',ok:'Suivi normal'};
+export const businessLabels={critical:'Système critique',noncritical:'Non critique',unknown:'Criticité inconnue'};
+function businessOrder(a,b){
+  const levels=Object.keys(businessLabels);
+  return levels.indexOf(a.criticality)-levels.indexOf(b.criticality)||a.repo.localeCompare(b.repo);
+}
+// Une intervention dans le dépôt ne confirme jamais le redéploiement d'une application.
+function affectedStacks(items){
+  const stacks=new Map();
+  for(const item of items){
+    if(!stacks.has(item.stack))stacks.set(item.stack,{open:new Map(),first:null});
+    const stack=stacks.get(item.stack);
+    if(!item.closed)stack.open.set(item.repo,item.criticality);
+    else if(item.stack&&item.scope==='production'&&(!stack.first||stamp(item.closed.at)<stamp(stack.first.at))){
+      stack.first={repo:item.repo,contact:item.contact,at:item.closed.at,source:item.closed.source};
+    }
+  }
+  return [...stacks].map(([stack,{open,first}])=>({stack,affected:open.size,first,
+    critical:[...open.values()].filter(x=>x==='critical').length,
+    unknown:[...open.values()].filter(x=>x==='unknown').length}));
+}
 
 function qualityStatus(project,end,policy) {
   const cutoff=dayOf(end);
@@ -74,9 +94,10 @@ export function fleet(data,reference=data.capturedAt) {
     const issues=inventory.issues;
     const active=issues.filter(i=>!i.closed);
     const contact=p.contact||p.team;
+    const context={stack:p.stack?.trim()||null,criticality:p.criticality||'unknown'};
     for(const i of issues){
       if(!alerts.has(i.id))alerts.set(i.id,{id:i.id,items:[]});
-      alerts.get(i.id).items.push({...i,repo:p.repo,team:p.team,contact});
+      alerts.get(i.id).items.push({...i,repo:p.repo,team:p.team,contact,...context});
     }
     const actions=[];
     if(q.gate?.result==='fail')actions.push('Corriger le Quality Gate de la branche');
@@ -89,15 +110,16 @@ export function fleet(data,reference=data.capturedAt) {
     const urgent=active.length>0;
     const priority=urgent?'urgent':actions.length?'action':verify.length?'verify':'ok';
     const tasks=[...(urgent?[active.some(i=>i.scope==='production')?'Traiter les alertes en production':'Examiner les alertes du dépôt']:[]),...actions,...verify];
-    return {repo:p.repo,team:p.team,contact,policy,...q,scans,covered,failed,active:[...new Set(active.map(a=>a.id))],priority,tasks};
+    return {repo:p.repo,team:p.team,contact,...context,policy,...q,scans,covered,failed,active:[...new Set(active.map(a=>a.id))],priority,tasks};
   });
   const sequence=Object.keys(priorityLabels);
-  rows.sort((a,b)=>sequence.indexOf(a.priority)-sequence.indexOf(b.priority)||a.repo.localeCompare(b.repo));
+  rows.sort((a,b)=>sequence.indexOf(a.priority)-sequence.indexOf(b.priority)||businessOrder(a,b));
   const groups=[...alerts.values()].map(({id,items})=>{
+    items.sort((a,b)=>Number(!!a.closed)-Number(!!b.closed)||businessOrder(a,b));
     const open=items.filter(i=>!i.closed),relevant=open.length?open:items;
     return {id,severity:relevant.some(i=>i.severity==='CRITICAL')?'CRITICAL':'HIGH',
       affected:new Set(open.map(i=>i.repo)).size,production:new Set(open.filter(i=>i.scope==='production').map(i=>i.repo)).size,
-      teams:[...new Set(open.map(i=>i.team))],items};
+      teams:[...new Set(open.map(i=>i.team))],stacks:affectedStacks(items),items};
   }).sort((a,b)=>Number(!a.affected)-Number(!b.affected)||a.severity.localeCompare(b.severity)||b.affected-a.affected||a.id.localeCompare(b.id));
   return {at:new Date(time).toISOString(),rows,groups};
 }

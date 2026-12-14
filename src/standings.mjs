@@ -13,21 +13,41 @@ const bound=(earned,unknown,total)=>total?
 const windowShare=ticks=>bound(ticks.filter(x=>x.state===true).length,ticks.filter(x=>x.state==null).length,ticks.length);
 const roundedRange=(min,max)=>({low:round2(min),high:round2(max)});
 
-// On traite les risques observés avant les lacunes du dispositif de mesure.
-function nextReview(t,p,goals) {
-  const f=t.final;
-  if(f.critical>0||f.high>0)return 'Examiner les alertes Trivy élevées ou critiques avant la livraison.';
-  if(f.tests==='failed'||f.gate==='fail')return 'Isoler le défaut qui bloque la livraison puis vérifier sa correction.';
-  if(p.merges.fail)return 'Comparer chaque dernier verdict rouge à la révision fusionnée et vérifier les contrôles requis.';
-  if(f.security&&f.security!=='A')return 'Identifier les anomalies de sécurité Sonar encore ouvertes à la livraison.';
-  if(t.pr.credited<t.pr.validated)return 'Identifier les attentes dans les reprises dépassant '+goals.minutes+' min.';
-  if(p.delivery.unknown)return 'Retrouver les critères de livraison absents et le SHA associé à chaque analyse.';
-  if(!p.merges.total)return 'Examiner les intégrations directes et leurs contrôles avant de comparer ce dépôt à un flux de PR.';
-  if(p.merges.unknown)return 'Examiner les '+p.merges.unknown+' fusion(s) sans verdict avant intégration et vérifier quand le contrôle a été activé.';
-  if(p.history.blocks.at(-1).fail)return 'Examiner les pertes de couverture des quatre dernières heures avec les tests concernés.';
-  if(p.history.unknown)return 'Vérifier la collecte de couverture sur les '+p.history.unknown+' créneaux sans mesure.';
-  if(p.history.fail)return 'Rechercher ce qui a retardé l’atteinte de la cible de '+goals.coverage+' % pendant la nuit.';
-  return 'Vérifier que les tests détectent une régression sur les parcours critiques.';
+// Un dépôt peut nécessiter plusieurs interventions. La première fixe sa catégorie dans le parc.
+export const reviewLabels={
+  trivy:'Alertes Trivy',delivery:'Tests ou gate en échec',red:'Fusion au rouge',security:'Sécurité Sonar',
+  coverage:'Couverture sous la cible',maintenance:'Maintenabilité',delay:'Reprise hors délai',
+  missing:'Livraison incomplètement mesurée',direct:'Aucune PR fusionnée',unchecked:'Fusion sans verdict',
+  history:'Suivi incomplet',normal:'Suivi normal'
+};
+function reviewSignals(t,p,goals) {
+  const f=t.final,signals=[];
+  const add=(code,priority,reason,action)=>signals.push({code,priority,reason,action});
+  if(f.critical>0||f.high>0)add('trivy','urgent',`Trivy · ${f.critical??'—'} CRITICAL · ${f.high??'—'} HIGH`,
+    'Examiner les alertes Trivy élevées ou critiques avant la livraison.');
+  if(f.tests==='failed'||f.gate==='fail')add('delivery','action',
+    [f.tests==='failed'?'Tests en échec':'',f.gate==='fail'?'Quality Gate rouge':''].filter(Boolean).join(' · '),
+    'Isoler le défaut qui bloque la livraison puis vérifier sa correction.');
+  if(p.merges.fail)add('red','action',`Dernier verdict rouge sur ${p.merges.fail} PR`,
+    'Comparer chaque dernier verdict rouge à la révision fusionnée et vérifier les contrôles requis.');
+  if(f.security&&f.security!=='A')add('security','action','Sécurité Sonar · '+f.security,
+    'Identifier les anomalies de sécurité Sonar encore ouvertes à la livraison.');
+  if(Number.isFinite(f.coverage)&&f.coverage<goals.coverage)add('coverage','action','Couverture sous la cible de '+goals.coverage+' %',
+    'Repérer les parcours non testés et vérifier les exclusions du rapport de couverture.');
+  if(f.maintainability&&f.maintainability!=='A')add('maintenance','action','Maintenabilité · '+f.maintainability,
+    'Examiner les sources de dette technique signalées par Sonar.');
+  if(t.pr.credited<t.pr.validated)add('delay','action','Reprise au-delà de '+goals.minutes+' min',
+    'Identifier les attentes dans les reprises dépassant '+goals.minutes+' min.');
+  if(p.delivery.unknown)add('missing','verify',p.delivery.unknown+' / 6 critères inconnus',
+    'Retrouver les critères de livraison absents et le SHA associé à chaque analyse.');
+  if(!p.merges.total)add('direct','verify','Aucune PR fusionnée',
+    'Examiner les intégrations directes et leurs contrôles avant de comparer ce dépôt à un flux de PR.');
+  if(p.merges.unknown)add('unchecked','verify',`${p.merges.unknown} / ${p.merges.total} sans verdict avant fusion`,
+    (p.merges.unknown===1?'Examiner la fusion':'Examiner les '+p.merges.unknown+' fusions')+' sans verdict avant intégration et vérifier quand le contrôle a été activé.');
+  if(p.history.unknown)add('history','verify',`${p.history.unknown} / ${p.history.total} créneaux inconnus`,
+    'Vérifier la collecte de couverture sur les '+p.history.unknown+' créneaux sans mesure.');
+  if(!signals.length)add('normal','ok','Aucun écart actif observé','Vérifier que les tests détectent une régression sur les parcours critiques.');
+  return signals;
 }
 
 function changeMix(pulls,to) {
@@ -75,8 +95,10 @@ export function buildStandings(ranked,proof,goals=challengeDefaults){
     const red=t.pr.pulls.filter(x=>x.value===0).map(x=>({
       number:x.number,merged:x.merged,check:x.checks.at(-1).id,at:x.checks.at(-1).at
     }));
+    const signals=reviewSignals(t,p,goals);
     return {id:t.id,team:t.team,repo:t.repo,eligible:t.published.eligible,sourceRank:t.published.rank,
-      sourceScore:t.published.score,coverage:t.final.coverage,action:nextReview(t,p,goals),
+      sourceScore:t.published.score,coverage:t.final.coverage,action:signals[0].action,
+      signals,priority:signals[0].priority,high:t.final.high,critical:t.final.critical,finalAt:t.final.at,
       earlyHit:p.history.pass-closing.pass,earlyN:p.history.total-closing.total,
       earlyUnknown:p.history.unknown-closing.unknown,
       closingHit:closing.pass,closingN:closing.total,closingUnknown:closing.unknown,
@@ -97,6 +119,25 @@ export function orderStandings(list,key='standard',scope='all'){
   if(!Object.hasOwn(policies,key)||!['eligible','all'].includes(scope))throw Error('Profil ou périmètre inconnu');
   return list.filter(x=>scope==='all'||x.eligible).sort((a,b)=>
     b.scenarios[key].low-a.scenarios[key].low||a.team.localeCompare(b.team,'fr')||a.id-b.id);
+}
+
+export function orderPortfolio(list){
+  const order=['urgent','action','verify','ok'];
+  return [...list].sort((a,b)=>order.indexOf(a.priority)-order.indexOf(b.priority)||
+    a.team.localeCompare(b.team,'fr')||a.id-b.id);
+}
+
+export function challengePortfolioRows(list,key='standard',goals=challengeDefaults){
+  return orderPortfolio(list).map(t=>{
+    const score=t.scenarios[key];
+    return {equipe:t.team,depot:t.repo,priorite:t.priority,motif:t.signals[0].reason,prochaine_action:t.action,
+      autres_motifs:t.signals.slice(1).map(s=>s.reason).join(' | '),profil:policies[key].name,
+      points_prouves:score.low,plafond:score.high,rang_global:score.all.rank,eligible_source:t.eligible,
+      couverture:t.coverage,cible:goals.coverage,delai_min:goals.minutes,dernier_releve:t.finalAt,
+      trivy_critical:t.critical,trivy_high:t.high,fusions:t.merged,verdicts_avant:t.evaluated,
+      fusions_rouges:t.red.length,creneaux_conformes:t.earlyHit+t.closingHit,
+      creneaux_inconnus:t.earlyUnknown+t.closingUnknown,lien:'https://github.com/'+t.repo};
+  });
 }
 
 export function standingRows(list,key='standard',goals=challengeDefaults){

@@ -75,6 +75,39 @@ test('70 applications · 10 concernées · 1 bulletin, même avec deux périmèt
   assert.doesNotMatch(metrics,/registry.invalid|NE_PAS_COPIER|Équipe «|pkg:npm/);
 });
 
+test('criticité métier et stack explicites, y compris sans accès GitHub',async()=>{
+  const p=await collectProject({repo,team:'Tests',github:false,criticality:'critical',stack:'Java / Spring Boot'});
+  const data=snapshot([p]);
+  assert.ok(validData(data));
+  assert.equal(fleet(data).rows[0].criticality,'critical');
+  assert.equal(fleet(data).rows[0].stack,'Java / Spring Boot');
+  assert.equal(fleet(demo).rows[0].criticality,'unknown');
+  assert.equal(fleet(demo).rows[0].stack,null);
+  assert.ok(!validData(snapshot([{...p,criticality:'HIGH'}])));
+  assert.ok(!validData(snapshot([{...p,stack:'   '}])));
+});
+
+test('70 applications dont 30 sur une stack · une clôture en production sert de point de contact',()=>{
+  const stack='Java / Spring Boot';
+  const projects=Array.from({length:70},(_,n)=>({...project('test/app-'+n),contact:'équipe '+n,
+    stack:n<30?stack:'Autre',criticality:n===29?'critical':n===28?undefined:'noncritical'}));
+  const scans=projects.map(({repo},i)=>scan(1,i<30?[hit]:[],{repo}));
+  const before=reconcile(undefined,[...scans,scan(1,[hit],{repo:projects[29].repo,scope:'repository'}),
+    scan(2,[],{repo:projects[29].repo,scope:'repository'})]);
+  const read=state=>fleet(snapshot(projects.map(p=>({...p,inventory:summary(state,p.repo)})),4));
+  const initial=read(before);
+  assert.equal(initial.rows[0].repo,projects[29].repo);
+  assert.equal(initial.groups[0].items[0].criticality,'critical');
+  assert.deepEqual(initial.groups[0].stacks,[{stack,affected:30,first:null,critical:1,unknown:1}]);
+  const first=reconcile(before,[scan(3,[],{repo:projects[29].repo})]);
+  const g=read(first).groups[0];
+  assert.equal(g.affected,29);
+  assert.deepEqual(g.stacks[0].first,{repo:projects[29].repo,contact:'équipe 29',at:new Date(at(3)).toISOString(),source});
+  const next=read(reconcile(first,[scan(4,[],{repo:projects[1].repo})])).groups[0];
+  assert.equal(next.stacks[0].first.repo,projects[29].repo);
+  assert.equal(next.stacks[0].affected,28);
+});
+
 test('nouveau constat sans commit, correction du dépôt puis confirmation distincte en production',()=>{
   const base=reconcile(undefined,[scan(1,[])]);
   const report=scan(2,[hit]);

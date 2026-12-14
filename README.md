@@ -1,6 +1,6 @@
 # Andon · qualité des applications et alertes de dépendances
 
-**[Ouvrir la démo](https://amazing-source.github.io/andon/)** · [Alertes CVE](https://amazing-source.github.io/andon/#alerts) · [Guide de déploiement et calcul du score](PARC.md) · [Défi Toyota](https://amazing-source.github.io/andon/#challenge)
+**[Parc des 57 dépôts du défi](https://amazing-source.github.io/andon/#parc-toyota)** · [Projets suivis](https://amazing-source.github.io/andon/) · [Alertes CVE](https://amazing-source.github.io/andon/#alerts) · [Guide du parc](PARC.md) · [Classement Toyota](https://amazing-source.github.io/andon/#challenge)
 
 Andon aide à décider sur quelle application intervenir. Chaque fiche relie une note de qualité sur 100 à ses preuves, aux objectifs et aux contrôles manquants. Une alerte HIGH ou CRITICAL reste prioritaire quelle que soit la note. Les changements sont ventilés par type sans attribuer de points au volume.
 
@@ -9,6 +9,8 @@ Andon aide à décider sur quelle application intervenir. Chaque fiche relie une
 **Pour les CVE**, le [workflow de l’application](examples/schedule.yml) peut relancer son scan périodiquement ou sur signal externe. L’[action Andon](action.yml) lit le rapport Trivy et déclenche l’alerte dans la CI. Le parc regroupe les applications touchées par un même bulletin et suit séparément le dépôt et la production. Aucune CMDB requise. [Mise en place](PARC.md#faire-remonter-les-alertes-depuis-la-ci)
 
 ## Relecture indépendante du défi Toyota
+
+Dans **Parc applicatif → Défi Toyota**, les 57 dépôts sont visibles, dont 35 éligibles à la source. À la clôture, 2 ont des alertes Trivy élevées ou critiques, 29 autres ont un écart documenté et 26 demandent une vérification des preuves. Sélectionner une carte pour filtrer les priorités, ou un signal pour retrouver toutes les équipes concernées, y compris si un autre motif passe devant. [CSV du parc](reports/parc-toyota.csv) · [Règles de décision](PARC.md#parc-du-défi-toyota)
 
 **[Comparer les contrôles avant et après fusion](https://amazing-source.github.io/andon/#merges)** · Sur 921 fusions avec un verdict aux deux étapes, 54 ont une PR verte puis une branche rouge, dans 18 dépôts. Un filtre permet d’ouvrir ces équipes et de vérifier les critères en échec. Sur 624 fusions sans verdict exploitable avant intégration, 384 disposent d’un verdict sur le commit intégré. Ces observations complètent le diagnostic, sans modifier les points. [Détail des 1 686 fusions](reports/fusions.csv) · [Règles de rapprochement](METHODE.md#avant-et-après-fusion)
 

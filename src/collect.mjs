@@ -182,11 +182,12 @@ async function scanRun(apiCall, run, attempt, jobName, stats) {
 
 export async function collectProject(options, previous, request) {
   const {repo,team,branch='main'}=options;
+  const context={stack:options.stack,criticality:options.criticality};
   if(!validPolicy(options.policy))throw Error('Seuils de pilotage invalides · '+repo);
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !team) throw Error('Dépôt ou équipe invalide');
   if(options.github===false){
     const sonar=await collectSonar(options.sonar,undefined,previous);
-    return {repo,team,branch,goals:options.goals,policy:options.policy,contact:options.contact,
+    return {repo,team,branch,...context,goals:options.goals,policy:options.policy,contact:options.contact,
       pulls:[],deployments:[],main:[],...sonar,scope:options.sonar?'SonarQube':'Suivi des scans CI'};
   }
   const gh=request || api('https://api.github.com/repos/'+repo+'/',process.env[options.tokenEnv||'GITHUB_TOKEN']);
@@ -272,7 +273,7 @@ export async function collectProject(options, previous, request) {
   for (const p of pulls) retain(p.checks,old.get(p.number)?.checks,c=>c.workflow===options.prWorkflow);
   if (options.mainWorkflow) retain(main,previous?.main,c=>(c.workflow||previous.mainWorkflow)===options.mainWorkflow);
   const sonar=await collectSonar(options.sonar,undefined,previous);
-  return {repo,team,branch,contact:options.contact,policy:options.policy,goals:options.goals,mainWorkflow:options.mainWorkflow,stats,pulls,main,...sonar,deployments,
+  return {repo,team,branch,...context,contact:options.contact,policy:options.policy,goals:options.goals,mainWorkflow:options.mainWorkflow,stats,pulls,main,...sonar,deployments,
     productionWindow:options.productionWindow,
     productionNote:options.productionWorkflow ? 'Jobs de production réussis sur la branche configurée. Le délai relie le commit de tête à la fin de son premier déploiement observé. Les interventions en production restent à qualifier.' : undefined,
     scope:'GitHub REST'+(options.sonar?' · SonarQube':'')+(options.productionFile?' · Déploiements déclarés':'')+(options.productionWorkflow?' · Jobs de production':'')};

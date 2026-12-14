@@ -190,6 +190,8 @@ export function validData(data) {
     unique(x.issues,i=>i.scope+'|'+i.id);
   return data.projects.every(p=>p && /^[\w.-]+\/[\w.-]+$/.test(p.repo) && typeof p.team==='string' && p.team &&
     (!p.inventory || inventory(p.inventory)) && (!p.contact||typeof p.contact==='string') &&
+    (p.criticality==null||['critical','noncritical'].includes(p.criticality)) &&
+    (p.stack==null||typeof p.stack==='string'&&p.stack.trim().length>0) &&
     (!p.sonarGate || (date(p.sonarGate.at)&&['pass','fail','unknown'].includes(p.sonarGate.gate))) &&
     (!p.goals || Object.entries(p.goals).every(([k,v])=>Object.hasOwn(defaults,k) && Number.isFinite(v) && v>0 &&
       (!['first','coverage'].includes(k) || v<=100))) &&

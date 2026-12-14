@@ -31,7 +31,8 @@ const nav = {portfolio:'Parc applicatif',alerts:'Alertes CVE',challenge:'Défi T
 const colors={feature:'#139e82',fix:'#5276da',maintenance:'#e7a24a',docs:'#8971c9',unknown:'#99a5b4'};
 let state, report, selected, targets, span;
 function reset() {
-  state={page:'portfolio',fleetSearch:'',fleetTeam:'',fleetStatus:'',repo:data.projects[0].repo,team:data.projects[0].team,
+  state={page:'portfolio',toyota:false,fleetSearch:'',fleetTeam:'',fleetStatus:'',fleetSignal:'',fleetCriticality:'',fleetStack:'',
+    repo:data.projects[0].repo,team:data.projects[0].team,
     range:null,series:'duration',kind:'all',search:'',status:'all',inspection:'all',offset:0};
   compute();
 }
@@ -71,6 +72,7 @@ function shell(body) {
   const proj=selected[0];
   const competition=state.page==='challenge';
   const globalView=['portfolio','alerts'].includes(state.page);
+  const archived=challengeFleetActive();
   const repoTitle=state.repo ? state.repo.split('/')[1] : 'Tous les dépôts';
   const menu = keys=>keys.map(k=>`<button data-action="go:${k}" class="nav-item" ${state.page===k?'aria-current="page"':''}>${icon(k,19)}${nav[k]}${k==='incidents'&&report.unclosed.length?`<b>${report.unclosed.length}</b>`:''}</button>`).join('');
   return `<div class="backdrop" data-action="menu"></div><aside>
@@ -82,19 +84,19 @@ function shell(body) {
       ${menu(['overview','quality','changes','incidents','production','targets','sources'])}
       <div class="nav-title">Nuit de l’Info</div>${menu(['challenge'])}
     </nav>
-    <div class="foot">${menu(['help'])}<div class="snapshot">${icon('clock',16)}<span>Collecte du ${dateText(data.capturedAt,true)}</span></div></div>
+    <div class="foot">${menu(['help'])}<div class="snapshot">${icon('clock',16)}<span>${archived||competition?'Défi du 3 au 4 déc. 2026':'Collecte du '+dateText(data.capturedAt,true)}</span></div></div>
   </aside>
   <div class="frame"><header>
     <button class="icon-btn mobile" data-action="menu" aria-label="Menu">${icon('menu',22)}</button>
-    ${globalView?`<div class="repo">${icon('users',19)}<span>${counted(new Set(data.projects.map(p=>p.team)).size,'équipe')} <span class="owner"> / ${counted(data.projects.length,'application')}</span></span></div>
-    <div class="toolbar">${action('Sources','go:sources','sources','button dates')}${action('CSV','fleetCSV','export','button primary export')}</div>`:competition?`<div class="repo">${icon('users',19)}<span>Nuit de l’Info <span class="owner"> / 3–4 décembre 2026</span></span></div>
+    ${globalView?`<div class="repo">${icon('users',19)}<span>${counted(new Set(currentFleet.rows.map(p=>p.team)).size,'équipe')} <span class="owner"> / ${counted(currentFleet.rows.length,archived?'dépôt':'application')}</span></span></div>
+    <div class="toolbar">${archived?action('Barème','rules','settings','button dates'):action('Sources','go:sources','sources','button dates')}${action('CSV','fleetCSV','export','button primary export')}</div>`:competition?`<div class="repo">${icon('users',19)}<span>Nuit de l’Info <span class="owner"> / 3–4 décembre 2026</span></span></div>
     <div class="toolbar">${action('Barème','rules','settings','button dates')}${action('CSV','challengeCSV','export','button primary export')}</div>`:`
     <button class="repo" data-action="project" title="Changer de dépôt ou d’équipe">${icon('repo',19)}<span>${state.repo?`<span class="owner">${esc(state.repo.split('/')[0])} <em>/</em> </span>`:''}${esc(repoTitle)}</span>${icon('down',15)}</button>
     <div class="toolbar">${action(esc(labelRange(...span.dates))+icon('down',14),'dates','calendar','button dates')}
       <button class="button primary export" data-action="export" aria-label="Exporter">${icon('export',17)}<span>Exporter</span></button></div>`}
   </header>
   <main id="content" tabindex="-1"><div class="title-row"><h1>${nav[state.page]}</h1>
-    ${globalView?tag('Situation au '+dateText(currentFleet.at,true),'blue','clock'):competition?tag('Relecture indépendante','blue','info'):state.page==='targets'?action('Modifier les objectifs','goals','settings'):state.page==='sources'?action('Importer un instantané','upload','upload'):''}</div>
+    ${archived?tag('Archive · 3–4 déc. 2026','blue','clock'):globalView?tag('Situation au '+dateText(currentFleet.at,true),'blue','clock'):competition?tag('Relecture indépendante','blue','info'):state.page==='targets'?action('Modifier les objectifs','goals','settings'):state.page==='sources'?action('Importer un instantané','upload','upload'):''}</div>
     ${body}</main></div>`;
 }
 function render() {
@@ -104,6 +106,8 @@ function render() {
 }
 function navigate(page) {
   state.page=page;
+  const hash=challengeFleetActive()?'#parc-toyota':page==='challenge'?'#challenge':page==='alerts'?'#alerts':'';
+  if(location.hash!==hash)history.replaceState(null,'',location.href.split('#')[0]+hash);
   state.search='';state.offset=0;state.kind='all';state.status='all';state.inspection='all';
   document.body.classList.remove('menu-open');
   render();
@@ -583,7 +587,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.body.classList.remove('menu-open'); });
 document.addEventListener('change',e=>{
   const key=e.target.id;
-  if(['fleetStatus','fleetTeam'].includes(key)){
+  if(['fleetStatus','fleetTeam','fleetSignal','fleetCriticality','fleetStack'].includes(key)){
     state[key]=e.target.value;
     element('fleetResults').innerHTML=fleetRows();return;
   }
@@ -637,6 +641,7 @@ element('upload').addEventListener('change',async e=>{
   } finally {e.target.value='';}
 });
 reset();
+if(location.hash==='#parc-toyota')state.toyota=true;
 if(['#challenge','#alerts'].includes(location.hash))state.page=location.hash.slice(1);
 if(location.hash==='#merges'){state.page='challenge';competitionView.tab='merges';}
 render();

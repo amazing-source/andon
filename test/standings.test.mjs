@@ -4,7 +4,7 @@ import edition from '../data/edition.json' with {type:'json'};
 import github from '../data/github.json' with {type:'json'};
 import {ranking,challengeDefaults} from '../src/challenge.mjs';
 import {evaluateProof} from '../src/proof.mjs';
-import {buildStandings,orderStandings,policies,standingRows,changeRows} from '../src/standings.mjs';
+import {buildStandings,orderStandings,policies,standingRows,changeRows,orderPortfolio,challengePortfolioRows} from '../src/standings.mjs';
 
 const compute=(source=edition,activity=github,goals=challengeDefaults)=>{
   const ranked=ranking(source,activity,goals);
@@ -13,6 +13,28 @@ const compute=(source=edition,activity=github,goals=challengeDefaults)=>{
 const list=compute();
 const eligible=orderStandings(list,'standard','eligible');
 const example=list.find(t=>t.repo==='amazing-source/nuit-de-l-info');
+
+test('parc historique · tous les dépôts, une décision principale et des motifs consultables séparément',()=>{
+  const rows=orderPortfolio(list);
+  assert.equal(new Set(rows.map(r=>r.id)).size,57);
+  assert.deepEqual(['urgent','action','verify','ok'].map(k=>rows.filter(r=>r.priority===k).length),[2,29,26,0]);
+  assert.equal(rows.filter(r=>r.signals.some(s=>s.code==='red')).length,8);
+  assert.equal(rows.filter(r=>r.signals.some(s=>s.code==='security')).length,16);
+  assert.equal(rows.filter(r=>r.priority==='urgent'&&r.high===null&&r.critical===null).length,0);
+  assert.equal(rows.filter(r=>r.high==null&&r.critical==null).length,5);
+  assert.equal(rows.filter(r=>!r.eligible).length,22);
+  assert.equal(example.priority,'verify');
+  assert.deepEqual(example.signals.map(s=>s.code),['unchecked','history']);
+  const exported=challengePortfolioRows(list);
+  for(const [i,t] of rows.entries()){
+    assert.equal(exported[i].points_prouves,t.scenarios.standard.low);
+    assert.equal(exported[i].prochaine_action,t.action);
+    assert.equal(exported[i].motif,t.signals[0].reason);
+  }
+  const stricter=compute(edition,github,{...challengeDefaults,coverage:95}).find(t=>t.id===example.id);
+  assert.equal(stricter.priority,'action');
+  assert.equal(stricter.signals[0].code,'coverage');
+});
 
 test('un rang par dépôt et par périmètre, ex æquo au centième',()=>{
   assert.equal(list.length,57);

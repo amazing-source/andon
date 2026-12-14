@@ -8,7 +8,7 @@ import {source} from './edition.mjs';
 import {ranking} from './challenge.mjs';
 import {scoreRows,fusionRows,competitionMetrics} from './results.mjs';
 import {evaluateProof,proofRows} from './proof.mjs';
-import {policies,buildStandings,standingRows} from './standings.mjs';
+import {policies,buildStandings,standingRows,challengePortfolioRows} from './standings.mjs';
 
 const demo=process.argv[2]==='demo';
 const file=demo?'data/snapshot.json':process.env.ANDON_DATA || 'data/snapshot.json';
@@ -69,6 +69,8 @@ if (demo || process.argv[2]==='build') {
         const data=await snapshot();
         return send(200,'text/plain; version=0.0.4',exposition(data,days,asOf(data)));
       }
+      if (path==='/api/portfolio/challenge') return send(200,'application/json',JSON.stringify({source,from:edition.from,
+        to:edition.to,rows:challengePortfolioRows(standings)}));
       if (path==='/api/portfolio') {
         const data=await snapshot();
         return send(200,'application/json',JSON.stringify(fleet(data,asOf(data))));

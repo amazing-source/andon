@@ -234,7 +234,7 @@ function contestAction(cmd,arg,tab) {
     case 'proofTrials':showTrials();return true;
     case 'proofFaults':showFaults();return true;
     case 'proofRules':showProofRules();return true;
-    case 'rules':if(v.tab==='standings')showRankingRules();else showRules();return true;
+    case 'rules':if(v.tab==='standings'||challengeFleetActive())showRankingRules();else showRules();return true;
     case 'standardRules':v.policy='standard';applyThresholds(challengeDefaults);return true;
     case 'rankReset':v.rankSearch='';render();return true;
     case 'tryPR':element('challengeForm').elements.prWeight.value=20;element('challengeForm').requestSubmit();return true;

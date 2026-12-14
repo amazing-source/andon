@@ -36,6 +36,12 @@ test('serveur local, page autonome et sources Prometheus des deux tableaux Grafa
   assert.equal(fleet.rows[0].scans[0].count,144);
   assert.equal(fleet.rows[0].score,96.7);
   assert.equal(fleet.groups.length,0);
+  const historical=await (await fetch(base+'/api/portfolio/challenge')).json();
+  assert.equal(historical.rows.length,57);
+  assert.equal(historical.rows.filter(r=>r.priorite==='urgent').length,2);
+  assert.equal(historical.rows.filter(r=>r.trivy_high==null).length,5);
+  assert.equal(historical.rows.find(r=>r.depot==='amazing-source/nuit-de-l-info').points_prouves,78.37);
+  assert.equal((await (await fetch(base+'/api/portfolio')).json()).rows.length,2);
   assert.equal((await fetch(base+'/data/security.json')).status,404);
   const competition=await (await fetch(base+'/api/challenge')).json();
   assert.equal(competition.rows.length,57);

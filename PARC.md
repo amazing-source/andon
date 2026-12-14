@@ -11,6 +11,21 @@
 
 TestHunch illustre les données incomplètes. Le projet fournit des événements de livraison mais aucune mesure Sonar vérifiée dans cet instantané. Le détail du dépôt permet de sélectionner tout son historique.
 
+## Parc du défi Toyota
+
+Le sélecteur **Projets suivis / Défi Toyota** sépare les applications configurées de l’[archive des 57 dépôts](https://amazing-source.github.io/andon/#parc-toyota). Dans l’archive, chaque fiche reprend le [score du défi](METHODE.md), ses incertitudes, les motifs de contrôle et les liens de preuve. Le rang global inclut aussi les 22 dépôts hors éligibilité à la source. Dans les projets suivis, la note décrit l’état observé sur la période de suivi. Les deux notes portent sur des périodes et des critères différents.
+
+| Priorité à la clôture | Dépôts au réglage initial | Premier examen |
+|---|---:|---|
+| Alerte | 2 | Revoir les constats HIGH ou CRITICAL du rapport Trivy. |
+| À corriger | 29 | Vérifier les tests, le gate, les fusions au rouge, les notes Sonar sous A, la couverture sous la cible ou une reprise tardive. |
+| À vérifier | 26 | Compléter les mesures de livraison, les contrôles de PR ou les créneaux manquants. Vérifier les intégrations directes en l’absence de PR fusionnée. |
+| Suivi normal | 0 | Conserver le suivi quand aucun des motifs précédents ne s’applique. |
+
+Chaque dépôt compte une fois, dans la première catégorie applicable. À priorité identique, la liste est alphabétique. La criticité métier est inconnue. Le filtre **Tous les signaux** recherche aussi les motifs secondaires. Par exemple, **Fusion au rouge** retrouve huit dépôts. Les créneaux gris sont inconnus. Le barème permet d’ajuster la couverture cible et le délai de reprise.
+
+Le CSV de la page suit les filtres et objectifs affichés. [Le fichier complet](reports/parc-toyota.csv) et `GET /api/portfolio/challenge` reprennent le profil Équilibre par défaut. Les compteurs Trivy historiques ne permettent ni de retrouver une CVE précise ni de confirmer une exposition actuelle. Ils restent séparés de `GET /api/portfolio` et des alertes de production.
+
 ## Comment décider où intervenir
 
 Les paramètres sont propres à chaque dépôt. L’exemple prend une fenêtre de 30 jours civils, une note cible de 80, une couverture cible de 80 %, une proportion minimale de 80 % de fusions vérifiables et un délai de reprise de 30 minutes. Ces seuils et ces poids sont des choix de démonstration à calibrer avec les équipes.
@@ -27,6 +42,25 @@ La note vaut 100 fois la somme des points acquis divisée par le poids des crit�
 Sur la Nuit de l’Info, les 26 derniers SHA connus sont verts. Deux reprises sur trois respectent la cible. La note observée est donc **96,7/100**. En supposant les 46 contrôles inconnus tous rouges ou tous verts, on obtient **83,9 à 96,7**. Cette fourchette ne couvre que les verdicts manquants de fusion, sans interprétation probabiliste. Un changement de collecte peut modifier la note. Elle sert au suivi d’une application, séparément du [classement de la nuit](METHODE.md).
 
 Une alerte de dépendance passe avant la note. Viennent ensuite le gate rouge, une fusion au rouge ou une note sous la cible. Une couverture de collecte insuffisante, des chemins non résolus ou un scan de production absent, partiel ou trop ancien demandent vérification. Examiner les causes sur la fiche avant de modifier un objectif.
+
+## Partager une correction entre applications
+
+Dans `andon.config.json`, chaque projet peut déclarer une criticité métier, une stack commune et un contact. Exemple de configuration fictive pour un dépôt suivi uniquement via ses scans CI.
+
+```json
+{
+  "repo": "organisation/application",
+  "team": "Équipe applicative",
+  "contact": "Canal de l’équipe",
+  "github": false,
+  "criticality": "critical",
+  "stack": "Java / Spring Boot"
+}
+```
+
+`criticality` accepte `critical` et `noncritical`. L’absence de valeur reste distincte. À niveau d’intervention égal, les systèmes critiques apparaissent en premier, suivis des non critiques puis de ceux à qualifier. Les champs sont indépendants du score. Les équipes qui emploient la même stack doivent utiliser le même libellé.
+
+La fiche d’une CVE regroupe les applications par stack. Une application touchée dans le dépôt et en production compte une fois. Seuls les rapports qui ont signalé le bulletin établissent le périmètre. Pour chaque stack renseignée, Andon montre le contact et le rapport de la première clôture de production encore présente dans les données. Cela permet de demander la procédure à une équipe ayant déjà traité le problème. Une nouvelle occurrence peut remplacer une clôture antérieure. Chaque application conserve sa propre alerte jusqu’à confirmation sur le même périmètre. Andon ne lance aucun redéploiement.
 
 ## Faire remonter les alertes depuis la CI
 

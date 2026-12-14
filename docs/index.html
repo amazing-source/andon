@@ -447,6 +447,22 @@ nav .nav-title:first-child{margin-top:7px}
 nav .team{margin-bottom:10px}
 .foot{padding-top:14px}
 .fleet-list{overflow:hidden}
+.fleet-switch{display:inline-flex;align-self:start;align-items:stretch;background:#e6edf0;border-radius:11px;padding:4px;gap:4px}
+.fleet-switch button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:8px 17px;border-radius:8px;font-size:.89rem;font-weight:600;color:#4a606d}
+.fleet-switch button[aria-pressed=true]{color:#05634f;background:white;box-shadow:0 1px 5px #18354420}
+.fleet-switch button:hover{color:var(--sea)}
+.fleet-switch b{background:#d4e0e5;color:#465c69;border-radius:6px;padding:1px 7px;font-size:.8rem}
+.fleet-switch [aria-pressed=true] b{color:#05634f;background:#d9f4e9}
+.archive-kpis .kpi:nth-child(2) .kpi-number{color:#a93528}
+.archive-key,.archive-review>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.archive-key{font-size:.82rem;color:var(--muted);padding:0 22px 15px}
+.archive-list .proof-strip{margin:8px 0;max-width:100%;height:10px}
+.archive-list .score-meter{max-width:140px;height:7px;margin:9px 0}
+.archive-list .fleet-entry>span:last-of-type strong{font-size:.91rem}
+.archive-list .fleet-entry{padding-block:14px}
+.archive-review{border:1px solid var(--line);border-radius:11px;background:#f7fafb;padding:15px 18px;margin:16px 0}
+.archive-review>div{justify-content:flex-start}
+.archive-review p:last-child{margin-bottom:0}
 .fleet-row,.alert-item{display:grid;align-items:center;width:100%;gap:20px;padding:20px 24px;grid-template-columns:1.16fr 1fr 1fr minmax(200px,1.8fr) 18px;font-size:.9rem;line-height:1.45;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .fleet-row>span{min-width:0}
 .fleet-row b,.fleet-row strong{display:block;font-size:1rem;font-weight:625}
@@ -495,6 +511,11 @@ nav .team{margin-bottom:10px}
   .fleet-header,.fleet-entry>svg,.alert-item>svg{display:none}
 }
 @media(max-width:660px){
+  .fleet-switch{width:100%;gap:2px}
+  .fleet-switch button{font-size:.79rem;flex:1;gap:6px;padding:8px 3px}
+  .fleet-list.archive-list .filters .select{flex:1 1 100%;min-width:0}
+  .archive-list .filters .select select{width:100%}
+  .archive-key{padding:0 15px 13px;font-size:.77rem}
   .alert-summary{display:block;padding:18px}
   .alert-summary>div:last-child{padding:10px 0 0}
   .alert-summary svg{display:none}
@@ -705,6 +726,8 @@ function validData(data) {
     unique(x.issues,i=>i.scope+'|'+i.id);
   return data.projects.every(p=>p && /^[\w.-]+\/[\w.-]+$/.test(p.repo) && typeof p.team==='string' && p.team &&
     (!p.inventory || inventory(p.inventory)) && (!p.contact||typeof p.contact==='string') &&
+    (p.criticality==null||['critical','noncritical'].includes(p.criticality)) &&
+    (p.stack==null||typeof p.stack==='string'&&p.stack.trim().length>0) &&
     (!p.sonarGate || (date(p.sonarGate.at)&&['pass','fail','unknown'].includes(p.sonarGate.gate))) &&
     (!p.goals || Object.entries(p.goals).every(([k,v])=>Object.hasOwn(defaults,k) && Number.isFinite(v) && v>0 &&
       (!['first','coverage'].includes(k) || v<=100))) &&
@@ -767,6 +790,26 @@ function validPolicy(policy={}) {
 const shortNumber=n=>Math.round(n*10)/10;
 const fresh=(at,time,days)=>stamp(at)<=time&&time-stamp(at)<=days*86400000;
 const priorityLabels={urgent:'Alerte',action:'À corriger',verify:'À vérifier',ok:'Suivi normal'};
+const businessLabels={critical:'Système critique',noncritical:'Non critique',unknown:'Criticité inconnue'};
+function businessOrder(a,b){
+  const levels=Object.keys(businessLabels);
+  return levels.indexOf(a.criticality)-levels.indexOf(b.criticality)||a.repo.localeCompare(b.repo);
+}
+// Une intervention dans le dépôt ne confirme jamais le redéploiement d'une application.
+function affectedStacks(items){
+  const stacks=new Map();
+  for(const item of items){
+    if(!stacks.has(item.stack))stacks.set(item.stack,{open:new Map(),first:null});
+    const stack=stacks.get(item.stack);
+    if(!item.closed)stack.open.set(item.repo,item.criticality);
+    else if(item.stack&&item.scope==='production'&&(!stack.first||stamp(item.closed.at)<stamp(stack.first.at))){
+      stack.first={repo:item.repo,contact:item.contact,at:item.closed.at,source:item.closed.source};
+    }
+  }
+  return [...stacks].map(([stack,{open,first}])=>({stack,affected:open.size,first,
+    critical:[...open.values()].filter(x=>x==='critical').length,
+    unknown:[...open.values()].filter(x=>x==='unknown').length}));
+}
 
 function qualityStatus(project,end,policy) {
   const cutoff=dayOf(end);
@@ -832,9 +875,10 @@ function fleet(data,reference=data.capturedAt) {
     const issues=inventory.issues;
     const active=issues.filter(i=>!i.closed);
     const contact=p.contact||p.team;
+    const context={stack:p.stack?.trim()||null,criticality:p.criticality||'unknown'};
     for(const i of issues){
       if(!alerts.has(i.id))alerts.set(i.id,{id:i.id,items:[]});
-      alerts.get(i.id).items.push({...i,repo:p.repo,team:p.team,contact});
+      alerts.get(i.id).items.push({...i,repo:p.repo,team:p.team,contact,...context});
     }
     const actions=[];
     if(q.gate?.result==='fail')actions.push('Corriger le Quality Gate de la branche');
@@ -847,15 +891,16 @@ function fleet(data,reference=data.capturedAt) {
     const urgent=active.length>0;
     const priority=urgent?'urgent':actions.length?'action':verify.length?'verify':'ok';
     const tasks=[...(urgent?[active.some(i=>i.scope==='production')?'Traiter les alertes en production':'Examiner les alertes du dépôt']:[]),...actions,...verify];
-    return {repo:p.repo,team:p.team,contact,policy,...q,scans,covered,failed,active:[...new Set(active.map(a=>a.id))],priority,tasks};
+    return {repo:p.repo,team:p.team,contact,...context,policy,...q,scans,covered,failed,active:[...new Set(active.map(a=>a.id))],priority,tasks};
   });
   const sequence=Object.keys(priorityLabels);
-  rows.sort((a,b)=>sequence.indexOf(a.priority)-sequence.indexOf(b.priority)||a.repo.localeCompare(b.repo));
+  rows.sort((a,b)=>sequence.indexOf(a.priority)-sequence.indexOf(b.priority)||businessOrder(a,b));
   const groups=[...alerts.values()].map(({id,items})=>{
+    items.sort((a,b)=>Number(!!a.closed)-Number(!!b.closed)||businessOrder(a,b));
     const open=items.filter(i=>!i.closed),relevant=open.length?open:items;
     return {id,severity:relevant.some(i=>i.severity==='CRITICAL')?'CRITICAL':'HIGH',
       affected:new Set(open.map(i=>i.repo)).size,production:new Set(open.filter(i=>i.scope==='production').map(i=>i.repo)).size,
-      teams:[...new Set(open.map(i=>i.team))],items};
+      teams:[...new Set(open.map(i=>i.team))],stacks:affectedStacks(items),items};
   }).sort((a,b)=>Number(!a.affected)-Number(!b.affected)||a.severity.localeCompare(b.severity)||b.affected-a.affected||a.id.localeCompare(b.id));
   return {at:new Date(time).toISOString(),rows,groups};
 }
@@ -1203,21 +1248,41 @@ const bound=(earned,unknown,total)=>total?
 const windowShare=ticks=>bound(ticks.filter(x=>x.state===true).length,ticks.filter(x=>x.state==null).length,ticks.length);
 const roundedRange=(min,max)=>({low:round2(min),high:round2(max)});
 
-// On traite les risques observés avant les lacunes du dispositif de mesure.
-function nextReview(t,p,goals) {
-  const f=t.final;
-  if(f.critical>0||f.high>0)return 'Examiner les alertes Trivy élevées ou critiques avant la livraison.';
-  if(f.tests==='failed'||f.gate==='fail')return 'Isoler le défaut qui bloque la livraison puis vérifier sa correction.';
-  if(p.merges.fail)return 'Comparer chaque dernier verdict rouge à la révision fusionnée et vérifier les contrôles requis.';
-  if(f.security&&f.security!=='A')return 'Identifier les anomalies de sécurité Sonar encore ouvertes à la livraison.';
-  if(t.pr.credited<t.pr.validated)return 'Identifier les attentes dans les reprises dépassant '+goals.minutes+' min.';
-  if(p.delivery.unknown)return 'Retrouver les critères de livraison absents et le SHA associé à chaque analyse.';
-  if(!p.merges.total)return 'Examiner les intégrations directes et leurs contrôles avant de comparer ce dépôt à un flux de PR.';
-  if(p.merges.unknown)return 'Examiner les '+p.merges.unknown+' fusion(s) sans verdict avant intégration et vérifier quand le contrôle a été activé.';
-  if(p.history.blocks.at(-1).fail)return 'Examiner les pertes de couverture des quatre dernières heures avec les tests concernés.';
-  if(p.history.unknown)return 'Vérifier la collecte de couverture sur les '+p.history.unknown+' créneaux sans mesure.';
-  if(p.history.fail)return 'Rechercher ce qui a retardé l’atteinte de la cible de '+goals.coverage+' % pendant la nuit.';
-  return 'Vérifier que les tests détectent une régression sur les parcours critiques.';
+// Un dépôt peut nécessiter plusieurs interventions. La première fixe sa catégorie dans le parc.
+const reviewLabels={
+  trivy:'Alertes Trivy',delivery:'Tests ou gate en échec',red:'Fusion au rouge',security:'Sécurité Sonar',
+  coverage:'Couverture sous la cible',maintenance:'Maintenabilité',delay:'Reprise hors délai',
+  missing:'Livraison incomplètement mesurée',direct:'Aucune PR fusionnée',unchecked:'Fusion sans verdict',
+  history:'Suivi incomplet',normal:'Suivi normal'
+};
+function reviewSignals(t,p,goals) {
+  const f=t.final,signals=[];
+  const add=(code,priority,reason,action)=>signals.push({code,priority,reason,action});
+  if(f.critical>0||f.high>0)add('trivy','urgent',`Trivy · ${f.critical??'—'} CRITICAL · ${f.high??'—'} HIGH`,
+    'Examiner les alertes Trivy élevées ou critiques avant la livraison.');
+  if(f.tests==='failed'||f.gate==='fail')add('delivery','action',
+    [f.tests==='failed'?'Tests en échec':'',f.gate==='fail'?'Quality Gate rouge':''].filter(Boolean).join(' · '),
+    'Isoler le défaut qui bloque la livraison puis vérifier sa correction.');
+  if(p.merges.fail)add('red','action',`Dernier verdict rouge sur ${p.merges.fail} PR`,
+    'Comparer chaque dernier verdict rouge à la révision fusionnée et vérifier les contrôles requis.');
+  if(f.security&&f.security!=='A')add('security','action','Sécurité Sonar · '+f.security,
+    'Identifier les anomalies de sécurité Sonar encore ouvertes à la livraison.');
+  if(Number.isFinite(f.coverage)&&f.coverage<goals.coverage)add('coverage','action','Couverture sous la cible de '+goals.coverage+' %',
+    'Repérer les parcours non testés et vérifier les exclusions du rapport de couverture.');
+  if(f.maintainability&&f.maintainability!=='A')add('maintenance','action','Maintenabilité · '+f.maintainability,
+    'Examiner les sources de dette technique signalées par Sonar.');
+  if(t.pr.credited<t.pr.validated)add('delay','action','Reprise au-delà de '+goals.minutes+' min',
+    'Identifier les attentes dans les reprises dépassant '+goals.minutes+' min.');
+  if(p.delivery.unknown)add('missing','verify',p.delivery.unknown+' / 6 critères inconnus',
+    'Retrouver les critères de livraison absents et le SHA associé à chaque analyse.');
+  if(!p.merges.total)add('direct','verify','Aucune PR fusionnée',
+    'Examiner les intégrations directes et leurs contrôles avant de comparer ce dépôt à un flux de PR.');
+  if(p.merges.unknown)add('unchecked','verify',`${p.merges.unknown} / ${p.merges.total} sans verdict avant fusion`,
+    (p.merges.unknown===1?'Examiner la fusion':'Examiner les '+p.merges.unknown+' fusions')+' sans verdict avant intégration et vérifier quand le contrôle a été activé.');
+  if(p.history.unknown)add('history','verify',`${p.history.unknown} / ${p.history.total} créneaux inconnus`,
+    'Vérifier la collecte de couverture sur les '+p.history.unknown+' créneaux sans mesure.');
+  if(!signals.length)add('normal','ok','Aucun écart actif observé','Vérifier que les tests détectent une régression sur les parcours critiques.');
+  return signals;
 }
 
 function changeMix(pulls,to) {
@@ -1265,8 +1330,10 @@ function buildStandings(ranked,proof,goals=challengeDefaults){
     const red=t.pr.pulls.filter(x=>x.value===0).map(x=>({
       number:x.number,merged:x.merged,check:x.checks.at(-1).id,at:x.checks.at(-1).at
     }));
+    const signals=reviewSignals(t,p,goals);
     return {id:t.id,team:t.team,repo:t.repo,eligible:t.published.eligible,sourceRank:t.published.rank,
-      sourceScore:t.published.score,coverage:t.final.coverage,action:nextReview(t,p,goals),
+      sourceScore:t.published.score,coverage:t.final.coverage,action:signals[0].action,
+      signals,priority:signals[0].priority,high:t.final.high,critical:t.final.critical,finalAt:t.final.at,
       earlyHit:p.history.pass-closing.pass,earlyN:p.history.total-closing.total,
       earlyUnknown:p.history.unknown-closing.unknown,
       closingHit:closing.pass,closingN:closing.total,closingUnknown:closing.unknown,
@@ -1287,6 +1354,25 @@ function orderStandings(list,key='standard',scope='all'){
   if(!Object.hasOwn(policies,key)||!['eligible','all'].includes(scope))throw Error('Profil ou périmètre inconnu');
   return list.filter(x=>scope==='all'||x.eligible).sort((a,b)=>
     b.scenarios[key].low-a.scenarios[key].low||a.team.localeCompare(b.team,'fr')||a.id-b.id);
+}
+
+function orderPortfolio(list){
+  const order=['urgent','action','verify','ok'];
+  return [...list].sort((a,b)=>order.indexOf(a.priority)-order.indexOf(b.priority)||
+    a.team.localeCompare(b.team,'fr')||a.id-b.id);
+}
+
+function challengePortfolioRows(list,key='standard',goals=challengeDefaults){
+  return orderPortfolio(list).map(t=>{
+    const score=t.scenarios[key];
+    return {equipe:t.team,depot:t.repo,priorite:t.priority,motif:t.signals[0].reason,prochaine_action:t.action,
+      autres_motifs:t.signals.slice(1).map(s=>s.reason).join(' | '),profil:policies[key].name,
+      points_prouves:score.low,plafond:score.high,rang_global:score.all.rank,eligible_source:t.eligible,
+      couverture:t.coverage,cible:goals.coverage,delai_min:goals.minutes,dernier_releve:t.finalAt,
+      trivy_critical:t.critical,trivy_high:t.high,fusions:t.merged,verdicts_avant:t.evaluated,
+      fusions_rouges:t.red.length,creneaux_conformes:t.earlyHit+t.closingHit,
+      creneaux_inconnus:t.earlyUnknown+t.closingUnknown,lien:'https://github.com/'+t.repo};
+  });
 }
 
 function standingRows(list,key='standard',goals=challengeDefaults){
@@ -1650,7 +1736,7 @@ function contestAction(cmd,arg,tab) {
     case 'proofTrials':showTrials();return true;
     case 'proofFaults':showFaults();return true;
     case 'proofRules':showProofRules();return true;
-    case 'rules':if(v.tab==='standings')showRankingRules();else showRules();return true;
+    case 'rules':if(v.tab==='standings'||challengeFleetActive())showRankingRules();else showRules();return true;
     case 'standardRules':v.policy='standard';applyThresholds(challengeDefaults);return true;
     case 'rankReset':v.rankSearch='';render();return true;
     case 'tryPR':element('challengeForm').elements.prWeight.value=20;element('challengeForm').requestSubmit();return true;
@@ -1709,12 +1795,12 @@ function proofHeader(){
     <p>Consulter la ${tiny('PR #89','detail:'+hero.id+':recovery')} ou ${tiny('tester les limites du score','proofTrials')}. Les profils ci-dessous sont présentés par ordre alphabétique.</p></div>
     ${action('Examiner ces équipes','scope:blind','right')}</div>`;
 }
-function coverageStrip(h,large=false) {
+function coverageStrip(h,large=false,compact=false) {
   const title=`${h.pass} créneaux à la cible, ${h.fail} en dessous, ${h.unknown} inconnus`;
-  return `<div class="proof-strip ${large?'proof-large':''}" role="img" aria-label="${title}" title="${title}">${h.ticks.map((x,i)=>{
-    const label=when(x.at)+' · '+(x.sample?pct(x.sample.coverage):'Inconnu');
-    return `<i title="${esc(label)}" class="${x.state==null?'void':x.state?'hit':'miss'}"></i>`;
-  }).join('')}</div>`;
+  return `<span class="proof-strip ${large?'proof-large':''}" role="img" aria-label="${title}" title="${title}">${h.ticks.map(x=>{
+    const label=compact?'':` title="${esc(when(x.at)+' · '+(x.sample?pct(x.sample.coverage):'Inconnu'))}"`;
+    return `<i${label} class="${x.state==null?'void':x.state?'hit':'miss'}"></i>`;
+  }).join('')}</span>`;
 }
 function proofTable(list) {
   const rows=filteredProfiles(list);
@@ -1858,6 +1944,7 @@ function standingsPage(){
   ${focus?`<div class="case-note team-focus">${icon('repo',21)}<div><strong>${esc(focus.team)} · ${positionLabel(currentPlace(focus))} sur ${pool.length} · ${pts(currentResult(focus).low)} points</strong><p>${focus.green} derniers SHA au vert, ${focus.red.length} au rouge et ${focus.merged-focus.evaluated} sans verdict exploitable. ${pts(currentResult(focus).unverified)} points restent indéterminés sur l’ensemble du barème.</p></div>${action('Expliquer ce rang','detail:'+focus.id+':standings','right')}</div>`:''}
   <section class="panel board">${renderTabs()}
     <div class="filters"><label class="search">${icon('search',16)}<input type="search" id="rankSearch" placeholder="Rechercher une équipe ou un dépôt" aria-label="Équipe ou dépôt" value="${esc(rankSearch)}"></label>
+    ${tiny('Parc des '+decisionList.length+' dépôts','fleetScope:toyota')}
     ${tiny('Cibles · '+goals.coverage+' % · '+goals.minutes+' min','rules')}${tiny('Effacer la recherche','rankReset')}</div>
     <div id="boardResults">${standingsTable()}</div>
   </section>
@@ -1896,7 +1983,7 @@ function showRankingRules(){
 }
 function showStanding(t){
   const entry=decisionList.find(x=>x.id===t.id);
-  const scope=competitionView.rankScope,s=currentResult(entry),place=currentPlace(entry);
+  const scope=challengeFleetActive()?'all':competitionView.rankScope,s=currentResult(entry),place=s[scope]||s.all;
   const [delivery,track,flow]=policies[competitionView.policy].weights;
   const byType=entry.mix.map(m=>`<tr><td>${esc(m.label)}</td><td>${m.merged}</td><td>${duration(m.medianSeconds)}</td><td>${m.green}</td><td>${m.red}</td><td>${m.unknown}</td></tr>`);
   const cases=Object.entries(policies).map(([k,v])=>{
@@ -1910,12 +1997,13 @@ function showStanding(t){
     `${pts(entry.credit)} crédits / ${entry.merged} fusions · ${entry.merged-entry.evaluated} inconnue(s)`
   ];
   const breakdown=s.parts.map((part,i)=>`<tr><td>${['Livraison','Trajectoire','Fusions'][i]}</td><td>${evidence[i]}</td><td>${pts(part.low)} / ${[delivery,track,flow][i]}</td><td>${pts(part.high-part.low)}</td></tr>`);
-  dialog(entry.team,`<p>${link('https://github.com/'+t.repo,t.repo)} · ${positionLabel(place)} sur ${place.size} · ${policies[competitionView.policy].name} · rang source #${entry.sourceRank}</p>
-    <div class="result ${entry.red.length?'':'positive'}"><strong>${pts(s.low)} points documentés · ${pts(s.unverified)} à vérifier · ${pts(s.shortfall)} d’écart confirmé</strong>
+  dialog(entry.team,`<p>${link('https://github.com/'+t.repo,t.repo)} · ${positionLabel(place)} sur ${place.size} · ${policies[competitionView.policy].name} · rang source #${entry.sourceRank}${entry.eligible?'':' · Hors éligibilité à la source'}</p>
+    ${challengeFleetActive()?archivedReview(entry):''}
+    <div class="result ${entry.priority==='urgent'||entry.priority==='action'?'':'positive'}"><strong>${pts(s.low)} points documentés · ${pts(s.unverified)} à vérifier · ${pts(s.shortfall)} d’écart confirmé</strong>
     <p>Plafond possible de ${pts(s.high)} points. Selon les données manquantes de toutes les équipes, le rang compatible avec l’archive va de ${place.best} à ${place.worst}.</p></div>
     <h3>Ce qui détermine le rang</h3>
     ${table(['Dimension','Observation','Points','À vérifier'],breakdown)}
-    <p><strong>Priorité proposée</strong> · ${esc(entry.action)}</p>
+    ${challengeFleetActive()?'':`<p><strong>Priorité proposée</strong> · ${esc(entry.action)}</p>`}
     ${entry.merged?`<p>${tiny('Avant / après fusion','detail:'+t.id+':merges')} · ${t.fusions.counts.after} avec verdict uniquement après fusion · ${t.fusions.counts.neither} sans verdict connu.</p>`:''}
     ${entry.red.length?`<div class="review-rank"><div><strong>Contrôles à examiner avant attribution</strong><p>Dernier verdict observé au rouge avant fusion. Cela ne permet pas de trancher seul la conformité au règlement.</p>
     ${entry.red.map(c=>`${link(sourcePull(t,c),'#'+c.number)} · ${link('https://github.com/'+t.repo+'/runs/'+c.check,'Contrôle du '+when(c.at))} · fusion ${when(c.merged)}`).join('<br>')}</div></div>`:''}
@@ -1951,6 +2039,7 @@ document.addEventListener('input',e=>{
 });
 
 let currentFleet;
+const challengeFleetActive=()=>state.page==='portfolio'&&state.toyota;
 function coverageTrace(samples,goal,compact=false){
   const values=samples.filter(x=>Number.isFinite(x.coverage)).sort((a,b)=>stamp(a.at)-stamp(b.at));
   if(values.length<2)return '';
@@ -1976,21 +2065,35 @@ const scopeText=scope=>scope==='production'?'Production':'Dépôt';
 const qualityPoints=row=>row.score===null?'Non calculé':number(row.score)+' / 100';
 const appName=row=>row.repo.split('/')[1];
 const counted=(n,text)=>n+' '+text+(n>1?'s':'');
+const businessText=r=>[businessLabels[r.criticality],r.stack].filter(Boolean).join(' · ');
 function refreshFleet(){
-  currentFleet=fleet(data,data===original?fleetReference:data.capturedAt);
+  currentFleet=challengeFleetActive()?{rows:orderPortfolio(decisionList),at:archive.edition.to}:
+    fleet(data,data===original?fleetReference:data.capturedAt);
 }
 function cohort(){
+  if(challengeFleetActive()){
+    const query=fold(state.fleetSearch.trim());
+    return currentFleet.rows.filter(r=>(!state.fleetStatus||state.fleetStatus===r.priority)&&
+      (!state.fleetSignal||r.signals.some(s=>s.code===state.fleetSignal))&&
+      (!query||fold([r.team,r.repo,...competitionView.rows.find(t=>t.id===r.id).aliases.flatMap(a=>[a.team,a.repo])].join(' ')).includes(query)));
+  }
   return currentFleet.rows.filter(r=>(!state.fleetStatus||r.priority===state.fleetStatus||(state.fleetStatus==='work'&&['urgent','action'].includes(r.priority)))&&(!state.fleetTeam||r.team===state.fleetTeam)&&
-    [r.repo,r.team,r.contact,...r.active].join(' ').toLowerCase().includes(state.fleetSearch.trim().toLowerCase()));
+    (!state.fleetCriticality||r.criticality===state.fleetCriticality)&&(!state.fleetStack||r.stack===state.fleetStack)&&
+    [r.repo,r.team,r.contact,r.stack,...r.active].join(' ').toLowerCase().includes(state.fleetSearch.trim().toLowerCase()));
 }
 function portfolioView(){
   refreshFleet();
   const {rows,groups}=currentFleet;
-  const teams=[...new Set(rows.map(r=>r.team))].sort();
+  const tabs=`<div class="fleet-switch" role="group" aria-label="Périmètre du parc">
+    <button data-action="fleetScope:local" aria-pressed="${!state.toyota}">Projets suivis <b>${data.projects.length}</b></button>
+    <button data-action="fleetScope:toyota" aria-pressed="${state.toyota}">Défi Toyota <b>${decisionList.length}</b></button></div>`;
   const count=priority=>rows.filter(r=>r.priority===priority).length;
   const filtered=(key,display,options)=>`<label class="select"><select id="${key}" aria-label="${display}"><option value="">${display}</option>
     ${options.map(([value,name])=>`<option value="${esc(value)}" ${state[key]===value?'selected':''}>${esc(name)}</option>`).join('')}</select>${icon('down',14)}</label>`;
-  return `<div class="kpis">
+  if(state.toyota)return tabs+challengeFleetView(rows,count,filtered);
+  const teams=[...new Set(rows.map(r=>r.team))].sort();
+  const stacks=[...new Set(rows.map(r=>r.stack).filter(Boolean))].sort();
+  return tabs+`<div class="kpis">
     ${card('Applications',rows.length,counted(teams.length,'équipe'),'portfolio','fleetFilter:','blue')}
     ${card('À corriger',count('action')+count('urgent'),count('urgent')+' avec alerte de dépendance','quality','fleetFilter:work','red')}
     ${card('À vérifier',count('verify'),'Preuves à compléter','search','fleetFilter:verify','amber')}
@@ -2000,6 +2103,8 @@ function portfolioView(){
     ${head('Où intervenir ?',tiny('Comprendre la note','fleetMethod'),'Les alertes de dépendances passent en premier, quel que soit le score de qualité.')}
     <div class="filters"><label class="search">${icon('search',17)}<input type="search" id="fleetSearch" aria-label="Rechercher dans le parc" placeholder="Application, équipe ou CVE" value="${esc(state.fleetSearch)}"></label>
     ${filtered('fleetTeam','Toutes les équipes',teams.map(t=>[t,t]))}
+    ${rows.some(r=>r.criticality!=='unknown')?filtered('fleetCriticality','Criticité métier',Object.entries(businessLabels)):''}
+    ${stacks.length?filtered('fleetStack','Toutes les stacks',stacks.map(s=>[s,s])):''}
     ${filtered('fleetStatus','Tous les états',[['work','Intervention'],...Object.entries(priorityLabels)])}</div>
     <div id="fleetResults">${fleetRows()}</div>
   </section>
@@ -2007,12 +2112,14 @@ function portfolioView(){
 }
 function fleetRows(){
   const rows=cohort();
+  if(challengeFleetActive())return challengeFleetRows(rows);
   if(!rows.length)return empty('Aucune application pour ces filtres.');
   return `<div class="fleet-row fleet-header"><span>Application · équipe</span><span>Qualité</span><span>Couverture</span><span>Prochaine action</span><span></span></div>`+
     rows.map(r=>{
       const delta=r.delta===null?'Évolution inconnue':(r.delta>0?'+':'')+number(r.delta)+' pts · '+r.policy.windowDays+' j';
       return `<button type="button" class="fleet-row fleet-entry" data-action="fleetDetail:${esc(r.repo)}">
-        <span><strong>${esc(appName(r))}</strong><small>${esc(r.team)}</small>${tag(priorityLabels[r.priority],decisionTones[r.priority])}</span>
+        <span><strong>${esc(appName(r))}</strong><small>${esc(r.team)}</small>${tag(priorityLabels[r.priority],decisionTones[r.priority])}
+          ${r.stack||r.criticality!=='unknown'?`<small>${esc(businessText(r))}</small>`:''}</span>
         <span><span class="fleet-mobile">Qualité</span><b>${qualityPoints(r)}</b>
         ${r.score===null?'<small>Mesures insuffisantes</small>':`<span class="track"><i style="width:${r.score}%"></i><em style="left:${r.policy.target}%"></em></span>
           <small>${r.interval?r.interval.map(v=>number(v)).join(' à ')+' possibles':'Objectif '+number(r.policy.target)}</small>`}</span>
@@ -2020,6 +2127,59 @@ function fleetRows(){
         <span>${esc(r.tasks[0]||'Poursuivre le suivi')}<small>${r.active.length?esc(r.active.join(' · ')):r.merged?`${r.checked} / ${r.merged} fusions avec verdict final`:'Aucune fusion sur la période'}</small></span>${icon('right',18)}
       </button>`;
     }).join('');
+}
+function challengeFleetView(rows,count,filtered){
+  const {policy,goals}=competitionView;
+  const filters=Object.entries(reviewLabels).filter(([code])=>rows.some(t=>t.signals.some(s=>s.code===code)));
+  if(!filters.some(([code])=>code===state.fleetSignal))state.fleetSignal='';
+  if(!count(state.fleetStatus))state.fleetStatus='';
+  return `<div class="kpis archive-kpis">
+    ${card('Dépôts du défi',rows.length,counted(rows.filter(t=>t.eligible).length,'éligible')+' · tous inclus','portfolio','fleetFilter:','blue')}
+    ${card('Alertes Trivy',count('urgent'),'Dépôts avec HIGH ou CRITICAL','alerts','fleetFilter:urgent','red')}
+    ${card('À corriger',count('action'),'Écart de qualité documenté','quality','fleetFilter:action','amber')}
+    ${card('À vérifier',count('verify'),'Preuves à compléter','search','fleetFilter:verify','purple')}
+  </div>
+  <section class="panel fleet-list archive-list">
+    ${head('Où intervenir ?',tiny('Voir le classement','fleetRanking'),
+      'Une priorité par dépôt à la clôture du défi. Les constats Trivy sont historiques. Les fiches détaillent les autres signaux.')}
+    <div class="filters">
+      <label class="search">${icon('search',16)}<input type="search" id="fleetSearch" placeholder="Équipe ou dépôt" aria-label="Équipe ou dépôt" value="${esc(state.fleetSearch)}"></label>
+      ${filtered('fleetStatus','Toutes les priorités',Object.entries(priorityLabels).filter(([k])=>count(k)))}
+      ${filtered('fleetSignal','Tous les signaux',filters)}
+      ${tiny('Réinitialiser','fleetFilter:')}
+    </div>
+    <div class="archive-key"><span>${tiny('Profil '+policies[policy].name+' · '+goals.coverage+' % · '+goals.minutes+' min','rules')}</span>
+      <div class="proof-legend"><span><i class="hit"></i>Cible atteinte</span><span><i class="miss"></i>Sous la cible</span><span><i class="void"></i>Inconnu</span></div></div>
+    <div id="fleetResults">${fleetRows()}</div>
+  </section>
+  <div class="fleet-foot">${icon('info',17)}<span>Le score reprend les points prouvés du classement Andon. Les hachures représentent les points encore possibles. La frise suit la couverture toutes les 15 minutes. ${link(fileProof('board'),'Relevé de clôture')}</span></div>`;
+}
+function challengeFleetRows(rows){
+  if(!rows.length)return empty('Aucun dépôt ne correspond aux filtres.');
+  return `<div class="fleet-row fleet-header"><span aria-live="polite">Équipe · ${rows.length} / ${currentFleet.rows.length}</span><span>Score Andon</span><span>Couverture finale</span><span>Prochaine action</span><span></span></div>`+
+    rows.map(t=>{
+      const score=currentResult(t),h=proofById(t.id).history;
+      const signal=t.signals.find(s=>s.code===state.fleetSignal)||t.signals[0];
+      return `<button type="button" class="fleet-row fleet-entry" data-action="detail:${t.id}:standings">
+        <span><strong>${esc(t.team)}</strong><small>${esc(t.repo)}</small>${tag(priorityLabels[t.priority],decisionTones[t.priority])}</span>
+        <span><span class="fleet-mobile">Score Andon</span><b>${pts(score.low)} / 100</b>
+          <span class="score-meter"><i style="width:${score.low}%"></i><b style="width:${score.unverified}%"></b></span>
+          <small>${score.unverified?'Plafond '+pts(score.high):'Preuves complètes'}</small></span>
+        <span><span class="fleet-mobile">Couverture finale</span><b>${pct(t.coverage)}</b>${coverageStrip(h,false,true)}
+          <small>${h.total-h.unknown} / ${h.total} créneaux mesurés</small></span>
+        <span><strong>${esc(signal.reason)}</strong><small>${esc(signal.action)}</small></span>${icon('right',18)}
+      </button>`;
+    }).join('');
+}
+function archivedReview(entry){
+  const summary=entry.critical==null&&entry.high==null?'Trivy non renseigné':
+    `Trivy · ${entry.critical??'—'} CRITICAL · ${entry.high??'—'} HIGH`;
+  return `<div class="archive-review"><div>${tag(priorityLabels[entry.priority],decisionTones[entry.priority])}
+      <strong>${esc(entry.signals[0].reason)}</strong></div><p>${esc(entry.action)}</p>
+    ${entry.signals.length>1?`<details><summary>Autres signaux (${entry.signals.length-1})</summary>
+      ${entry.signals.slice(1).map(s=>`<p><b>${esc(s.reason)}</b> · ${esc(s.action)}</p>`).join('')}</details>`:''}
+    <p>${entry.priority==='urgent'?'':summary+' · '}${link(fileProof('board'),'Relevé du '+when(entry.finalAt))}</p>
+    ${entry.priority==='urgent'?'<p>La source publie des compteurs. Les identifiants de CVE et leur état actuel restent inconnus.</p>':''}</div>`;
 }
 function fleetMethod(){
   dialog('Comment lire le score ?',`<p>La note sert à décider où intervenir sur une application. Chaque critère vaut au plus son poids. La somme est ramenée sur 100 pour les critères observés.</p>
@@ -2041,6 +2201,7 @@ function fleetDetail(repo){
   const evidence=history.length?`<details><summary>${history.length} mesures de couverture · sources</summary>${table(['Date','Couverture','Commit','Source'],history.reverse().map(x=>`<tr><td>${when(x.at)}</td><td>${pct(x.coverage)}</td><td>${commitEvidence(repo,x)}</td><td>${link(x.url,'Sonar')}</td></tr>`))}</details>`:'';
   dialog(r.repo,`<div class="fleet-heading">${tag(priorityLabels[r.priority],decisionTones[r.priority])}<b>${qualityPoints(r)}</b><span>Objectif ${r.policy.target} · ${r.policy.windowDays} j</span></div>
     <p>Équipe ${esc(r.team)}${r.team===r.contact?'':' · '+esc(r.contact)}</p>
+    <p>${esc(businessText(r))}</p>
     ${r.tasks.length?`<ul>${r.tasks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
     ${r.active.length?action('Voir les alertes','go:alerts','alerts'):''}
     ${table(['Critère','Mesure','Points'],lines)}
@@ -2060,7 +2221,7 @@ function challengeScans(){
   const reported=all.filter(x=>x.high>0||x.critical>0).length;
   const emptyCount=all.filter(x=>x.high===0&&x.critical===0).length;
   return panel('Pourquoi conserver les rapports ?',`<p>Sur les ${all.length} dépôts du défi, le dernier relevé indique au moins un signal HIGH ou CRITICAL pour <b>${reported} dépôts</b>. Pour ${emptyCount}, les deux compteurs valent zéro. Il reste ${all.length-reported-emptyCount} cas indéterminés.</p>
-    <p class="note">Les compteurs seuls ne disent pas si plusieurs applications partagent une même CVE. Ces résultats historiques restent séparés des alertes du parc. ${link(fileProof('board'),'Relevé de décembre 2026')}</p>`,tiny('Voir le défi','go:challenge'));
+    <p class="note">Les compteurs seuls ne disent pas si plusieurs applications partagent une même CVE. Ces résultats historiques restent séparés des alertes du parc. ${link(fileProof('board'),'Relevé de décembre 2026')}</p>`,tiny('Voir le parc du défi','fleetScope:toyota'));
 }
 function alertsView(){
   refreshFleet();
@@ -2089,13 +2250,17 @@ function alertsView(){
 }
 function alertDetail(index){
   const g=currentFleet.groups[index];
+  const stacks=table(['Stack','Applications à traiter','Dont critiques','Criticité inconnue','Première clôture en production'],
+    g.stacks.map(s=>`<tr><td>${esc(s.stack||'Non renseignée')}</td><td>${s.affected}</td><td>${s.critical}</td><td>${s.unknown}</td>
+      <td>${s.first?link(s.first.source,s.first.repo)+'<br>'+esc(s.first.contact)+' · '+when(s.first.at):'—'}</td></tr>`));
   dialog(g.id,`<p>${counted(g.affected,'application')} à traiter · ${g.production} en production</p>`+
+    stacks+`<p>La criticité métier est déclarée par application. Le premier scan de production confirmant une clôture indique quelle équipe contacter. Chaque application nécessite sa propre vérification.</p>`+
     g.items.map(i=>{
       const r=currentFleet.rows.find(r=>r.repo===i.repo);
       const later=r.scans.find(s=>s.scope===i.scope);
       const fixedRepo=i.scope==='production'&&!i.closed&&g.items.find(t=>t.repo===i.repo&&t.scope==='repository'&&t.closed);
       return `<h3>${esc(i.repo)} · ${scopeText(i.scope)}</h3>
-        <p>${tag(i.closed?'Clôturée':'Ouverte',i.closed?'green':'red')} ${esc(i.team)}${i.team===i.contact?'':' · '+esc(i.contact)}</p>
+        <p>${tag(i.closed?'Clôturée':'Ouverte',i.closed?'green':'red')} ${esc(i.team)}${i.team===i.contact?'':' · '+esc(i.contact)} · ${esc(businessText(i))}</p>
         <p>Première observation le ${when(i.since)} · ${link(i.source,'Dernier constat')} · ${esc(i.version)}</p>
         ${fixedRepo?'<p>La correction est observée dans le dépôt. La production reste à vérifier.</p>':''}
         ${!i.closed&&later&&stamp(later.at)>stamp(i.at)?'<p>Le dernier rapport partiel ne confirme pas la correction.</p>':''}
@@ -2105,8 +2270,15 @@ function alertDetail(index){
 }
 function fleetAction(cmd,arg,page){
   switch(cmd){
+    case 'fleetRanking':
+      competitionView.rankSearch='';competitionView.rankScope='all';competitionView.tab='standings';
+      navigate('challenge');return true;
+    case 'fleetScope':
+      state.toyota=arg==='toyota';
+      state.fleetSearch=state.fleetTeam=state.fleetStatus=state.fleetSignal=state.fleetCriticality=state.fleetStack='';
+      modal.close();navigate('portfolio');return true;
     case 'fleetFilter':
-      state.fleetSearch='';state.fleetTeam='';state.fleetStatus=arg;render();return true;
+      state.fleetSearch=state.fleetTeam=state.fleetSignal=state.fleetCriticality=state.fleetStack='';state.fleetStatus=arg;render();return true;
     case 'fleetMethod':fleetMethod();return true;
     case 'fleetDetail':fleetDetail(arg);return true;
     case 'fleetAlert':alertDetail(Number(arg));return true;
@@ -2123,10 +2295,14 @@ function fleetAction(cmd,arg,page){
       return true;
     }
     case 'fleetCSV':
-      if(state.page==='alerts')csv([['Bulletin','État','Dépôt','Équipe','Contact','Périmètre','Sévérité','Depuis','Version','Source','Clôture'],
-        ...currentFleet.groups.flatMap(g=>g.items.map(i=>[i.id,i.closed?'Clôturé':'Ouvert',i.repo,i.team,i.contact,i.scope,i.severity,i.since,i.version,i.source,i.closed?.source]))],'andon-alertes.csv');
-      else csv([['Dépôt','Équipe','Priorité','Note','Cible','Borne basse','Borne haute','Fusions vérifiées','Fusions','Couverture','Action'],
-        ...cohort().map(r=>[r.repo,r.team,priorityLabels[r.priority],r.score,r.policy.target,r.interval?.[0],r.interval?.[1],r.checked,r.merged,r.coverage?.coverage,r.tasks[0]])],'andon-parc.csv');
+      if(challengeFleetActive()){
+        const out=challengePortfolioRows(cohort(),competitionView.policy,competitionView.goals);
+        if(!out.length)notify('Aucun dépôt à exporter.');
+        else csv([Object.keys(out[0]),...out.map(r=>Object.values(r))],'andon-parc-toyota-2026.csv');
+      }else if(state.page==='alerts')csv([['Bulletin','État','Dépôt','Équipe','Contact','Criticité métier','Stack','Périmètre','Sévérité','Depuis','Version','Source','Clôture'],
+        ...currentFleet.groups.flatMap(g=>g.items.map(i=>[i.id,i.closed?'Clôturé':'Ouvert',i.repo,i.team,i.contact,businessLabels[i.criticality],i.stack,i.scope,i.severity,i.since,i.version,i.source,i.closed?.source]))],'andon-alertes.csv');
+      else csv([['Dépôt','Équipe','Criticité métier','Stack','Priorité','Note','Cible','Borne basse','Borne haute','Fusions vérifiées','Fusions','Couverture','Action'],
+        ...cohort().map(r=>[r.repo,r.team,businessLabels[r.criticality],r.stack,priorityLabels[r.priority],r.score,r.policy.target,r.interval?.[0],r.interval?.[1],r.checked,r.merged,r.coverage?.coverage,r.tasks[0]])],'andon-parc.csv');
       return true;
   }
   return false;
@@ -2165,7 +2341,8 @@ const nav = {portfolio:'Parc applicatif',alerts:'Alertes CVE',challenge:'Défi T
 const colors={feature:'#139e82',fix:'#5276da',maintenance:'#e7a24a',docs:'#8971c9',unknown:'#99a5b4'};
 let state, report, selected, targets, span;
 function reset() {
-  state={page:'portfolio',fleetSearch:'',fleetTeam:'',fleetStatus:'',repo:data.projects[0].repo,team:data.projects[0].team,
+  state={page:'portfolio',toyota:false,fleetSearch:'',fleetTeam:'',fleetStatus:'',fleetSignal:'',fleetCriticality:'',fleetStack:'',
+    repo:data.projects[0].repo,team:data.projects[0].team,
     range:null,series:'duration',kind:'all',search:'',status:'all',inspection:'all',offset:0};
   compute();
 }
@@ -2205,6 +2382,7 @@ function shell(body) {
   const proj=selected[0];
   const competition=state.page==='challenge';
   const globalView=['portfolio','alerts'].includes(state.page);
+  const archived=challengeFleetActive();
   const repoTitle=state.repo ? state.repo.split('/')[1] : 'Tous les dépôts';
   const menu = keys=>keys.map(k=>`<button data-action="go:${k}" class="nav-item" ${state.page===k?'aria-current="page"':''}>${icon(k,19)}${nav[k]}${k==='incidents'&&report.unclosed.length?`<b>${report.unclosed.length}</b>`:''}</button>`).join('');
   return `<div class="backdrop" data-action="menu"></div><aside>
@@ -2216,19 +2394,19 @@ function shell(body) {
       ${menu(['overview','quality','changes','incidents','production','targets','sources'])}
       <div class="nav-title">Nuit de l’Info</div>${menu(['challenge'])}
     </nav>
-    <div class="foot">${menu(['help'])}<div class="snapshot">${icon('clock',16)}<span>Collecte du ${dateText(data.capturedAt,true)}</span></div></div>
+    <div class="foot">${menu(['help'])}<div class="snapshot">${icon('clock',16)}<span>${archived||competition?'Défi du 3 au 4 déc. 2026':'Collecte du '+dateText(data.capturedAt,true)}</span></div></div>
   </aside>
   <div class="frame"><header>
     <button class="icon-btn mobile" data-action="menu" aria-label="Menu">${icon('menu',22)}</button>
-    ${globalView?`<div class="repo">${icon('users',19)}<span>${counted(new Set(data.projects.map(p=>p.team)).size,'équipe')} <span class="owner"> / ${counted(data.projects.length,'application')}</span></span></div>
-    <div class="toolbar">${action('Sources','go:sources','sources','button dates')}${action('CSV','fleetCSV','export','button primary export')}</div>`:competition?`<div class="repo">${icon('users',19)}<span>Nuit de l’Info <span class="owner"> / 3–4 décembre 2026</span></span></div>
+    ${globalView?`<div class="repo">${icon('users',19)}<span>${counted(new Set(currentFleet.rows.map(p=>p.team)).size,'équipe')} <span class="owner"> / ${counted(currentFleet.rows.length,archived?'dépôt':'application')}</span></span></div>
+    <div class="toolbar">${archived?action('Barème','rules','settings','button dates'):action('Sources','go:sources','sources','button dates')}${action('CSV','fleetCSV','export','button primary export')}</div>`:competition?`<div class="repo">${icon('users',19)}<span>Nuit de l’Info <span class="owner"> / 3–4 décembre 2026</span></span></div>
     <div class="toolbar">${action('Barème','rules','settings','button dates')}${action('CSV','challengeCSV','export','button primary export')}</div>`:`
     <button class="repo" data-action="project" title="Changer de dépôt ou d’équipe">${icon('repo',19)}<span>${state.repo?`<span class="owner">${esc(state.repo.split('/')[0])} <em>/</em> </span>`:''}${esc(repoTitle)}</span>${icon('down',15)}</button>
     <div class="toolbar">${action(esc(labelRange(...span.dates))+icon('down',14),'dates','calendar','button dates')}
       <button class="button primary export" data-action="export" aria-label="Exporter">${icon('export',17)}<span>Exporter</span></button></div>`}
   </header>
   <main id="content" tabindex="-1"><div class="title-row"><h1>${nav[state.page]}</h1>
-    ${globalView?tag('Situation au '+dateText(currentFleet.at,true),'blue','clock'):competition?tag('Relecture indépendante','blue','info'):state.page==='targets'?action('Modifier les objectifs','goals','settings'):state.page==='sources'?action('Importer un instantané','upload','upload'):''}</div>
+    ${archived?tag('Archive · 3–4 déc. 2026','blue','clock'):globalView?tag('Situation au '+dateText(currentFleet.at,true),'blue','clock'):competition?tag('Relecture indépendante','blue','info'):state.page==='targets'?action('Modifier les objectifs','goals','settings'):state.page==='sources'?action('Importer un instantané','upload','upload'):''}</div>
     ${body}</main></div>`;
 }
 function render() {
@@ -2238,6 +2416,8 @@ function render() {
 }
 function navigate(page) {
   state.page=page;
+  const hash=challengeFleetActive()?'#parc-toyota':page==='challenge'?'#challenge':page==='alerts'?'#alerts':'';
+  if(location.hash!==hash)history.replaceState(null,'',location.href.split('#')[0]+hash);
   state.search='';state.offset=0;state.kind='all';state.status='all';state.inspection='all';
   document.body.classList.remove('menu-open');
   render();
@@ -2717,7 +2897,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.body.classList.remove('menu-open'); });
 document.addEventListener('change',e=>{
   const key=e.target.id;
-  if(['fleetStatus','fleetTeam'].includes(key)){
+  if(['fleetStatus','fleetTeam','fleetSignal','fleetCriticality','fleetStack'].includes(key)){
     state[key]=e.target.value;
     element('fleetResults').innerHTML=fleetRows();return;
   }
@@ -2771,6 +2951,7 @@ element('upload').addEventListener('change',async e=>{
   } finally {e.target.value='';}
 });
 reset();
+if(location.hash==='#parc-toyota')state.toyota=true;
 if(['#challenge','#alerts'].includes(location.hash))state.page=location.hash.slice(1);
 if(location.hash==='#merges'){state.page='challenge';competitionView.tab='merges';}
 render();
